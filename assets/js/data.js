@@ -158,6 +158,17 @@ window.CHRIS_DATA = {
       caption: '夏末傍晚的維也納佛洛伊德公園，夕陽微光照在感恩教堂的雙尖塔上，公園草地滿是悠閒乘涼的旅人與當地人。'
     },
     {
+      id: 'ph-eu-05',
+      title: '暮色金光與哥德式雙塔',
+      category: '2026 歐洲蜜月之旅',
+      albumId: 'album-2026-europe-honeymoon',
+      src: 'assets/images/2026-europe-honeymoon/vienna-votivkirche-02.jpg',
+      location: '奧地利 · 維也納 Votivkirche',
+      date: '2026.08',
+      camera: 'Vienna · Golden Hour Portrait',
+      caption: '走近感恩教堂正門仰望壯麗的新哥德式石雕與彩繪玻璃窗，晚霞在雙尖塔之間透出溫暖的金橘色微光。'
+    },
+    {
       id: 'ph-01',
       title: '晨光與手沖桌角',
       category: '生活光影',
