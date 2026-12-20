@@ -98,7 +98,7 @@ window.CHRIS_DATA = {
       date: '2026.08',
       location: 'Austria & Czechia · Europe',
       cover: 'assets/images/2026-europe-honeymoon/hallstatt-01.jpg',
-      description: '2026 歐洲蜜月之旅的珍貴實拍紀錄——走過奧地利哈爾施塔特湖光、維也納黃昏教堂與捷克布拉格舊城廣場，收藏每一刻陽光與笑容。'
+      description: '2026 歐洲蜜月之旅的珍貴實拍紀錄——走過奧地利哈爾施塔特湖光、維也納黃昏教堂，以及捷克布拉格與童話般的庫倫洛夫 CK 小鎮，收藏每一刻陽光、對戒與笑容。'
     },
     {
       id: 'album-daily-life',
@@ -189,6 +189,83 @@ window.CHRIS_DATA = {
       date: '2026.08.17',
       camera: '50mm · f/8.0 · ISO 160 · 1/320s',
       caption: '走過六百多年歷史的布拉格天文鐘，細緻的星象錶盤與石磚廣場見證了這趟難忘的奧捷蜜月旅行。'
+    },
+    {
+      id: 'ph-eu-08',
+      title: '庫倫洛夫紅屋頂與閃耀婚戒',
+      category: '2026 歐洲蜜月之旅',
+      albumId: 'album-2026-europe-honeymoon',
+      src: 'assets/images/2026-europe-honeymoon/ck-01.jpg',
+      location: '捷克 · 庫倫洛夫 Český Krumlov',
+      date: '2026.08.18',
+      camera: '18mm · f/8.0 · ISO 500 · 1/320s',
+      caption: '在童話般的 CK 小鎮城堡觀景台揮手留影，身後綿延不絕的橘紅色屋頂與聖維特教堂宛如中世紀畫卷。'
+    },
+    {
+      id: 'ph-eu-09',
+      title: '拱窗裡的牽手與蜜月對戒',
+      category: '2026 歐洲蜜月之旅',
+      albumId: 'album-2026-europe-honeymoon',
+      src: 'assets/images/2026-europe-honeymoon/ck-02.jpg',
+      location: '捷克 · 庫倫洛夫城堡拱橋',
+      date: '2026.08.18',
+      camera: '18mm · f/8.0 · ISO 400 · 1/320s',
+      caption: '透過古老的石砌拱窗，把彼此的婚戒與整座波希米亞童話小鎮一起框進最珍貴的蜜月畫面裡。'
+    },
+    {
+      id: 'ph-eu-10',
+      title: '波希米亞小鎮的溫柔笑容',
+      category: '2026 歐洲蜜月之旅',
+      albumId: 'album-2026-europe-honeymoon',
+      src: 'assets/images/2026-europe-honeymoon/ck-03.jpg',
+      location: '捷克 · 庫倫洛夫 Český Krumlov',
+      date: '2026.08.18',
+      camera: '32mm · f/8.0 · ISO 1000 · 1/320s',
+      caption: '層層疊疊的紅磚斜屋頂與翠綠山坡，襯托著這趟蜜月旅行最放鬆、最幸福的神情。'
+    },
+    {
+      id: 'ph-eu-11',
+      title: '聖維特教堂前的片刻留白',
+      category: '2026 歐洲蜜月之旅',
+      albumId: 'album-2026-europe-honeymoon',
+      src: 'assets/images/2026-europe-honeymoon/ck-04.jpg',
+      location: '捷克 · 庫倫洛夫 Český Krumlov',
+      date: '2026.08.18',
+      camera: '32mm · f/8.0 · ISO 1000 · 1/320s',
+      caption: '微涼微陰的歐洲夏日午後，沒有刺眼陽光，卻讓整座老城的色彩顯得格外柔和耐看。'
+    },
+    {
+      id: 'ph-eu-12',
+      title: '彩繪塔下的蜜月約定',
+      category: '2026 歐洲蜜月之旅',
+      albumId: 'album-2026-europe-honeymoon',
+      src: 'assets/images/2026-europe-honeymoon/ck-05.jpg',
+      location: '捷克 · 庫倫洛夫彩繪塔',
+      date: '2026.08.18',
+      camera: '28mm · f/7.1 · ISO 160 · 1/320s',
+      caption: '舉起戴著婚戒的手，與遠方極具代表性的庫倫洛夫彩繪高塔和城堡一起留下浪漫紀念。'
+    },
+    {
+      id: 'ph-eu-13',
+      title: '石砌拱門裡的轉身回眸',
+      category: '2026 歐洲蜜月之旅',
+      albumId: 'album-2026-europe-honeymoon',
+      src: 'assets/images/2026-europe-honeymoon/ck-06.jpg',
+      location: '捷克 · 庫倫洛夫城堡走廊',
+      date: '2026.08.18',
+      camera: '72mm · f/8.0 · ISO 500 · 1/320s',
+      caption: '斑駁的老城石拱門成為天然畫框，窗外是紅白交錯的屋瓦，窗內是燦爛回眸。'
+    },
+    {
+      id: 'ph-eu-14',
+      title: '俯瞰伏爾塔瓦河與整座 CK 小鎮',
+      category: '2026 歐洲蜜月之旅',
+      albumId: 'album-2026-europe-honeymoon',
+      src: 'assets/images/2026-europe-honeymoon/ck-07.jpg',
+      location: '捷克 · 庫倫洛夫全景觀景台',
+      date: '2026.08.18',
+      camera: '18mm · f/8.0 · ISO 200 · 1/320s',
+      caption: '站在高處將彩繪塔、蜿蜒的伏爾塔瓦河泛舟與整片紅屋頂一次收入眼底，替奧捷蜜月寫下最美的一頁。'
     },
     {
       id: 'ph-01',
