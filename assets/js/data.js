@@ -505,7 +505,7 @@ window.CHRIS_DATA = {
       lng: 120.6458008,
       address: '彰化縣芬園鄉芬草路一段210號',
       mustOrder: '現炸臭豆腐（配刨絲大黃瓜）、大腸豬血湯',
-      note: '草屯與芬園交界超人氣在地下午茶！外酥內嫩多汁的現炸臭豆腐，最大特色是豪邁搭配清爽脆口的大黃瓜絲與特調醬汁，配一碗大腸豬血湯堪稱絕配。',
+      note: '家鄉路邊的好滋味！現炸外脆內軟又多汁的臭豆腐，配上清爽脆口的刨絲大黃瓜與特調醬汁，再來一碗大腸豬血湯，是每次回去都想念的在地小確幸。',
       visitedDate: '2026.12',
       photo: 'assets/images/food-jialao-tofu.jpg',
       googleMapsUrl: 'https://maps.app.goo.gl/Xhzpd6eaQgV7DRmBA'
