@@ -318,6 +318,23 @@ window.CHRIS_DATA = {
    */
   foodSpots: [
     {
+      id: 'spot-xiyu-neihu',
+      name: '喜魚 小酸菜魚（內湖店）',
+      category: '聚餐正餐',
+      city: '台北',
+      area: '內湖區江南街',
+      rating: 4.8,
+      price: '$$ · NT$200–350',
+      lat: 25.0766782,
+      lng: 121.576309,
+      address: '台北市內湖區江南街112巷2號',
+      mustOrder: '金湯酸菜魚、檸檬青花椒魚、鹽滷豆花與魚酥',
+      note: '內湖江南街主打個人也能輕鬆開吃的酸菜魚！酸香濃郁超級下飯，還附鹽滷豆花與魚酥、內用白飯與飲料無限供應，日常正餐超滿足。',
+      visitedDate: '2026.12',
+      photo: 'assets/images/food-noodles.jpg',
+      googleMapsUrl: 'https://maps.app.goo.gl/haXi2bJjC4A5NwQ2A'
+    },
+    {
       id: 'spot-pinchen',
       name: '品辰素食坊・健康素食麵疙瘩',
       category: '在地小吃',
