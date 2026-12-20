@@ -331,7 +331,7 @@ window.CHRIS_DATA = {
       mustOrder: '手工蔬菜麵疙瘩、芋頭麵疙瘩、自製辣椒醬',
       note: '基隆孝三路很推薦的素食餐廳，湯頭非常鮮美清甜、完全不油膩！搭配手工現捏Ｑ彈有嚼勁的麵疙瘩，就算平常不吃素也會一喝就愛上。',
       visitedDate: '2026.12',
-      photo: 'assets/images/food-noodles.jpg',
+      photo: 'assets/images/food-pinchen.jpg',
       googleMapsUrl: 'https://maps.app.goo.gl/haXi2bJjC4A5NwQ2A'
     },
     {
