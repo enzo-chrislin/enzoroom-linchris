@@ -318,6 +318,23 @@ window.CHRIS_DATA = {
    */
   foodSpots: [
     {
+      id: 'spot-pinchen',
+      name: '品辰素食坊・健康素食麵疙瘩',
+      category: '在地小吃',
+      city: '基隆',
+      area: '仁愛區孝三路',
+      rating: 4.8,
+      price: '$ · NT$80–130',
+      lat: 25.130969,
+      lng: 121.7397479,
+      address: '基隆市仁愛區孝三路101號',
+      mustOrder: '手工蔬菜麵疙瘩、芋頭麵疙瘩、自製辣椒醬',
+      note: '基隆車站附近孝三路人氣手工麵疙瘩！手捏麵疙瘩口感Ｑ彈有嚼勁，湯頭用大量高麗菜與新鮮蔬菜熬煮得清甜不油膩，就算平常不吃素也會一吃愛上。',
+      visitedDate: '2026.12',
+      photo: 'assets/images/food-noodles.jpg',
+      googleMapsUrl: 'https://maps.app.goo.gl/haXi2bJjC4A5NwQ2A'
+    },
+    {
       id: 'spot-kangkangzhu',
       name: '康康豬豬血湯',
       category: '在地小吃',
