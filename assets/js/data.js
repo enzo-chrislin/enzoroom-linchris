@@ -331,7 +331,7 @@ window.CHRIS_DATA = {
       mustOrder: '炒麵（必加蔥辣醬）、綜合湯、豬血湯、爌肉飯',
       note: '台中豐原超人氣台式早午餐！炒麵淋上肉燥再配靈魂蔥辣醬與東泉辣椒醬超級過癮，豬血與綜合湯料多新鮮又沒腥味，還有專屬停車場。',
       visitedDate: '2026.12',
-      photo: 'assets/images/food-noodles.jpg',
+      photo: 'assets/images/food-kangkangzhu.png',
       googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%BA%B7%E5%BA%B7%E8%B1%AC%E8%B1%AC%E8%A1%80%E6%B9%AF'
     },
     {
