@@ -15,7 +15,7 @@ window.CHRIS_DATA = {
     location: 'Taiwan · Living Slowly',
     social: [
       { label: 'Instagram', href: 'https://instagram.com/', handle: '@chrislin' },
-      { label: 'YouTube', href: 'https://youtube.com/', handle: 'Chris Lin Vlog' },
+      { label: 'YouTube', href: 'https://www.youtube.com/@Chris-and-3boys', handle: '微風中的麵波豆' },
       { label: 'GitHub', href: 'https://github.com/enzo-chrislin', handle: 'enzo-chrislin' }
     ]
   },
@@ -160,6 +160,18 @@ window.CHRIS_DATA = {
    * 若要播放本機影片，將檔案放到 assets/videos/ 並填入 videoUrl。
    */
   videos: [
+    {
+      id: 'vid-bobo-monkey',
+      title: '2歲波波遇見猴子！｜和二兒子的日常互動紀錄',
+      category: '親子日常',
+      duration: 'YouTube',
+      date: '2026.12',
+      location: '微風中的麵波豆',
+      thumbnail: 'https://i.ytimg.com/vi/oMu46oUcPos/hqdefault.jpg',
+      description: '記錄我和二兒子波波的生活日常——兩歲小波波遇見猴子的可愛真實反應。',
+      youtubeId: 'oMu46oUcPos',
+      videoUrl: ''
+    },
     {
       id: 'vid-01',
       title: 'EP.12｜週日慢活晨間 Vlog：手沖咖啡、整理相簿與散步光影',
