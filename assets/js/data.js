@@ -494,6 +494,23 @@ window.CHRIS_DATA = {
    */
   foodSpots: [
     {
+      id: 'spot-shinchiku-tokyo',
+      name: '『新竹』臺灣客家料理',
+      category: '聚餐正餐',
+      city: '東京',
+      area: '台東區・仲御徒町',
+      rating: 4.8,
+      price: '$$ · ¥1,500–3,000',
+      lat: 35.7044496,
+      lng: 139.7765516,
+      address: '東京都台東区台東3-14-9 水野ビル 1F',
+      mustOrder: '客家小炒、梅菜扣肉、新竹炒米粉、魯肉飯',
+      note: '隱身在東京仲御徒町巷弄裡的老字號台灣客家菜！充滿親切溫暖的家常氛圍，客家小炒鑊氣十足、梅菜扣肉與炒米粉超道地，在東京也能吃到滿滿家鄉味。',
+      visitedDate: '2026.12',
+      photo: 'assets/images/food-shinchiku-tokyo.jpg',
+      googleMapsUrl: 'https://maps.app.goo.gl/2KbJ32WBg2ecj7AA9'
+    },
+    {
       id: 'spot-xiyu-neihu',
       name: '喜魚 小酸菜魚（內湖店）',
       category: '聚餐正餐',
