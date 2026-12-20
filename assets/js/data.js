@@ -92,6 +92,15 @@ window.CHRIS_DATA = {
    */
   albums: [
     {
+      id: 'album-mian-bo-dou',
+      title: '麵波豆三兄弟',
+      category: '麵波豆三兄弟',
+      date: '2026',
+      location: 'Family · Three Brothers',
+      cover: 'assets/images/mian-bo-dou/brothers-01.jpg',
+      description: '記錄麵麵、波波、豆豆三兄弟一起長大的熱鬧日常——草地騎車、笑聲與每一個值得收藏的童年瞬間。'
+    },
+    {
       id: 'album-2026-europe-honeymoon',
       title: '2026 歐洲蜜月之旅',
       category: '2026 歐洲蜜月之旅',
@@ -112,6 +121,18 @@ window.CHRIS_DATA = {
   ],
 
   photos: [
+    {
+      id: 'ph-mbd-01',
+      title: '金色午後的單車三兄弟',
+      category: '麵波豆三兄弟',
+      albumId: 'album-mian-bo-dou',
+      src: 'assets/images/mian-bo-dou/brothers-01.jpg',
+      location: '微風河濱草地 · 親子日常',
+      date: '2026',
+      camera: 'Golden Hour · Telephoto',
+      caption: '午後暖陽灑在綠油油的草地上，麵麵、波波、豆豆三兄弟戴著安全帽騎單車、一起望向鏡頭的超可愛畫面。',
+      featured: true
+    },
     {
       id: 'ph-eu-01',
       title: '哈爾施塔特的盛夏湖光與笑容',
