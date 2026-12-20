@@ -331,7 +331,7 @@ window.CHRIS_DATA = {
       mustOrder: '金湯酸菜魚、檸檬青花椒魚、鹽滷豆花與魚酥',
       note: '內湖江南街主打個人也能輕鬆開吃的酸菜魚！酸香濃郁超級下飯，還附鹽滷豆花與魚酥、內用白飯與飲料無限供應，日常正餐超滿足。',
       visitedDate: '2026.12',
-      photo: 'assets/images/food-noodles.jpg',
+      photo: 'assets/images/food-xiyu.jpg',
       googleMapsUrl: 'https://maps.app.goo.gl/haXi2bJjC4A5NwQ2A'
     },
     {
