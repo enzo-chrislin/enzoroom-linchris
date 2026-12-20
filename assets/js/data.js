@@ -329,7 +329,7 @@ window.CHRIS_DATA = {
       lng: 121.7397479,
       address: '基隆市仁愛區孝三路101號',
       mustOrder: '手工蔬菜麵疙瘩、芋頭麵疙瘩、自製辣椒醬',
-      note: '基隆車站附近孝三路人氣手工麵疙瘩！手捏麵疙瘩口感Ｑ彈有嚼勁，湯頭用大量高麗菜與新鮮蔬菜熬煮得清甜不油膩，就算平常不吃素也會一吃愛上。',
+      note: '基隆孝三路很推薦的素食餐廳，湯頭非常鮮美清甜、完全不油膩！搭配手工現捏Ｑ彈有嚼勁的麵疙瘩，就算平常不吃素也會一喝就愛上。',
       visitedDate: '2026.12',
       photo: 'assets/images/food-noodles.jpg',
       googleMapsUrl: 'https://maps.app.goo.gl/haXi2bJjC4A5NwQ2A'
