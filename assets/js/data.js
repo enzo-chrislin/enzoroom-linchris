@@ -96,9 +96,9 @@ window.CHRIS_DATA = {
       title: '2026 歐洲蜜月之旅',
       category: '2026 歐洲蜜月之旅',
       date: '2026.08',
-      location: 'Austria · Hallstatt & Vienna',
+      location: 'Austria & Czechia · Europe',
       cover: 'assets/images/2026-europe-honeymoon/hallstatt-01.jpg',
-      description: '2026 歐洲蜜月之旅的珍貴實拍紀錄——走過奧地利哈爾施塔特的蔚藍湖光山色與維也納的黃昏教堂，收藏每一刻陽光與笑容。'
+      description: '2026 歐洲蜜月之旅的珍貴實拍紀錄——走過奧地利哈爾施塔特湖光、維也納黃昏教堂與捷克布拉格舊城廣場，收藏每一刻陽光與笑容。'
     },
     {
       id: 'album-daily-life',
@@ -167,6 +167,28 @@ window.CHRIS_DATA = {
       date: '2026.08',
       camera: 'Vienna · Golden Hour Portrait',
       caption: '走近感恩教堂正門仰望壯麗的新哥德式石雕與彩繪玻璃窗，晚霞在雙尖塔之間透出溫暖的金橘色微光。'
+    },
+    {
+      id: 'ph-eu-06',
+      title: '布拉格泰恩教堂與舊城廣場',
+      category: '2026 歐洲蜜月之旅',
+      albumId: 'album-2026-europe-honeymoon',
+      src: 'assets/images/2026-europe-honeymoon/prague-tyn.jpg',
+      location: '捷克 · 布拉格 Old Town Square',
+      date: '2026.08.17',
+      camera: '50mm · f/8.0 · ISO 125 · 1/320s',
+      caption: '站在布拉格舊城廣場的陽光裡，身後童話般的魔鬼教堂（泰恩教堂）雙尖塔與粉橘色老屋群像極了歐洲電影場景。'
+    },
+    {
+      id: 'ph-eu-07',
+      title: '布拉格天文鐘前的夏日漫步',
+      category: '2026 歐洲蜜月之旅',
+      albumId: 'album-2026-europe-honeymoon',
+      src: 'assets/images/2026-europe-honeymoon/prague-orloj.jpg',
+      location: '捷克 · 布拉格天文鐘 Orloj',
+      date: '2026.08.17',
+      camera: '50mm · f/8.0 · ISO 160 · 1/320s',
+      caption: '走過六百多年歷史的布拉格天文鐘，細緻的星象錶盤與石磚廣場見證了這趟難忘的奧捷蜜月旅行。'
     },
     {
       id: 'ph-01',
