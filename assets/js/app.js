@@ -212,11 +212,14 @@
 
     bindModalClose(modal, () => {
       if (stage) stage.innerHTML = '';
+      window.dispatchEvent(new CustomEvent('chris-video-state', { detail: { playing: false } }));
     });
 
     function openVideo(videoId) {
       const item = data.videos.find((v) => v.id === videoId);
       if (!item) return;
+
+      window.dispatchEvent(new CustomEvent('chris-video-state', { detail: { playing: true } }));
 
       if (item.youtubeId) {
         stage.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(
@@ -903,9 +906,251 @@
     }
   }
 
+  /* ---------- Global Floating Background Music Player ---------- */
+  function initBgmPlayer() {
+    const cfg = data.bgm || {
+      title: 'Nordic Morning',
+      subtitle: '輕柔北歐鋼琴氛圍',
+      audioUrl: '',
+      defaultVolume: 0.35
+    };
+
+    let savedEnabled = false;
+    let savedVolume = typeof cfg.defaultVolume === 'number' ? cfg.defaultVolume : 0.35;
+    try {
+      savedEnabled = localStorage.getItem('chris-bgm-enabled') === 'true';
+      const v = parseFloat(localStorage.getItem('chris-bgm-volume'));
+      if (!Number.isNaN(v) && v >= 0 && v <= 1) savedVolume = v;
+    } catch (e) {}
+
+    const wrap = document.createElement('div');
+    wrap.className = 'bgm-player';
+    wrap.setAttribute('role', 'region');
+    wrap.setAttribute('aria-label', '背景音樂播放器');
+    wrap.innerHTML = `
+      <button type="button" class="bgm-toggle" id="bgmToggleBtn" aria-label="播放背景音樂" aria-pressed="false">▶</button>
+      <div class="bgm-info" id="bgmInfoBtn">
+        <span class="bgm-title">${escapeHtml(cfg.title)}</span>
+        <span class="bgm-status" id="bgmStatus">${escapeHtml(cfg.subtitle)}</span>
+      </div>
+      <div class="bgm-bars" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="bgm-vol-wrap">
+        <input type="range" class="bgm-vol" id="bgmVolRange" min="0" max="1" step="0.05" value="${savedVolume}" aria-label="背景音樂音量" />
+      </div>
+    `;
+    document.body.appendChild(wrap);
+
+    const toggleBtn = qs('#bgmToggleBtn', wrap);
+    const infoBtn = qs('#bgmInfoBtn', wrap);
+    const statusEl = qs('#bgmStatus', wrap);
+    const volRange = qs('#bgmVolRange', wrap);
+
+    let isPlaying = false;
+    let pausedByVideo = false;
+    let volume = savedVolume;
+
+    // Mode A: Custom MP3 / Audio URL
+    let audioEl = null;
+    if (cfg.audioUrl) {
+      audioEl = new Audio(cfg.audioUrl);
+      audioEl.loop = true;
+      audioEl.volume = volume;
+    }
+
+    // Mode B: Built-in Warm Nordic Felt-Piano Ambient Synthesizer (Web Audio API)
+    let ctx = null;
+    let masterGain = null;
+    let stepTimer = null;
+    let stepIdx = 0;
+
+    // Calm Scandinavian chord progression (Cmaj7 -> Am9 -> Fmaj7 -> G6)
+    const progressions = [
+      [261.63, 329.63, 392.0, 493.88, 659.25], // Cmaj7
+      [220.0, 261.63, 329.63, 392.0, 493.88],  // Am9
+      [174.61, 220.0, 261.63, 329.63, 440.0],  // Fmaj7
+      [196.0, 246.94, 293.66, 329.63, 392.0]   // G6
+    ];
+
+    function triggerFeltNote(freq, startTime, duration, level) {
+      if (!ctx || !masterGain) return;
+      const osc = ctx.createOscillator();
+      const harmonic = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, startTime);
+      harmonic.type = 'triangle';
+      harmonic.frequency.setValueAtTime(freq * 2, startTime);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(920, startTime);
+      filter.frequency.exponentialRampToValueAtTime(340, startTime + duration);
+
+      const hGain = ctx.createGain();
+      hGain.gain.setValueAtTime(0.08, startTime);
+
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.linearRampToValueAtTime(level, startTime + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+      osc.connect(filter);
+      harmonic.connect(hGain);
+      hGain.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+
+      osc.start(startTime);
+      harmonic.start(startTime);
+      osc.stop(startTime + duration + 0.1);
+      harmonic.stop(startTime + duration + 0.1);
+    }
+
+    function playAmbientBar() {
+      if (!ctx || !isPlaying) return;
+      const now = ctx.currentTime + 0.05;
+      const chord = progressions[stepIdx % progressions.length];
+      stepIdx += 1;
+
+      // Warm bass root pad
+      triggerFeltNote(chord[0] / 2, now, 5.2, 0.24);
+      // Gentle arpeggiated Nordic felt-piano notes
+      triggerFeltNote(chord[1], now + 0.25, 3.6, 0.16);
+      triggerFeltNote(chord[2], now + 1.15, 3.4, 0.15);
+      triggerFeltNote(chord[3], now + 2.15, 3.5, 0.14);
+      triggerFeltNote(chord[4], now + 3.2, 3.2, 0.11);
+      triggerFeltNote(chord[2], now + 4.1, 2.4, 0.1);
+    }
+
+    function updateUi(playing, customText) {
+      wrap.classList.toggle('playing', playing);
+      toggleBtn.textContent = playing ? '❚❚' : '▶';
+      toggleBtn.setAttribute('aria-pressed', String(playing));
+      toggleBtn.setAttribute('aria-label', playing ? '暫停背景音樂' : '播放背景音樂');
+      statusEl.textContent = customText || (playing ? '播放中 · ' + cfg.subtitle : cfg.subtitle);
+    }
+
+    function startMusic(persist = true) {
+      if (isPlaying) return;
+      if (audioEl) {
+        audioEl.volume = volume;
+        audioEl
+          .play()
+          .then(() => {
+            isPlaying = true;
+            updateUi(true);
+            if (persist) {
+              try {
+                localStorage.setItem('chris-bgm-enabled', 'true');
+              } catch (e) {}
+            }
+          })
+          .catch(() => {
+            updateUi(false, '點擊播放背景音樂');
+          });
+        return;
+      }
+
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!ctx) {
+        ctx = new AudioCtx();
+        masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        masterGain.connect(ctx.destination);
+      }
+
+      ctx.resume().then(() => {
+        if (ctx.state !== 'running') {
+          updateUi(false, '點擊任意處繼續播放');
+          return;
+        }
+        isPlaying = true;
+        masterGain.gain.cancelScheduledValues(ctx.currentTime);
+        masterGain.gain.linearRampToValueAtTime(Math.max(0.0001, volume * 0.65), ctx.currentTime + 0.8);
+        playAmbientBar();
+        clearInterval(stepTimer);
+        stepTimer = setInterval(playAmbientBar, 5200);
+        updateUi(true);
+        if (persist) {
+          try {
+            localStorage.setItem('chris-bgm-enabled', 'true');
+          } catch (e) {}
+        }
+      });
+    }
+
+    function stopMusic(persist = true) {
+      isPlaying = false;
+      clearInterval(stepTimer);
+      stepTimer = null;
+
+      if (audioEl) {
+        audioEl.pause();
+      } else if (ctx && masterGain) {
+        masterGain.gain.cancelScheduledValues(ctx.currentTime);
+        masterGain.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.45);
+      }
+
+      updateUi(false);
+      if (persist) {
+        try {
+          localStorage.setItem('chris-bgm-enabled', 'false');
+        } catch (e) {}
+      }
+    }
+
+    function handleToggle() {
+      pausedByVideo = false;
+      if (isPlaying) stopMusic(true);
+      else startMusic(true);
+    }
+
+    toggleBtn.addEventListener('click', handleToggle);
+    infoBtn.addEventListener('click', handleToggle);
+
+    volRange.addEventListener('input', (e) => {
+      volume = parseFloat(e.target.value);
+      try {
+        localStorage.setItem('chris-bgm-volume', String(volume));
+      } catch (err) {}
+      if (audioEl) {
+        audioEl.volume = volume;
+      } else if (ctx && masterGain && isPlaying) {
+        masterGain.gain.setTargetAtTime(Math.max(0.0001, volume * 0.65), ctx.currentTime, 0.08);
+      }
+    });
+
+    // Auto-pause BGM while watching Vlog videos, then resume cleanly
+    window.addEventListener('chris-video-state', (e) => {
+      const videoOpen = Boolean(e.detail && e.detail.playing);
+      if (videoOpen && isPlaying) {
+        pausedByVideo = true;
+        stopMusic(false);
+        updateUi(false, '觀看影片中（已暫停）');
+      } else if (!videoOpen && pausedByVideo) {
+        pausedByVideo = false;
+        startMusic(false);
+      }
+    });
+
+    // Resume seamlessly across pages if user previously enabled BGM
+    if (savedEnabled) {
+      const unlockOnce = () => {
+        if (!isPlaying && !pausedByVideo) startMusic(false);
+        window.removeEventListener('pointerdown', unlockOnce);
+        window.removeEventListener('keydown', unlockOnce);
+      };
+      window.addEventListener('pointerdown', unlockOnce, { once: true });
+      window.addEventListener('keydown', unlockOnce, { once: true });
+      updateUi(false, '點擊任意處繼續播放');
+    }
+  }
+
   /* ---------- Boot ---------- */
   initTheme();
   initMobileMenu();
+  initBgmPlayer();
 
   if (page === 'home') initHome();
   if (page === 'journal') initJournal();

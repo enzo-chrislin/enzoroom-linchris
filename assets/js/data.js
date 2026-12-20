@@ -21,6 +21,18 @@ window.CHRIS_DATA = {
   },
 
   /**
+   * 0. 背景音樂設定 (Background Music)
+   * 預設使用內建的北歐輕柔鋼琴氛圍音效（免外連、無版權問題）。
+   * 若想換成自己喜歡的 MP3，將檔案放到 assets/audio/ 並填入 audioUrl（例如 'assets/audio/bgm.mp3'）即可。
+   */
+  bgm: {
+    title: 'Nordic Morning',
+    subtitle: '輕柔北歐鋼琴氛圍',
+    audioUrl: '',
+    defaultVolume: 0.35
+  },
+
+  /**
    * 1. 生活隨筆 (Journal / Blog)
    */
   posts: [
