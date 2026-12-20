@@ -318,6 +318,23 @@ window.CHRIS_DATA = {
    */
   foodSpots: [
     {
+      id: 'spot-kangkangzhu',
+      name: '康康豬豬血湯',
+      category: '在地小吃',
+      city: '台中',
+      area: '豐原區',
+      rating: 4.8,
+      price: '$ · NT$80–150',
+      lat: 24.243591,
+      lng: 120.706005,
+      address: '台中市豐原區西勢二街21號',
+      mustOrder: '炒麵（必加蔥辣醬）、綜合湯、豬血湯、爌肉飯',
+      note: '台中豐原超人氣台式早午餐！炒麵淋上肉燥再配靈魂蔥辣醬與東泉辣椒醬超級過癮，豬血與綜合湯料多新鮮又沒腥味，還有專屬停車場。',
+      visitedDate: '2026.12',
+      photo: 'assets/images/food-noodles.jpg',
+      googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%BA%B7%E5%BA%B7%E8%B1%AC%E8%B1%AC%E8%A1%80%E6%B9%AF'
+    },
+    {
       id: 'spot-yijiaren',
       name: '一家人食堂',
       category: '在地小吃',
