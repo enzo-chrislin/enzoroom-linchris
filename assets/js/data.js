@@ -136,6 +136,17 @@ window.CHRIS_DATA = {
       caption: '盛夏陽光灑在群山與藍綠色湖水上，把歐洲蜜月最難忘的明信片風景收進鏡頭裡。'
     },
     {
+      id: 'ph-eu-03',
+      title: '轉角回眸與小鎮尖塔街道',
+      category: '2026 歐洲蜜月之旅',
+      albumId: 'album-2026-europe-honeymoon',
+      src: 'assets/images/2026-europe-honeymoon/hallstatt-03.jpg',
+      location: '奧地利 · 哈爾施塔特 Hallstatt',
+      date: '2026.08.15',
+      camera: 'Hallstatt Village Lane · Portrait',
+      caption: '漫步在哈爾施塔特靜謐的巷道裡，身後高聳的教堂尖塔與阿爾卑斯山景成了最溫柔的背景。'
+    },
+    {
       id: 'ph-01',
       title: '晨光與手沖桌角',
       category: '生活光影',
