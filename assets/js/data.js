@@ -161,6 +161,18 @@ window.CHRIS_DATA = {
    */
   videos: [
     {
+      id: 'vid-kiss-everyone',
+      title: '通通都要親…｜三寶的療癒親子日常',
+      category: '親子日常',
+      duration: 'YouTube',
+      date: '2026.12',
+      location: '微風中的麵波豆',
+      thumbnail: 'https://i.ytimg.com/vi/BRc_psdhNhg/hqdefault.jpg',
+      description: '記錄孩子們超有愛的可愛瞬間，通通都要親一下的甜蜜親子日常。',
+      youtubeId: 'BRc_psdhNhg',
+      videoUrl: ''
+    },
+    {
       id: 'vid-mianmian-feed-bobo',
       title: '麵麵餵波波…｜兄弟倆的溫馨日常片段',
       category: '親子日常',
