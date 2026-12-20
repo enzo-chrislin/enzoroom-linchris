@@ -96,9 +96,9 @@ window.CHRIS_DATA = {
       title: '2026 歐洲蜜月之旅',
       category: '2026 歐洲蜜月之旅',
       date: '2026.08',
-      location: 'Austria · Hallstatt',
+      location: 'Austria · Hallstatt & Vienna',
       cover: 'assets/images/2026-europe-honeymoon/hallstatt-01.jpg',
-      description: '2026 歐洲蜜月之旅的珍貴實拍紀錄——從奧地利哈爾施塔特的蔚藍湖光山色開始，收藏每一刻陽光與笑容。'
+      description: '2026 歐洲蜜月之旅的珍貴實拍紀錄——走過奧地利哈爾施塔特的蔚藍湖光山色與維也納的黃昏教堂，收藏每一刻陽光與笑容。'
     },
     {
       id: 'album-daily-life',
@@ -145,6 +145,17 @@ window.CHRIS_DATA = {
       date: '2026.08.15',
       camera: 'Hallstatt Village Lane · Portrait',
       caption: '漫步在哈爾施塔特靜謐的巷道裡，身後高聳的教堂尖塔與阿爾卑斯山景成了最溫柔的背景。'
+    },
+    {
+      id: 'ph-eu-04',
+      title: '維也納感恩教堂前的黃昏漫步',
+      category: '2026 歐洲蜜月之旅',
+      albumId: 'album-2026-europe-honeymoon',
+      src: 'assets/images/2026-europe-honeymoon/vienna-votivkirche.jpg',
+      location: '奧地利 · 維也納 Votivkirche',
+      date: '2026.08',
+      camera: 'Vienna · Sunset Portrait',
+      caption: '夏末傍晚的維也納佛洛伊德公園，夕陽微光照在感恩教堂的雙尖塔上，公園草地滿是悠閒乘涼的旅人與當地人。'
     },
     {
       id: 'ph-01',
