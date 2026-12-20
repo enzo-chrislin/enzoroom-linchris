@@ -494,6 +494,23 @@ window.CHRIS_DATA = {
    */
   foodSpots: [
     {
+      id: 'spot-kamo-to-negi',
+      name: 'らーめん 鴨to葱（上野御徒町本店）',
+      category: '深夜食堂',
+      city: '東京',
+      area: '上野・御徒町',
+      rating: 4.9,
+      price: '$$ · ¥1,080–1,600',
+      lat: 35.7083768,
+      lng: 139.7752537,
+      address: '東京都台東区上野6-4-15',
+      mustOrder: '鴨肉拉麵（鴨コンフィ麺）、鴨肉親子丼、炙燒大蔥',
+      note: '東京上野御徒町超人氣 24 小時排隊名店！湯頭只用「鴨、蔥、水」慢火熬煮，清甜濃醇毫無腥味，粉嫩鴨肉叉燒配上滑蛋鴨肉親子丼讓人一吃難忘。',
+      visitedDate: '2026.10',
+      photo: 'assets/images/food-kamo-to-negi.jpg',
+      googleMapsUrl: 'https://maps.app.goo.gl/KBJ5zeh1bRxeoJwz5'
+    },
+    {
       id: 'spot-shinchiku-tokyo',
       name: '『新竹』臺灣客家料理',
       category: '聚餐正餐',
