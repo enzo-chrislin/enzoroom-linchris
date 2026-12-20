@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生活隨筆｜Chris Lin</title>
+  <meta name="description" content="Chris Lin 的生活隨筆與圖文日誌：關於生活節奏、攝影觀察、旅途筆記與飲食紀錄。" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('chris-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="journal">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" aria-label="Chris Lin 首頁">
+        <span class="brand-name">Chris Lin</span>
+        <span class="brand-tag">LIFE &amp; JOURNAL</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="主導覽列">
+        <a href="index.html">首頁</a>
+        <a href="journal.html" class="active">生活隨筆</a>
+        <a href="photos.html">生活相簿</a>
+        <a href="videos.html">日常影音</a>
+        <a href="food-map.html">美食地圖</a>
+        <a href="about.html">關於我</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="切換深色模式" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-label">夜間</span>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div>
+          <span class="eyebrow">JOURNAL &amp; ESSAYS</span>
+          <h1 class="page-title">生活隨筆</h1>
+          <p class="page-desc">
+            不追趕流量與演算法，只記錄真正讓自己停下腳步的晨間手沖、街區散步、公路小旅行與餐桌靈感。
+          </p>
+        </div>
+        <div class="page-counter" id="journalCounter">共 4 篇隨筆</div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:42px;">
+      <div class="container">
+        <div class="toolbar">
+          <div class="filter-bar" id="journalFilters" role="tablist" aria-label="文章分類篩選"></div>
+          <input type="search" class="search-input" id="journalSearch" placeholder="搜尋文章標題或關鍵字…" aria-label="搜尋隨筆" />
+        </div>
+        <div class="journal-grid" id="journalGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Chris Lin · Personal Lifestyle Journal</div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="index.html">首頁</a>
+        <a href="photos.html">生活相簿</a>
+        <a href="videos.html">日常影音</a>
+        <a href="food-map.html">美食地圖</a>
+        <a href="about.html">關於我</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Article Reader Modal -->
+  <div class="modal-backdrop" id="articleModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="文章閱讀視窗">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" aria-label="關閉">✕</button>
+      <img id="articleCover" class="article-cover" src="" alt="" />
+      <div class="article-body">
+        <div class="post-meta" id="articleMeta"></div>
+        <h3 id="articleTitle"></h3>
+        <div id="articleContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

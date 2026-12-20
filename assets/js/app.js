@@ -1,0 +1,812 @@
+/**
+ * Chris Lin — Multi-Page Nordic Lifestyle Blog App
+ */
+(function () {
+  'use strict';
+
+  const data = window.CHRIS_DATA;
+  if (!data) return;
+
+  const page = document.body.dataset.page || 'home';
+
+  /* ---------- Utilities ---------- */
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function qs(sel, root = document) {
+    return root.querySelector(sel);
+  }
+
+  function qsa(sel, root = document) {
+    return Array.from(root.querySelectorAll(sel));
+  }
+
+  /* ---------- Theme Toggle ---------- */
+  function initTheme() {
+    const toggle = qs('#themeToggle');
+    const html = document.documentElement;
+
+    function updateLabel(theme) {
+      if (!toggle) return;
+      const isDark = theme === 'dark';
+      toggle.setAttribute('aria-pressed', String(isDark));
+      toggle.setAttribute('aria-label', isDark ? '切換為淺色模式' : '切換為深色模式');
+      const icon = qs('.theme-icon', toggle);
+      const label = qs('.theme-label', toggle);
+      if (icon) icon.textContent = isDark ? '☀' : '☾';
+      if (label) label.textContent = isDark ? '淺色' : '夜間';
+    }
+
+    const current = html.getAttribute('data-theme') || 'light';
+    updateLabel(current);
+
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('chris-theme', next);
+        } catch (e) {}
+        updateLabel(next);
+      });
+    }
+  }
+
+  /* ---------- Mobile Menu ---------- */
+  function initMobileMenu() {
+    const btn = qs('#menuToggle');
+    const nav = qs('#navLinks');
+    if (!btn || !nav) return;
+
+    btn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? '✕' : '☰';
+    });
+
+    qsa('a', nav).forEach((link) => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = '☰';
+      });
+    });
+  }
+
+  /* ---------- Reveal on Scroll ---------- */
+  function initReveal() {
+    const targets = qsa('.reveal');
+    if (!targets.length) return;
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('visible'));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    targets.forEach((el) => observer.observe(el));
+  }
+
+  /* ---------- Shared Modals ---------- */
+  function bindModalClose(backdrop, onClose) {
+    if (!backdrop) return;
+    const closeBtn = qs('.modal-close', backdrop);
+    function close() {
+      backdrop.classList.remove('open');
+      backdrop.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (typeof onClose === 'function') onClose();
+    }
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && backdrop.classList.contains('open')) close();
+    });
+    return close;
+  }
+
+  /* ---------- Article Modal ---------- */
+  function createArticleReader() {
+    const modal = qs('#articleModal');
+    if (!modal) return null;
+    bindModalClose(modal);
+
+    function openPost(postId) {
+      const post = data.posts.find((p) => p.id === postId);
+      if (!post) return;
+      qs('#articleCover', modal).src = post.cover;
+      qs('#articleCover', modal).alt = post.title;
+      qs('#articleMeta', modal).innerHTML = `
+        <span class="post-cat">${escapeHtml(post.category)}</span>
+        <span>·</span>
+        <span>${escapeHtml(post.date)}</span>
+        <span>·</span>
+        <span>${escapeHtml(post.readTime)}</span>
+      `;
+      qs('#articleTitle', modal).textContent = post.title;
+      qs('#articleContent', modal).innerHTML = post.content
+        .map((para) => `<p>${escapeHtml(para)}</p>`)
+        .join('');
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    return { openPost };
+  }
+
+  /* ---------- Photo Lightbox ---------- */
+  function createPhotoLightbox() {
+    const modal = qs('#lightboxModal');
+    if (!modal) return null;
+    bindModalClose(modal);
+
+    let list = data.photos;
+    let index = 0;
+
+    function render() {
+      const item = list[index];
+      if (!item) return;
+      const img = qs('#lightboxImg', modal);
+      img.src = item.src;
+      img.alt = item.title;
+      qs('#lightboxTitle', modal).textContent = item.title;
+      qs('#lightboxCaption', modal).textContent = item.caption;
+      qs('#lightboxExif', modal).innerHTML = `
+        <div>${escapeHtml(item.location)} · ${escapeHtml(item.date)}</div>
+        <div>${escapeHtml(item.camera)}</div>
+      `;
+    }
+
+    function open(photoId, currentList) {
+      list = currentList && currentList.length ? currentList : data.photos;
+      const found = list.findIndex((p) => p.id === photoId);
+      index = found >= 0 ? found : 0;
+      render();
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function step(delta) {
+      if (!list.length) return;
+      index = (index + delta + list.length) % list.length;
+      render();
+    }
+
+    const prevBtn = qs('#lightboxPrev', modal);
+    const nextBtn = qs('#lightboxNext', modal);
+    if (prevBtn) prevBtn.addEventListener('click', () => step(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => step(1));
+
+    document.addEventListener('keydown', (e) => {
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'ArrowRight') step(1);
+    });
+
+    return { open };
+  }
+
+  /* ---------- Video Modal ---------- */
+  function createVideoPlayer() {
+    const modal = qs('#videoModal');
+    if (!modal) return null;
+    const stage = qs('#videoStage', modal);
+
+    bindModalClose(modal, () => {
+      if (stage) stage.innerHTML = '';
+    });
+
+    function openVideo(videoId) {
+      const item = data.videos.find((v) => v.id === videoId);
+      if (!item) return;
+
+      if (item.youtubeId) {
+        stage.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(
+          item.youtubeId
+        )}?autoplay=1&rel=0" title="${escapeHtml(
+          item.title
+        )}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      } else if (item.videoUrl) {
+        stage.innerHTML = `<video src="${escapeHtml(item.videoUrl)}" controls autoplay playsinline></video>`;
+      } else {
+        stage.innerHTML = `
+          <div class="video-placeholder">
+            <img src="${escapeHtml(item.thumbnail)}" alt="${escapeHtml(item.title)}" />
+            <div class="video-placeholder-msg">
+              <strong>範例影音預覽位</strong>
+              <p>打開 <code>assets/js/data.js</code>，在對應影片填入 <code>youtubeId</code> 或本機 <code>videoUrl</code> 路徑，即可在此直接播放你的日常 Vlog。</p>
+            </div>
+          </div>
+        `;
+      }
+
+      qs('#videoModalTitle', modal).textContent = item.title;
+      qs('#videoModalDesc', modal).textContent = `${item.location} · ${item.date} · ${item.description}`;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    return { openVideo };
+  }
+
+  /* ---------- Card Builders ---------- */
+  function postCardHtml(post, linkToPage) {
+    const attrs = linkToPage
+      ? `data-href="journal.html#${escapeHtml(post.id)}"`
+      : `data-post-id="${escapeHtml(post.id)}"`;
+    return `
+      <article class="post-card" ${attrs} tabindex="0" role="button">
+        <div class="post-thumb">
+          <img src="${escapeHtml(post.cover)}" alt="${escapeHtml(post.title)}" loading="lazy" />
+        </div>
+        <div>
+          <div class="post-meta">
+            <span class="post-cat">${escapeHtml(post.category)}</span>
+            <span>·</span>
+            <span>${escapeHtml(post.date)}</span>
+            <span>·</span>
+            <span>${escapeHtml(post.readTime)}</span>
+          </div>
+          <h3 class="post-title">${escapeHtml(post.title)}</h3>
+          <p class="post-excerpt">${escapeHtml(post.excerpt)}</p>
+          <span class="read-link">閱讀全文 →</span>
+        </div>
+      </article>
+    `;
+  }
+
+  function photoCardHtml(photo) {
+    return `
+      <figure class="photo-card" data-photo-id="${escapeHtml(photo.id)}" tabindex="0" role="button">
+        <div class="photo-frame">
+          <img src="${escapeHtml(photo.src)}" alt="${escapeHtml(photo.title)}" loading="lazy" />
+        </div>
+        <figcaption class="photo-info">
+          <div class="photo-top">
+            <h3 class="photo-title">${escapeHtml(photo.title)}</h3>
+            <span class="photo-date">${escapeHtml(photo.date)}</span>
+          </div>
+          <div class="photo-loc">${escapeHtml(photo.location)} · ${escapeHtml(photo.category)}</div>
+        </figcaption>
+      </figure>
+    `;
+  }
+
+  function videoCardHtml(video) {
+    return `
+      <article class="video-card" data-video-id="${escapeHtml(video.id)}" tabindex="0" role="button">
+        <div class="video-thumb">
+          <img src="${escapeHtml(video.thumbnail)}" alt="${escapeHtml(video.title)}" loading="lazy" />
+          <div class="video-play-badge"><span class="play-circle" aria-hidden="true">▶</span></div>
+          <span class="video-duration">${escapeHtml(video.duration)}</span>
+        </div>
+        <div class="video-body">
+          <div class="video-meta">
+            <span class="video-cat">${escapeHtml(video.category)}</span>
+            <span>${escapeHtml(video.date)}</span>
+          </div>
+          <h3 class="video-title">${escapeHtml(video.title)}</h3>
+          <p class="video-desc">${escapeHtml(video.description)}</p>
+        </div>
+      </article>
+    `;
+  }
+
+  /* ---------- Page: Home ---------- */
+  function initHome() {
+    const statPhotos = qs('#statPhotos');
+    const statVideos = qs('#statVideos');
+    const statSpots = qs('#statSpots');
+    if (statPhotos) statPhotos.textContent = String(data.photos.length).padStart(2, '0');
+    if (statVideos) statVideos.textContent = String(data.videos.length).padStart(2, '0');
+    if (statSpots) statSpots.textContent = String(data.foodSpots.length).padStart(2, '0');
+
+    const journalWrap = qs('#homeJournalGrid');
+    if (journalWrap) {
+      journalWrap.innerHTML = data.posts.slice(0, 2).map((p) => postCardHtml(p, true)).join('');
+      qsa('[data-href]', journalWrap).forEach((card) => {
+        const go = () => {
+          window.location.href = card.dataset.href;
+        };
+        card.addEventListener('click', go);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            go();
+          }
+        });
+      });
+    }
+
+    const lightbox = createPhotoLightbox();
+    const photoWrap = qs('#homePhotoGrid');
+    if (photoWrap) {
+      const previewPhotos = data.photos.slice(0, 3);
+      photoWrap.innerHTML = previewPhotos.map(photoCardHtml).join('');
+      qsa('[data-photo-id]', photoWrap).forEach((card) => {
+        const open = () => lightbox && lightbox.open(card.dataset.photoId, previewPhotos);
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+    }
+
+    const videoPlayer = createVideoPlayer();
+    const videoWrap = qs('#homeVideoGrid');
+    if (videoWrap) {
+      videoWrap.innerHTML = data.videos.slice(0, 3).map(videoCardHtml).join('');
+      qsa('[data-video-id]', videoWrap).forEach((card) => {
+        const open = () => videoPlayer && videoPlayer.openVideo(card.dataset.videoId);
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+    }
+
+    const foodWrap = qs('#homeFoodGrid');
+    if (foodWrap) {
+      foodWrap.innerHTML = data.foodSpots
+        .slice(0, 3)
+        .map(
+          (spot) => `
+          <a class="food-preview-card" href="food-map.html#${escapeHtml(spot.id)}">
+            <div class="food-preview-thumb">
+              <img src="${escapeHtml(spot.photo)}" alt="${escapeHtml(spot.name)}" loading="lazy" />
+            </div>
+            <div class="food-preview-body">
+              <div class="spot-header">
+                <h3 class="spot-name">${escapeHtml(spot.name)}</h3>
+                <span class="spot-rating">★ ${spot.rating.toFixed(1)}</span>
+              </div>
+              <div class="spot-tags">
+                <span class="spot-tag spot-tag-accent">${escapeHtml(spot.category)}</span>
+                <span class="spot-tag">${escapeHtml(spot.city)} · ${escapeHtml(spot.area)}</span>
+              </div>
+              <p class="spot-note">${escapeHtml(spot.note)}</p>
+              <span class="read-link" style="margin-top:auto;">在地圖上查看 →</span>
+            </div>
+          </a>
+        `
+        )
+        .join('');
+    }
+  }
+
+  /* ---------- Page: Journal ---------- */
+  function initJournal() {
+    const grid = qs('#journalGrid');
+    const filterBar = qs('#journalFilters');
+    const searchInput = qs('#journalSearch');
+    const counter = qs('#journalCounter');
+    const reader = createArticleReader();
+    if (!grid) return;
+
+    const categories = ['全部', ...new Set(data.posts.map((p) => p.category))];
+    let activeCat = '全部';
+    let keyword = '';
+
+    if (filterBar) {
+      filterBar.innerHTML = categories
+        .map(
+          (c) =>
+            `<button type="button" class="filter-pill ${c === '全部' ? 'active' : ''}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
+        )
+        .join('');
+      qsa('.filter-pill', filterBar).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          qsa('.filter-pill', filterBar).forEach((b) => b.classList.toggle('active', b === btn));
+          render();
+        });
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        keyword = e.target.value.trim().toLowerCase();
+        render();
+      });
+    }
+
+    function render() {
+      const filtered = data.posts.filter((p) => {
+        const matchCat = activeCat === '全部' || p.category === activeCat;
+        const matchKey =
+          !keyword ||
+          p.title.toLowerCase().includes(keyword) ||
+          p.excerpt.toLowerCase().includes(keyword) ||
+          p.category.toLowerCase().includes(keyword);
+        return matchCat && matchKey;
+      });
+
+      if (counter) counter.textContent = `共 ${filtered.length} 篇隨筆`;
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">找不到符合條件的文章，換個關鍵字試試看。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((p) => postCardHtml(p, false)).join('');
+      qsa('[data-post-id]', grid).forEach((card) => {
+        const open = () => reader && reader.openPost(card.dataset.postId);
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+    }
+
+    render();
+
+    const hashId = window.location.hash.replace('#', '');
+    if (hashId && reader && data.posts.some((p) => p.id === hashId)) {
+      reader.openPost(hashId);
+    }
+  }
+
+  /* ---------- Page: Photos ---------- */
+  function initPhotos() {
+    const grid = qs('#photoGrid');
+    const filterBar = qs('#photoFilters');
+    const counter = qs('#photoCounter');
+    const lightbox = createPhotoLightbox();
+    if (!grid) return;
+
+    const categories = ['全部', ...new Set(data.photos.map((p) => p.category))];
+    let activeCat = '全部';
+
+    if (filterBar) {
+      filterBar.innerHTML = categories
+        .map(
+          (c) =>
+            `<button type="button" class="filter-pill ${c === '全部' ? 'active' : ''}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
+        )
+        .join('');
+      qsa('.filter-pill', filterBar).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          qsa('.filter-pill', filterBar).forEach((b) => b.classList.toggle('active', b === btn));
+          render();
+        });
+      });
+    }
+
+    function render() {
+      const filtered =
+        activeCat === '全部' ? data.photos : data.photos.filter((p) => p.category === activeCat);
+      if (counter) counter.textContent = `共 ${filtered.length} 張攝影紀錄`;
+      grid.innerHTML = filtered.map(photoCardHtml).join('');
+      qsa('[data-photo-id]', grid).forEach((card) => {
+        const open = () => lightbox && lightbox.open(card.dataset.photoId, filtered);
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+    }
+
+    render();
+  }
+
+  /* ---------- Page: Videos ---------- */
+  function initVideos() {
+    const featuredWrap = qs('#featuredVideo');
+    const grid = qs('#videoGrid');
+    const filterBar = qs('#videoFilters');
+    const counter = qs('#videoCounter');
+    const player = createVideoPlayer();
+    if (!grid) return;
+
+    if (featuredWrap && data.videos.length) {
+      const top = data.videos[0];
+      featuredWrap.innerHTML = `
+        <div class="video-thumb">
+          <img src="${escapeHtml(top.thumbnail)}" alt="${escapeHtml(top.title)}" />
+          <div class="video-play-badge"><span class="play-circle" aria-hidden="true">▶</span></div>
+          <span class="video-duration">${escapeHtml(top.duration)}</span>
+        </div>
+        <div>
+          <span class="eyebrow">LATEST VLOG</span>
+          <h2>${escapeHtml(top.title)}</h2>
+          <p class="page-desc" style="margin-bottom:20px;">${escapeHtml(top.description)}</p>
+          <div class="post-meta" style="margin-bottom:22px;">
+            <span class="post-cat">${escapeHtml(top.category)}</span>
+            <span>·</span>
+            <span>${escapeHtml(top.location)}</span>
+            <span>·</span>
+            <span>${escapeHtml(top.date)}</span>
+          </div>
+          <span class="btn btn-primary">播放這支影片 ▶</span>
+        </div>
+      `;
+      featuredWrap.addEventListener('click', () => player && player.openVideo(top.id));
+    }
+
+    const categories = ['全部', ...new Set(data.videos.map((v) => v.category))];
+    let activeCat = '全部';
+
+    if (filterBar) {
+      filterBar.innerHTML = categories
+        .map(
+          (c) =>
+            `<button type="button" class="filter-pill ${c === '全部' ? 'active' : ''}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
+        )
+        .join('');
+      qsa('.filter-pill', filterBar).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          qsa('.filter-pill', filterBar).forEach((b) => b.classList.toggle('active', b === btn));
+          render();
+        });
+      });
+    }
+
+    function render() {
+      const filtered =
+        activeCat === '全部' ? data.videos : data.videos.filter((v) => v.category === activeCat);
+      if (counter) counter.textContent = `共 ${filtered.length} 支影音紀錄`;
+      grid.innerHTML = filtered.map(videoCardHtml).join('');
+      qsa('[data-video-id]', grid).forEach((card) => {
+        const open = () => player && player.openVideo(card.dataset.videoId);
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+    }
+
+    render();
+  }
+
+  /* ---------- Page: Food Map ---------- */
+  function initFoodMap() {
+    const listWrap = qs('#foodList');
+    const catBar = qs('#foodCatFilters');
+    const cityBar = qs('#foodCityFilters');
+    const counter = qs('#foodCounter');
+    const resetBtn = qs('#mapResetBtn');
+    const mapEl = qs('#foodMap');
+    if (!listWrap || !mapEl) return;
+
+    const categories = ['全部', ...new Set(data.foodSpots.map((s) => s.category))];
+    const cities = ['全部城市', ...new Set(data.foodSpots.map((s) => s.city))];
+    let activeCat = '全部';
+    let activeCity = '全部城市';
+    let selectedId = null;
+
+    let map = null;
+    let markerLayer = null;
+    const markersById = new Map();
+
+    if (typeof window.L !== 'undefined') {
+      map = window.L.map(mapEl, { scrollWheelZoom: false }).setView([24.25, 121.05], 7);
+      window.L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        subdomains: 'abcd',
+        maxZoom: 19
+      }).addTo(map);
+      markerLayer = window.L.layerGroup().addTo(map);
+    }
+
+    function buildPinIcon(isActive) {
+      return window.L.divIcon({
+        className: 'nordic-pin-wrapper',
+        html: `<div class="nordic-pin ${isActive ? 'active' : ''}"></div>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 28],
+        popupAnchor: [0, -28]
+      });
+    }
+
+    function getFiltered() {
+      return data.foodSpots.filter((s) => {
+        const okCat = activeCat === '全部' || s.category === activeCat;
+        const okCity = activeCity === '全部城市' || s.city === activeCity;
+        return okCat && okCity;
+      });
+    }
+
+    function selectSpot(spotId, panMap = true) {
+      selectedId = spotId;
+      qsa('.spot-card', listWrap).forEach((card) => {
+        const isMatch = card.dataset.spotId === spotId;
+        card.classList.toggle('active', isMatch);
+        if (isMatch && !panMap) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+
+      if (map) {
+        markersById.forEach((marker, id) => {
+          marker.setIcon(buildPinIcon(id === spotId));
+        });
+        const target = data.foodSpots.find((s) => s.id === spotId);
+        const marker = markersById.get(spotId);
+        if (target && marker && panMap) {
+          map.flyTo([target.lat, target.lng], 14, { duration: 0.7 });
+          marker.openPopup();
+        }
+      }
+    }
+
+    function fitAllMarkers(spots) {
+      if (!map || !spots.length) return;
+      if (spots.length === 1) {
+        map.setView([spots[0].lat, spots[0].lng], 14);
+        return;
+      }
+      const bounds = window.L.latLngBounds(spots.map((s) => [s.lat, s.lng]));
+      map.fitBounds(bounds, { padding: [46, 46] });
+    }
+
+    function render(shouldFit = true) {
+      const spots = getFiltered();
+      if (counter) counter.textContent = `收錄 ${spots.length} 間私藏好店`;
+
+      if (!spots.length) {
+        listWrap.innerHTML = `<div class="empty-state">這個分類目前還沒有收錄店家。</div>`;
+      } else {
+        listWrap.innerHTML = spots
+          .map(
+            (spot) => `
+            <article class="spot-card ${spot.id === selectedId ? 'active' : ''}" data-spot-id="${escapeHtml(spot.id)}">
+              <div class="spot-thumb">
+                <img src="${escapeHtml(spot.photo)}" alt="${escapeHtml(spot.name)}" loading="lazy" />
+              </div>
+              <div>
+                <div class="spot-header">
+                  <h3 class="spot-name">${escapeHtml(spot.name)}</h3>
+                  <span class="spot-rating">★ ${spot.rating.toFixed(1)}</span>
+                </div>
+                <div class="spot-tags">
+                  <span class="spot-tag spot-tag-accent">${escapeHtml(spot.category)}</span>
+                  <span class="spot-tag">${escapeHtml(spot.city)} · ${escapeHtml(spot.area)}</span>
+                  <span class="spot-tag">${escapeHtml(spot.price)}</span>
+                </div>
+                <p class="spot-note">${escapeHtml(spot.note)}</p>
+                <div class="spot-footer">
+                  <span>必點：${escapeHtml(spot.mustOrder)}</span>
+                  <a class="spot-map-link" href="${escapeHtml(spot.googleMapsUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Maps ↗</a>
+                </div>
+              </div>
+            </article>
+          `
+          )
+          .join('');
+
+        qsa('.spot-card', listWrap).forEach((card) => {
+          card.addEventListener('click', () => selectSpot(card.dataset.spotId, true));
+        });
+      }
+
+      if (map && markerLayer) {
+        markerLayer.clearLayers();
+        markersById.clear();
+
+        spots.forEach((spot) => {
+          const marker = window.L.marker([spot.lat, spot.lng], {
+            icon: buildPinIcon(spot.id === selectedId)
+          });
+          marker.bindPopup(`
+            <div class="popup-box">
+              <strong>${escapeHtml(spot.name)}</strong>
+              <p>${escapeHtml(spot.city)} ${escapeHtml(spot.area)} · ★ ${spot.rating.toFixed(1)}<br/>必點：${escapeHtml(spot.mustOrder)}</p>
+              <a href="${escapeHtml(spot.googleMapsUrl)}" target="_blank" rel="noopener">開啟 Google Maps 導航 ↗</a>
+            </div>
+          `);
+          marker.on('click', () => selectSpot(spot.id, false));
+          marker.addTo(markerLayer);
+          markersById.set(spot.id, marker);
+        });
+
+        if (shouldFit) fitAllMarkers(spots);
+      }
+    }
+
+    if (catBar) {
+      catBar.innerHTML = categories
+        .map(
+          (c) =>
+            `<button type="button" class="filter-pill ${c === '全部' ? 'active' : ''}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
+        )
+        .join('');
+      qsa('.filter-pill', catBar).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          qsa('.filter-pill', catBar).forEach((b) => b.classList.toggle('active', b === btn));
+          render(true);
+        });
+      });
+    }
+
+    if (cityBar) {
+      cityBar.innerHTML = cities
+        .map(
+          (c) =>
+            `<button type="button" class="filter-pill ${c === '全部城市' ? 'active' : ''}" data-city="${escapeHtml(c)}">${escapeHtml(c)}</button>`
+        )
+        .join('');
+      qsa('.filter-pill', cityBar).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCity = btn.dataset.city;
+          qsa('.filter-pill', cityBar).forEach((b) => b.classList.toggle('active', b === btn));
+          render(true);
+        });
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        selectedId = null;
+        render(true);
+      });
+    }
+
+    render(true);
+
+    const hashId = window.location.hash.replace('#', '');
+    if (hashId && data.foodSpots.some((s) => s.id === hashId)) {
+      setTimeout(() => selectSpot(hashId, true), 250);
+    }
+  }
+
+  /* ---------- Page: About ---------- */
+  function initAbout() {
+    const counts = qs('#aboutCounts');
+    if (counts) {
+      counts.innerHTML = `
+        <div><span class="stat-num">${String(data.posts.length).padStart(2, '0')}</span><span class="stat-label">生活隨筆</span></div>
+        <div><span class="stat-num">${String(data.photos.length).padStart(2, '0')}</span><span class="stat-label">攝影相片</span></div>
+        <div><span class="stat-num">${String(data.foodSpots.length).padStart(2, '0')}</span><span class="stat-label">美食地標</span></div>
+      `;
+    }
+  }
+
+  /* ---------- Boot ---------- */
+  initTheme();
+  initMobileMenu();
+
+  if (page === 'home') initHome();
+  if (page === 'journal') initJournal();
+  if (page === 'photos') initPhotos();
+  if (page === 'videos') initVideos();
+  if (page === 'food-map') initFoodMap();
+  if (page === 'about') initAbout();
+
+  initReveal();
+})();

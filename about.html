@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>關於我｜Chris Lin</title>
+  <meta name="description" content="關於 Chris Lin：生活哲學、攝影習慣、飲食紀錄標準與聯絡連結。" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('chris-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="about">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" aria-label="Chris Lin 首頁">
+        <span class="brand-name">Chris Lin</span>
+        <span class="brand-tag">LIFE &amp; JOURNAL</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="主導覽列">
+        <a href="index.html">首頁</a>
+        <a href="journal.html">生活隨筆</a>
+        <a href="photos.html">生活相簿</a>
+        <a href="videos.html">日常影音</a>
+        <a href="food-map.html">美食地圖</a>
+        <a href="about.html" class="active">關於我</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="切換深色模式" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-label">夜間</span>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom:72px;">
+      <div class="container about-hero-grid">
+        <div class="about-photo">
+          <img src="assets/images/photo-street.jpg" alt="Chris Lin 街區漫步光影" />
+        </div>
+        <div>
+          <span class="eyebrow">ABOUT CHRIS LIN</span>
+          <h1 class="page-title">嗨，我是 Chris Lin。</h1>
+          <p class="hero-desc" style="max-width:560px;">
+            平常喜歡帶著相機在城市巷弄裡散步、週末開著車往海邊走，也熱愛發掘安靜的獨立咖啡館與誠懇的老味道。
+          </p>
+          <p class="hero-desc" style="max-width:560px;">
+            建立這個個人網站的初衷很單純：替自己的生活留下一個不受社群演算法干擾的數位書房。以北歐簡約的配色與留白為底，讓照片、影片、文字與美食地圖各自擁有最舒服的閱讀空間。
+          </p>
+          <div class="hero-stats" id="aboutCounts"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">WHAT I COLLECT</span>
+            <h2 class="section-title">記錄生活的三個方向</h2>
+          </div>
+        </div>
+        <div class="info-grid-3">
+          <div class="info-card">
+            <h3>光影與日常攝影</h3>
+            <p>偏好 28mm 與 35mm 視角，喜歡下午四點到五點的斜陽、木質紋理與真實未經雕飾的街頭氣息。</p>
+          </div>
+          <div class="info-card">
+            <h3>保留現場聲的短片</h3>
+            <p>比起高節奏剪輯，更喜歡留下手沖水聲、海浪與城市背景音，把當下的氛圍完整存進片段裡。</p>
+          </div>
+          <div class="info-card">
+            <h3>只收錄回訪店的美食地圖</h3>
+            <p>不以網紅打卡為標準，只記錄親自吃過、空間舒服或味道令人想念的好店，持續更新中。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="about-card">
+          <div>
+            <span class="eyebrow">CONNECT</span>
+            <h2 class="section-title" style="margin-bottom:12px;">交流與社群</h2>
+            <p class="page-desc">
+              如果你也有想推薦的咖啡廳、私藏麵店，或者想交流攝影與旅行路線，歡迎透過以下連結找到我。
+            </p>
+          </div>
+          <div class="about-links">
+            <a href="https://github.com/enzo-chrislin" target="_blank" rel="noopener" class="social-row">
+              <span>GitHub</span>
+              <span class="social-handle">@enzo-chrislin ↗</span>
+            </a>
+            <a href="mailto:yiter.chris.lin@gmail.com" class="social-row">
+              <span>Email</span>
+              <span class="social-handle">yiter.chris.lin@gmail.com ↗</span>
+            </a>
+            <a href="food-map.html" class="social-row">
+              <span>私藏美食地圖</span>
+              <span class="social-handle">立即查看全部點位 →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Chris Lin · Personal Lifestyle Journal</div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="index.html">首頁</a>
+        <a href="journal.html">生活隨筆</a>
+        <a href="photos.html">生活相簿</a>
+        <a href="videos.html">日常影音</a>
+        <a href="food-map.html">美食地圖</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

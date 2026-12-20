@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>美食地圖｜Chris Lin</title>
+  <meta name="description" content="Chris Lin 的私藏互動美食地圖：收錄台北、台中、花蓮、台南的咖啡甜點、在地小吃與深夜食堂筆記。" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('chris-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="food-map">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" aria-label="Chris Lin 首頁">
+        <span class="brand-name">Chris Lin</span>
+        <span class="brand-tag">LIFE &amp; JOURNAL</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="主導覽列">
+        <a href="index.html">首頁</a>
+        <a href="journal.html">生活隨筆</a>
+        <a href="photos.html">生活相簿</a>
+        <a href="videos.html">日常影音</a>
+        <a href="food-map.html" class="active">美食地圖</a>
+        <a href="about.html">關於我</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="切換深色模式" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-label">夜間</span>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div>
+          <span class="eyebrow">CURATED FOOD MAP</span>
+          <h1 class="page-title">美食地圖</h1>
+          <p class="page-desc">
+            每一枚地標都是親自造訪、願意帶朋友再去的口袋名單。點選右側店家卡片或地圖圖釘即可同步定位，並一鍵開啟 Google Maps 導航。
+          </p>
+        </div>
+        <div class="page-counter" id="foodCounter">收錄 6 間私藏好店</div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:36px;">
+      <div class="container">
+        <div class="toolbar">
+          <div class="filter-bar" id="foodCatFilters" role="tablist" aria-label="料理分類篩選"></div>
+          <div class="filter-bar" id="foodCityFilters" role="tablist" aria-label="城市篩選"></div>
+        </div>
+
+        <div class="food-layout">
+          <div class="map-panel">
+            <button type="button" class="map-reset-btn" id="mapResetBtn">重置全覽視角</button>
+            <div id="foodMap" aria-label="Chris Lin 互動美食地圖"></div>
+          </div>
+          <div class="food-list" id="foodList" aria-label="美食口袋清單"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Chris Lin · Personal Lifestyle Journal</div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="index.html">首頁</a>
+        <a href="journal.html">生活隨筆</a>
+        <a href="photos.html">生活相簿</a>
+        <a href="videos.html">日常影音</a>
+        <a href="about.html">關於我</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

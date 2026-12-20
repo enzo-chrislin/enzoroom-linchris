@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生活相簿｜Chris Lin</title>
+  <meta name="description" content="Chris Lin 的生活攝影相簿：街拍日常、旅行風景、咖啡與食、生活光影紀錄。" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('chris-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="photos">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" aria-label="Chris Lin 首頁">
+        <span class="brand-name">Chris Lin</span>
+        <span class="brand-tag">LIFE &amp; JOURNAL</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="主導覽列">
+        <a href="index.html">首頁</a>
+        <a href="journal.html">生活隨筆</a>
+        <a href="photos.html" class="active">生活相簿</a>
+        <a href="videos.html">日常影音</a>
+        <a href="food-map.html">美食地圖</a>
+        <a href="about.html">關於我</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="切換深色模式" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-label">夜間</span>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div>
+          <span class="eyebrow">PHOTO ARCHIVE</span>
+          <h1 class="page-title">生活相簿</h1>
+          <p class="page-desc">
+            用自然光線與克制色彩保存日常片段。點擊任意照片可開啟全螢幕燈箱，支援鍵盤左右方向鍵瀏覽。
+          </p>
+        </div>
+        <div class="page-counter" id="photoCounter">共 6 張攝影紀錄</div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:42px;">
+      <div class="container">
+        <div class="toolbar">
+          <div class="filter-bar" id="photoFilters" role="tablist" aria-label="相簿分類篩選"></div>
+        </div>
+        <div class="gallery-grid" id="photoGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Chris Lin · Personal Lifestyle Journal</div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="index.html">首頁</a>
+        <a href="journal.html">生活隨筆</a>
+        <a href="videos.html">日常影音</a>
+        <a href="food-map.html">美食地圖</a>
+        <a href="about.html">關於我</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="相片檢視燈箱">
+    <div class="modal-dialog lightbox-dialog">
+      <button type="button" class="modal-close" aria-label="關閉">✕</button>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="上一張">‹</button>
+        <img id="lightboxImg" src="" alt="" />
+        <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="下一張">›</button>
+      </div>
+      <div class="lightbox-meta">
+        <div>
+          <h3 id="lightboxTitle"></h3>
+          <p id="lightboxCaption"></p>
+        </div>
+        <div class="lightbox-exif" id="lightboxExif"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

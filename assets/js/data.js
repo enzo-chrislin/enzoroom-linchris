@@ -1,0 +1,310 @@
+/**
+ * Chris Lin 個人生活部落格 — 內容資料檔
+ * ---------------------------------------------------------
+ * 日後想新增照片、影片、美食地圖店家或生活隨筆，
+ * 只需要編輯這個檔案並推送至 GitHub 即可自動更新網站。
+ */
+
+window.CHRIS_DATA = {
+  site: {
+    title: 'Chris Lin',
+    eyebrow: 'PERSONAL LIFESTYLE JOURNAL',
+    headline: '收藏日常的光影、\n旅途與城市味道。',
+    intro:
+      '嗨，我是 Chris Lin。這裡是我的個人生活筆記——記錄日常隨手拍下的光線與街景、剪進生活的短片片段，還有一張持續更新、只收錄真心會回訪的私藏美食地圖。',
+    location: 'Taiwan · Living Slowly',
+    social: [
+      { label: 'Instagram', href: 'https://instagram.com/', handle: '@chrislin' },
+      { label: 'YouTube', href: 'https://youtube.com/', handle: 'Chris Lin Vlog' },
+      { label: 'GitHub', href: 'https://github.com/enzo-chrislin', handle: 'enzo-chrislin' }
+    ]
+  },
+
+  /**
+   * 1. 生活隨筆 (Journal / Blog)
+   */
+  posts: [
+    {
+      id: 'post-morning-brew',
+      title: '週日早晨的慢沖儀式：在光線剛好的窗邊，留一段空白給自己',
+      category: '生活節奏',
+      date: '2026.12.18',
+      readTime: '3 分鐘閱讀',
+      cover: 'assets/images/hero-lifestyle.jpg',
+      excerpt:
+        '忙碌的一週過後，最療癒的往往不是遠行，而是九點鐘灑進木桌的斜陽、剛磨好的淺焙豆香，與翻開筆記本的那十五分鐘。',
+      content: [
+        '以前總覺得休假一定要把行程排滿才算充實，這兩年反而越來越喜歡「留白」的週末。不用趕著出門，先拉開亞麻窗簾讓光線慢慢進來，燒一壺九十度的水，聽手沖壺細水柱落進濾杯的聲音。',
+        '桌上習慣放著一台老底片機和一本無格線筆記本。沒有什麼非寫不可的大事，只是把這週遇到的好店、突然閃過的靈感，或是單純覺得很舒服的天氣記下來。',
+        '這個網站也是在這樣的心情下誕生的——比起演算法推播的短暫動態，我更想要一個像北歐房間一樣安靜、乾淨的空間，讓照片、影片和美食記憶可以慢慢累積。'
+      ]
+    },
+    {
+      id: 'post-taipei-alley',
+      title: '巷弄散步計畫：用 35mm 焦段，重新認識每天經過的街景',
+      category: '攝影觀察',
+      date: '2026.12.11',
+      readTime: '4 分鐘閱讀',
+      cover: 'assets/images/photo-street.jpg',
+      excerpt:
+        '午後四點半是城市最溫柔的時刻。把耳機拿下來、放慢腳步，連轉角的老公寓、盆栽與單車影子都成了最好的構圖。',
+      content: [
+        '我們常常把相機留到出國旅行才拿出來，但真正最容易忘記、也最珍貴的，其實是平常生活的街區。',
+        '這個月開始給自己一個小練習：每週至少選一天下午，不設目的地在城市巷弄裡走四十分鐘。只帶一顆定焦鏡頭，專心觀察光影落在水泥牆與植物葉片上的層次。',
+        '拍久了會發現，台灣巷弄裡其實藏著很多極簡又耐看的角落——木框窗、手寫招牌、咖啡店門口的一張長椅，只要慢下來，每一條路都有故事。'
+      ]
+    },
+    {
+      id: 'post-east-coast',
+      title: '沿著太平洋慢開的兩天一夜：沒有必去清單的公路小旅行',
+      category: '旅途筆記',
+      date: '2026.11.29',
+      readTime: '5 分鐘閱讀',
+      cover: 'assets/images/photo-travel.jpg',
+      excerpt:
+        '把導航切到海岸線，看到喜歡的觀景台就停下來吹風。這趟旅程拍了幾段很安靜的短片，也把海風的顏色收進相簿裡。',
+      content: [
+        '出發前只訂好了落腳的民宿，其餘全部留給當下的天氣決定。過了中午雲層散開，整片太平洋在午後陽光下透出很純淨的藍綠色。',
+        '沿途停在一個幾乎沒有人的海岸步道，坐著看浪打在礁岩上將近一個小時。順手用手機和相機錄了幾段環境音——海浪聲、風吹過草坡的聲音，回來剪成三分鐘的小短片，工作累的時候打開看還是覺得很解壓。',
+        '好的旅行不一定要打卡十個景點，能記住一個下午的光線和海風，就已經很夠了。'
+      ]
+    },
+    {
+      id: 'post-food-map-rule',
+      title: '我的私藏美食地圖標準：只收錄「真心願意帶朋友回訪」的店',
+      category: '飲食紀錄',
+      date: '2026.11.15',
+      readTime: '3 分鐘閱讀',
+      cover: 'assets/images/food-noodles.jpg',
+      excerpt:
+        '手機裡存了上百個地標卻常常忘記哪家好吃？決定把真正吃過、想再訪的咖啡館、牛肉麵與深夜食堂整理成一張自己的地圖。',
+      content: [
+        '以前每次朋友問「附近有什麼推薦吃的？」我總要滑好久的 Google Maps 清單，還常忘記當時點了哪道菜最驚豔。',
+        '所以在這個網站裡做了一個「美食地圖」專區。每一筆收錄的店家都有三個條件：親自吃過、食材與空間有記憶點、而且會想帶朋友再來一次。',
+        '不管是巷口一碗湯頭清甜的紅燒牛肉麵、安靜適合工作的手沖咖啡，或是下班後可以放鬆小酌的深夜串燒，都會陸續更新在這張地圖上。'
+      ]
+    }
+  ],
+
+  /**
+   * 2. 生活相簿 (Photo Gallery)
+   * categories: '街拍日常' | '旅行風景' | '咖啡與食' | '生活光影'
+   */
+  photos: [
+    {
+      id: 'ph-01',
+      title: '晨光與手沖桌角',
+      category: '生活光影',
+      src: 'assets/images/hero-lifestyle.jpg',
+      location: '台北 · 居家日常',
+      date: '2026.12.18',
+      camera: '35mm · f/2.0 · Classic Chrome',
+      caption: '九點鐘穿過亞麻窗簾的柔和晨光，是一天最安靜的開始。',
+      featured: true
+    },
+    {
+      id: 'ph-02',
+      title: '午後四點半的靜謐巷弄',
+      category: '街拍日常',
+      src: 'assets/images/photo-street.jpg',
+      location: '台北 · 民生社區',
+      date: '2026.12.11',
+      camera: '35mm · f/2.8 · ISO 200',
+      caption: '樹影斜斜落在灰色牆面與老單車上，整條巷子像按了慢動作鍵。'
+    },
+    {
+      id: 'ph-03',
+      title: '太平洋的藍與黃昏海風',
+      category: '旅行風景',
+      src: 'assets/images/photo-travel.jpg',
+      location: '花蓮 · 台 11 線海岸',
+      date: '2026.11.29',
+      camera: '28mm · f/5.6 · ISO 100',
+      caption: '沿著海線公路走一段步道，日落前把整片海收進觀景窗。'
+    },
+    {
+      id: 'ph-04',
+      title: '慢燉琥珀湯頭的牛肉麵',
+      category: '咖啡與食',
+      src: 'assets/images/food-noodles.jpg',
+      location: '台北 · 大安區',
+      date: '2026.11.21',
+      camera: '50mm · f/2.0 · Natural Light',
+      caption: '剛上桌還冒著熱氣，牛腱軟嫩帶點微微花椒香，冬天吃特別滿足。'
+    },
+    {
+      id: 'ph-05',
+      title: '冰手沖與焦糖巴斯克',
+      category: '咖啡與食',
+      src: 'assets/images/food-coffee.jpg',
+      location: '台中 · 西區巷內',
+      date: '2026.11.14',
+      camera: '35mm · f/2.2 · ISO 160',
+      caption: '微酸果香的淺焙冰手沖，搭上半熟流心口感的巴斯克乳酪。'
+    },
+    {
+      id: 'ph-06',
+      title: '微醺的木質吧檯夜色',
+      category: '生活光影',
+      src: 'assets/images/food-bistro.jpg',
+      location: '台北 · 中山區',
+      date: '2026.11.02',
+      camera: '35mm · f/1.8 · ISO 800',
+      caption: '週五晚上的炭火串燒香氣與暖黃燈光，把一週的疲憊慢慢卸下。'
+    }
+  ],
+
+  /**
+   * 3. 日常影音 (Videos / Vlogs)
+   * 若要嵌入真實 YouTube 影片，填入 youtubeId（例如 'dQw4w9WgXcQ'）即可；
+   * 若要播放本機影片，將檔案放到 assets/videos/ 並填入 videoUrl。
+   */
+  videos: [
+    {
+      id: 'vid-01',
+      title: 'EP.12｜週日慢活晨間 Vlog：手沖咖啡、整理相簿與散步光影',
+      category: '日常 Vlog',
+      duration: '04:36',
+      date: '2026.12.17',
+      location: 'Taipei',
+      thumbnail: 'assets/images/hero-lifestyle.jpg',
+      description: '記錄一個沒有鬧鐘的週末早晨，從磨豆手沖到帶著相機下樓散步的安靜片段。',
+      youtubeId: '',
+      videoUrl: ''
+    },
+    {
+      id: 'vid-02',
+      title: 'EP.11｜東海岸 48 小時公路旅行：把海風與日落剪進三分鐘',
+      category: '旅行紀錄',
+      duration: '03:18',
+      date: '2026.11.30',
+      location: 'Hualien',
+      thumbnail: 'assets/images/photo-travel.jpg',
+      description: '保留大量原始環境音的公路短片，只有海浪、樹影與午後的橘色天空。',
+      youtubeId: '',
+      videoUrl: ''
+    },
+    {
+      id: 'vid-03',
+      title: 'EP.10｜台北咖啡與美食探店：三家私藏木質系小店分享',
+      category: '美食探店',
+      duration: '05:42',
+      date: '2026.11.16',
+      location: 'Taipei & Taichung',
+      thumbnail: 'assets/images/food-coffee.jpg',
+      description: '從下午的極簡手沖咖啡館，一路吃到夜晚的炭火居酒屋，一次整理推薦品項。',
+      youtubeId: '',
+      videoUrl: ''
+    }
+  ],
+
+  /**
+   * 4. 美食地圖 (Food Map)
+   * categories: '咖啡甜點' | '在地小吃' | '聚餐正餐' | '深夜食堂'
+   * lat / lng 為經緯度，可於 Google Maps 右鍵複製貼上
+   */
+  foodSpots: [
+    {
+      id: 'spot-01',
+      name: '木光手沖珈琲 Mokko Coffee',
+      category: '咖啡甜點',
+      city: '台北',
+      area: '民生社區',
+      rating: 4.9,
+      price: '$$ · NT$200–350',
+      lat: 25.0596,
+      lng: 121.5633,
+      address: '台北市松山區富錦街巷弄內',
+      mustOrder: '淺焙衣索比亞冰手沖、焦糖巴斯克乳酪',
+      note: '大面積自然採光配上淺色樺木桌，空間非常安靜。巴斯克外層焦香、中心綿密，是週末想帶書坐整個下午的首選。',
+      visitedDate: '2026.12',
+      photo: 'assets/images/food-coffee.jpg',
+      googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=25.0596,121.5633'
+    },
+    {
+      id: 'spot-02',
+      name: '巷口老湯牛肉麵',
+      category: '在地小吃',
+      city: '台北',
+      area: '大安區',
+      rating: 4.8,
+      price: '$ · NT$180–260',
+      lat: 25.0332,
+      lng: 121.5436,
+      address: '台北市大安區永康街周邊',
+      mustOrder: '半筋半肉紅燒牛肉麵、手炒花椒辣油',
+      note: '湯頭喝起來清甜不死鹹，帶一點淡淡中藥與牛骨醇香，牛筋燉到入口即化。建議加半匙店家自製辣油，層次立刻拉滿。',
+      visitedDate: '2026.11',
+      photo: 'assets/images/food-noodles.jpg',
+      googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=25.0332,121.5436'
+    },
+    {
+      id: 'spot-03',
+      name: '炭火小酌・森居 Bistro',
+      category: '深夜食堂',
+      city: '台北',
+      area: '中山區',
+      rating: 4.8,
+      price: '$$$ · NT$700–1,000',
+      lat: 25.0528,
+      lng: 121.5229,
+      address: '台北市中山區赤峰街附近',
+      mustOrder: '鹽烤雞腿蔥串、明太子山藥、柚子沙瓦',
+      note: '只有十二個吧檯座位的溫暖小店，炭火控溫非常精準，雞皮烤得微酥多汁。適合週五下班約一兩位好友慢慢聊。',
+      visitedDate: '2026.11',
+      photo: 'assets/images/food-bistro.jpg',
+      googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=25.0528,121.5229'
+    },
+    {
+      id: 'spot-04',
+      name: '白日樹影喫茶室',
+      category: '咖啡甜點',
+      city: '台中',
+      area: '西區',
+      rating: 4.7,
+      price: '$$ · NT$220–380',
+      lat: 24.1477,
+      lng: 120.6632,
+      address: '台中市西區美村路一段巷內',
+      mustOrder: '西西里檸檬氣泡咖啡、焙茶布丁',
+      note: '老宅改造的北歐風簡約空間，保留了磨石子地板與庭院綠意。布丁口感偏紮實帶淡淡茶韻，拍照跟味覺都在線。',
+      visitedDate: '2026.10',
+      photo: 'assets/images/photo-street.jpg',
+      googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=24.1477,120.6632'
+    },
+    {
+      id: 'spot-05',
+      name: '海風慢食餐桌',
+      category: '聚餐正餐',
+      city: '花蓮',
+      area: '壽豐海線',
+      rating: 4.9,
+      price: '$$ · NT$450–650',
+      lat: 23.8624,
+      lng: 121.6012,
+      address: '花蓮縣壽豐鄉台 11 線旁',
+      mustOrder: '香煎鬼頭刀定食、季節野菜湯',
+      note: '看得到海的木造餐廳，選用當天現撈漁獲與在地小農蔬菜，調味乾淨簡單卻很吃得出食材鮮甜，公路旅行必停的一站。',
+      visitedDate: '2026.11',
+      photo: 'assets/images/photo-travel.jpg',
+      googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=23.8624,121.6012'
+    },
+    {
+      id: 'spot-06',
+      name: '赤崁慢火乾麵舖',
+      category: '在地小吃',
+      city: '台南',
+      area: '中西區',
+      rating: 4.7,
+      price: '$ · NT$100–180',
+      lat: 22.9971,
+      lng: 120.2025,
+      address: '台南市中西區民權路周邊',
+      mustOrder: '手工麻醬乾麵、滷味拼盤、清燉綜合湯',
+      note: '看似簡單的一碗古早味乾麵，麻醬香氣濃郁但不膩口，配上熱騰騰的清燉湯，每次到台南都會特別繞過來吃一碗。',
+      visitedDate: '2026.09',
+      photo: 'assets/images/food-noodles.jpg',
+      googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=22.9971,120.2025'
+    }
+  ]
+};

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日常影音｜Chris Lin</title>
+  <meta name="description" content="Chris Lin 的日常 Vlog、旅行短片與美食探店影音紀錄。" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('chris-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="videos">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" aria-label="Chris Lin 首頁">
+        <span class="brand-name">Chris Lin</span>
+        <span class="brand-tag">LIFE &amp; JOURNAL</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="主導覽列">
+        <a href="index.html">首頁</a>
+        <a href="journal.html">生活隨筆</a>
+        <a href="photos.html">生活相簿</a>
+        <a href="videos.html" class="active">日常影音</a>
+        <a href="food-map.html">美食地圖</a>
+        <a href="about.html">關於我</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="切換深色模式" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-label">夜間</span>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div>
+          <span class="eyebrow">VLOG &amp; SHORT FILMS</span>
+          <h1 class="page-title">日常影音</h1>
+          <p class="page-desc">
+            用動態畫面與自然環境音記錄生活的流動。支援直接嵌入 YouTube 影片或播放本機短片。
+          </p>
+        </div>
+        <div class="page-counter" id="videoCounter">共 3 支影音紀錄</div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:42px;">
+      <div class="container">
+        <div class="featured-video" id="featuredVideo"></div>
+
+        <div class="toolbar">
+          <div class="filter-bar" id="videoFilters" role="tablist" aria-label="影片分類篩選"></div>
+        </div>
+        <div class="video-grid" id="videoGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Chris Lin · Personal Lifestyle Journal</div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="index.html">首頁</a>
+        <a href="journal.html">生活隨筆</a>
+        <a href="photos.html">生活相簿</a>
+        <a href="food-map.html">美食地圖</a>
+        <a href="about.html">關於我</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Video Player Modal -->
+  <div class="modal-backdrop" id="videoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="影片播放視窗">
+    <div class="modal-dialog lightbox-dialog">
+      <button type="button" class="modal-close" aria-label="關閉">✕</button>
+      <div class="video-stage" id="videoStage"></div>
+      <div class="video-modal-info">
+        <h3 id="videoModalTitle"></h3>
+        <p id="videoModalDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
