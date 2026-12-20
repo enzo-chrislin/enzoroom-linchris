@@ -95,10 +95,10 @@ window.CHRIS_DATA = {
       id: 'album-2026-europe-honeymoon',
       title: '2026 歐洲蜜月之旅',
       category: '2026 歐洲蜜月之旅',
-      date: '2026',
-      location: 'Europe · Honeymoon',
-      cover: 'assets/images/2026-europe-honeymoon/europe-lake.jpg',
-      description: '專屬於 2026 歐洲蜜月之旅的紀念相簿，收藏沿途湖畔夕陽、歐風石板街角與兩人慢步調的美好風景。'
+      date: '2026.08',
+      location: 'Austria · Hallstatt',
+      cover: 'assets/images/2026-europe-honeymoon/hallstatt-01.jpg',
+      description: '2026 歐洲蜜月之旅的珍貴實拍紀錄——從奧地利哈爾施塔特的蔚藍湖光山色開始，收藏每一刻陽光與笑容。'
     },
     {
       id: 'album-daily-life',
@@ -114,26 +114,26 @@ window.CHRIS_DATA = {
   photos: [
     {
       id: 'ph-eu-01',
-      title: '阿爾卑斯湖畔的黃昏微光',
+      title: '哈爾施塔特的盛夏湖光與笑容',
       category: '2026 歐洲蜜月之旅',
       albumId: 'album-2026-europe-honeymoon',
-      src: 'assets/images/2026-europe-honeymoon/europe-lake.jpg',
-      location: '歐洲 · 湖畔小鎮',
-      date: '2026',
-      camera: '35mm · Golden Hour',
-      caption: '2026 歐洲蜜月之旅紀念相簿封面——平靜如鏡的湖面與溫柔日落色調。（之後可直接替換為實拍蜜月照片）',
+      src: 'assets/images/2026-europe-honeymoon/hallstatt-01.jpg',
+      location: '奧地利 · 哈爾施塔特 Hallstatt',
+      date: '2026.08.15',
+      camera: '23mm · f/8.0 · ISO 160 · 1/250s',
+      caption: '在經典的哈爾施塔特觀景台前，身後是如畫般的尖塔教堂、阿爾卑斯山脈與清澈湖面。',
       featured: true
     },
     {
       id: 'ph-eu-02',
-      title: '午後石板巷與露天咖啡桌',
+      title: '明信片視角下的湖畔小鎮',
       category: '2026 歐洲蜜月之旅',
       albumId: 'album-2026-europe-honeymoon',
-      src: 'assets/images/2026-europe-honeymoon/europe-street.jpg',
-      location: '歐洲 · 舊城街角',
-      date: '2026',
-      camera: '35mm · Natural Light',
-      caption: '兩杯濃縮咖啡與午後斜陽，慢慢把歐洲街頭的浪漫步調收進回憶裡。（之後可直接替換為實拍蜜月照片）'
+      src: 'assets/images/2026-europe-honeymoon/hallstatt-02.jpg',
+      location: '奧地利 · 哈爾施塔特 Hallstatt',
+      date: '2026.08.15',
+      camera: '21mm · f/6.3 · ISO 100 · 1/250s',
+      caption: '盛夏陽光灑在群山與藍綠色湖水上，把歐洲蜜月最難忘的明信片風景收進鏡頭裡。'
     },
     {
       id: 'ph-01',
