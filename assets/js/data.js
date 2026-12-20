@@ -494,6 +494,23 @@ window.CHRIS_DATA = {
    */
   foodSpots: [
     {
+      id: 'spot-jialao-tofu',
+      name: '茄荖臭豆腐',
+      category: '在地小吃',
+      city: '彰化',
+      area: '芬園（鄰近草屯）',
+      rating: 4.8,
+      price: '$ · 銅板價',
+      lat: 24.0105759,
+      lng: 120.6458008,
+      address: '彰化縣芬園鄉芬草路一段210號',
+      mustOrder: '現炸臭豆腐（配刨絲大黃瓜）、大腸豬血湯',
+      note: '草屯與芬園交界超人氣在地下午茶！外酥內嫩多汁的現炸臭豆腐，最大特色是豪邁搭配清爽脆口的大黃瓜絲與特調醬汁，配一碗大腸豬血湯堪稱絕配。',
+      visitedDate: '2026.12',
+      photo: 'assets/images/food-jialao-tofu.jpg',
+      googleMapsUrl: 'https://maps.app.goo.gl/Xhzpd6eaQgV7DRmBA'
+    },
+    {
       id: 'spot-kamo-to-negi',
       name: 'らーめん 鴨to葱（上野御徒町本店）',
       category: '深夜食堂',
