@@ -1,1 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>enzoair｜整廠通風、工業排熱與節能降溫解決方案</title>
+  <meta name="description" content="enzoair 專注於傳產工廠、科技半導體廠房、挑高倉儲物流、溫室農業與畜牧場域之整廠通風、負壓排熱、HVLS 工業大吊扇與水簾節能降溫規劃。專業的規劃＋正確的設備＝有感的整廠降溫解決方案。" />
+  <meta property="og:title" content="enzoair｜整廠通風與節能降溫工程專家" />
+  <meta property="og:description" content="從廠房換氣量試算、氣流規劃、HVLS 永磁大吊扇、FRP 負壓喇叭扇、水簾冷風機到智能環控，一站式打造高效省電作業環境。" />
+  <meta property="og:url" content="https://enzo-air.com/" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('enzo-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="canonical" href="https://enzo-air.com/" />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" aria-label="enzoair 首頁">
+        <div class="brand-mark"><img src="assets/images/logo-mark.png" alt="enzoair Logo" /></div>
+        <div class="brand-text"><span class="brand-wordmark">enzoair</span><span class="brand-sub">整廠通風節能專家</span></div>
+      </a>
 
+      <nav class="nav-links" id="navLinks" aria-label="主導覽列">
+        <a href="index.html" class="active">首頁</a>
+        <a href="about.html">關於我們</a>
+        <a href="solutions.html">解決方案</a>
+        <div class="nav-dropdown">
+          <a href="products.html" class="nav-dropdown-trigger">產品中心 ▾</a>
+          <div class="nav-dropdown-menu">
+            <a href="product-hvls.html">
+              <strong>HVLS 永磁工業大吊扇</strong>
+              <span>挑高廠房・大面積微風循環</span>
+            </a>
+            <a href="product-exhaust.html">
+              <strong>負壓排風機 / 喇叭扇 / 屋頂抽風</strong>
+              <span>FRP 抗腐蝕・SMC 風葉・大風量排熱</span>
+            </a>
+            <a href="product-cooling.html">
+              <strong>環保冷風機・水簾・智能環控</strong>
+              <span>蒸發式降溫・溫濕度變頻聯動</span>
+            </a>
+            <a href="products.html">
+              <strong>全部產品與選型總表 →</strong>
+              <span>六大系列規格比較與型錄索取</span>
+            </a>
+          </div>
+        </div>
+        <a href="tech.html">技術資訊</a>
+        <a href="contact.html">聯絡我們</a>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="切換為夜間模式" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+          <span class="theme-label">夜間</span>
+        </button>
+        <a href="contact.html" class="nav-cta nav-cta-desktop">線上諮詢</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg-photo" aria-hidden="true"></div>
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-layout">
+          <div>
+            <div class="hero-pill">
+              <span class="badge-new">enzoair</span>
+              <span>整廠通風・工業排熱・節能降溫工程專家</span>
+            </div>
+            <h1>專為工廠車間、科技廠房與挑高倉儲<br />打造的整廠通風節能降溫方案</h1>
+            <div class="hero-formula">專業的規劃 ＋ 正確的設備 ＝ 有感的降溫與節能效益</div>
+            <p class="hero-desc">
+              enzoair 堅持「先規劃、再選品」。整合 HVLS 永磁大吊扇、FRP 負壓喇叭扇、屋頂抽風機、蒸發式水簾冷風機與智能環控，針對空間樓高、熱源分佈與換氣次數精準設計，以合理建置與電力成本，打造舒適、穩定且省電的作業環境。
+            </p>
+            <div class="hero-actions">
+              <a href="contact.html" class="btn btn-warm">線上諮詢 / 預約規劃</a>
+              <a href="#calculator" class="btn btn-outline-light">廠房換氣量快速試算 ↓</a>
+            </div>
+          </div>
+
+          <div class="hero-visual-card">
+            <img src="assets/images/hero-factory.jpg" alt="enzoair 挑高廠房 HVLS 工業大吊扇與整廠通風實景" />
+            <div class="hero-visual-caption">
+              <div>
+                <strong>整廠氣流系統整合規劃</strong>
+                <span>HVLS 循環 × 負壓排熱 × 蒸發降溫 × 智能溫控</span>
+              </div>
+              <span class="hero-tag-chip">AMCA 測試基準</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>6 大系列</strong>
+            <span>完整工業通風與降溫產品線</span>
+          </div>
+          <div class="hero-stat">
+            <strong>30%–70%</strong>
+            <span>較傳統空調顯著降低長期電費</span>
+          </div>
+          <div class="hero-stat">
+            <strong>先規劃再選品</strong>
+            <span>依樓高、熱源與換氣量客製配置</span>
+          </div>
+          <div class="hero-stat">
+            <strong>一站式工程</strong>
+            <span>勘查・設計・施工・驗收保固</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Pillars & Brand Philosophy -->
+    <section>
+      <div class="container">
+        <div class="grid-2" style="align-items: center; margin-bottom: 48px;">
+          <div data-reveal>
+            <span class="eyebrow">WHY ENZOAIR</span>
+            <h2 style="font-size: clamp(1.6rem, 2.8vw, 2.2rem); color: var(--text-main); line-height: 1.3; margin-bottom: 16px;">
+              不是只賣風扇，而是幫您的廠房真正把熱排出去、把涼風帶進來
+            </h2>
+            <p style="margin-bottom: 14px;">
+              許多廠房花了預算加裝設備，卻依然悶熱無感，原因往往出在「沒有計算換氣量與進排氣動線」。enzoair融合現代氣流工程思維與紮實的工業製造規格，從前期熱源盤點、設備配對到安裝驗收全程把關。
+            </p>
+            <p style="margin-bottom: 24px;">
+              無論是新建廠房導入，或是既有鐵皮工廠、高科技廠房與大型倉儲的悶熱改善，我們都提供透明規格數據與務實可落地的節能對策。
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a href="about.html" class="btn btn-primary btn-sm">深入了解 enzoair →</a>
+              <a href="solutions.html" class="btn btn-outline btn-sm">查看整廠配置方案</a>
+            </div>
+          </div>
+
+          <div class="pillars-grid" style="grid-template-columns: repeat(2, 1fr);" data-reveal>
+            <div class="pillar-card">
+              <div class="pillar-num">01 / QUALITY</div>
+              <h3>嚴謹品質</h3>
+              <p>選用永磁直驅馬達、SMC 複合風葉與耐候結構，對標 AMCA 風量效能與安全規範。</p>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-num">02 / ENGINEERING</div>
+              <h3>科學規劃</h3>
+              <p>依坪數、樓高與熱源計算每小時換氣量（CMH），確保氣流覆蓋無死角。</p>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-num">03 / INTEGRITY</div>
+              <h3>誠信透明</h3>
+              <p>規格數據與耗電量公開透明，依預算提出最具長期投報率的設備組合。</p>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-num">04 / SERVICE</div>
+              <h3>專業服務</h3>
+              <p>從到廠勘查、安全吊掛施工到後續保養支援，提供可靠長期的技術後盾。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Center Preview -->
+    <section class="section-alt" id="products">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">PRODUCT LINEUP</span>
+          <h2>六大工業通風與節能降溫產品系列</h2>
+          <p>涵蓋高挑空間循環、負壓排熱排煙、屋頂通風、蒸發式降溫與智能環控，點擊任一產品即可查看完整工程規格表。</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="產品分類篩選">
+          <button type="button" class="filter-btn active" data-filter="all">全部系列</button>
+          <button type="button" class="filter-btn" data-filter="hvls">HVLS 工業大吊扇</button>
+          <button type="button" class="filter-btn" data-filter="exhaust">負壓排風 / 喇叭扇</button>
+          <button type="button" class="filter-btn" data-filter="roof">屋頂抽風 / 風管工程</button>
+          <button type="button" class="filter-btn" data-filter="cooling">環保冷風機 / 水簾</button>
+          <button type="button" class="filter-btn" data-filter="control">智能環控</button>
+        </div>
+
+        <div class="grid-3">
+          <a href="product-hvls.html" class="product-card" data-category="hvls" data-reveal>
+            <div class="product-media">
+              <img src="assets/images/prod-hvls.jpg" alt="HVLS 永磁同步工業大吊扇" loading="lazy" />
+              <span class="product-media-badge">HVLS SERIES</span>
+            </div>
+            <div class="product-body">
+              <span class="product-cat">挑高大空間氣流循環</span>
+              <h3>HVLS 永磁工業大吊扇</h3>
+              <p>採用 PMSM 永磁同步直驅馬達與航太級翼型鋁扇葉，低轉速推動立體自然微風，單台覆蓋高達 1,200 m²。</p>
+              <div class="spec-chips">
+                <span class="spec-chip tabular">直徑 3.6–7.3 m</span>
+                <span class="spec-chip tabular">功率 0.75–1.5 kW</span>
+                <span class="spec-chip">超靜音直驅</span>
+              </div>
+              <span class="product-more">查看完整規格表 →</span>
+            </div>
+          </a>
+
+          <a href="product-exhaust.html" class="product-card" data-category="exhaust" data-reveal>
+            <div class="product-media">
+              <img src="assets/images/prod-exhaust.jpg" alt="FRP 負壓喇叭扇與鍍鋅百葉排風機" loading="lazy" />
+              <span class="product-media-badge">EXHAUST &amp; FRP</span>
+            </div>
+            <div class="product-body">
+              <span class="product-cat">高風量排熱排煙</span>
+              <h3>負壓排風機 / FRP 喇叭扇</h3>
+              <p>提供鍍鋅百葉型與耐酸鹼玻璃纖維喇叭型，搭載高強度 SMC 複合風葉，大風量快速抽出悶熱廢氣、油煙與粉塵。</p>
+              <div class="spec-chips">
+                <span class="spec-chip tabular">風量最高 48,000 CMH</span>
+                <span class="spec-chip">SMC 複合風葉</span>
+                <span class="spec-chip">抗腐蝕耐候</span>
+              </div>
+              <span class="product-more">查看完整規格表 →</span>
+            </div>
+          </a>
+
+          <a href="product-cooling.html" class="product-card" data-category="cooling" data-reveal>
+            <div class="product-media">
+              <img src="assets/images/prod-cooling.jpg" alt="工業環保冷風機與蜂巢水簾降溫系統" loading="lazy" />
+              <span class="product-media-badge">EVAPORATIVE COOLING</span>
+            </div>
+            <div class="product-body">
+              <span class="product-cat">半開放空間節能降溫</span>
+              <h3>環保冷風機與水簾降溫系統</h3>
+              <p>結合自然水蒸發吸熱原理與高效蜂巢式濕簾，於無須密閉門窗的工廠環境下，以極低耗電提供涼爽清淨新風。</p>
+              <div class="spec-chips">
+                <span class="spec-chip tabular">降溫幅度 4–10°C</span>
+                <span class="spec-chip">5090 / 7090 濕簾</span>
+                <span class="spec-chip">極致省電</span>
+              </div>
+              <span class="product-more">查看完整規格表 →</span>
+            </div>
+          </a>
+
+          <a href="product-exhaust.html#roof-series" class="product-card" data-category="roof" data-reveal>
+            <div class="product-media">
+              <img src="assets/images/prod-roof.jpg" alt="屋頂動力抽風機與工業風管排氣工程" loading="lazy" />
+              <span class="product-media-badge">ROOF &amp; DUCT</span>
+            </div>
+            <div class="product-body">
+              <span class="product-cat">屋頂排熱與局部集塵排氣</span>
+              <h3>屋頂抽風機與風管吸煙工程</h3>
+              <p>直接從廠房最高熱氣聚積層抽離積熱，並可客製機台吸煙罩、不鏽鋼/鍍鋅風管與水洗塔排氣整合工程。</p>
+              <div class="spec-chips">
+                <span class="spec-chip">防雨防逆流設計</span>
+                <span class="spec-chip">客製風管配置</span>
+                <span class="spec-chip">高溫製程適用</span>
+              </div>
+              <span class="product-more">查看完整規格表 →</span>
+            </div>
+          </a>
+
+          <a href="product-cooling.html#mobile-series" class="product-card" data-category="cooling" data-reveal>
+            <div class="product-media">
+              <img src="assets/images/hero-factory.jpg" alt="工業移動式冷風扇與強力遠距送風機" loading="lazy" />
+              <span class="product-media-badge">SPOT COOLING</span>
+            </div>
+            <div class="product-body">
+              <span class="product-cat">定點降溫・免施工即用</span>
+              <h3>工業移動式冷風扇 / 強力送風機</h3>
+              <p>適合租賃廠房、裝卸碼頭、作業工位與大型活動會場，無須壁掛施工，可隨時移動補強局部高熱工作站氣流。</p>
+              <div class="spec-chips">
+                <span class="spec-chip">超大水箱續航</span>
+                <span class="spec-chip">遠距集中送風</span>
+                <span class="spec-chip">免裝修即插即用</span>
+              </div>
+              <span class="product-more">查看詳細介紹 →</span>
+            </div>
+          </a>
+
+          <a href="product-cooling.html#control-series" class="product-card" data-category="control" data-reveal>
+            <div class="product-media">
+              <img src="assets/images/prod-control.jpg" alt="智能溫濕度聯動環控配電箱" loading="lazy" />
+              <span class="product-media-badge">SMART IOT CONTROL</span>
+            </div>
+            <div class="product-body">
+              <span class="product-cat">自動化節能管理</span>
+              <h3>智能溫濕度聯動控制箱</h3>
+              <p>即時偵測廠內溫濕度並自動連動調節風扇變頻轉速與水簾啟停，支援分區排程控制，大幅降低人工巡檢與待機耗電。</p>
+              <div class="spec-chips">
+                <span class="spec-chip">溫濕度自動變頻</span>
+                <span class="spec-chip">分區定時排程</span>
+                <span class="spec-chip">過載異常保護</span>
+              </div>
+              <span class="product-more">查看詳細介紹 →</span>
+            </div>
+          </a>
+        </div>
+
+        <div style="text-align: center; margin-top: 38px;">
+          <a href="products.html" class="btn btn-primary">進入完整產品中心與選型總表 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Applications Section -->
+    <section id="applications">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">APPLICATIONS</span>
+          <h2>六大核心應用場域</h2>
+          <p>不同產業的熱源結構、建築樓高與溫濕度限制截然不同，enzoair為各場域打造對應的專屬氣流策略。</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card" data-reveal>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20M4 20V8l6 4V8l6 4V4h4v16"/></svg>
+            </div>
+            <h3>傳產製造工廠車間</h3>
+            <p>排除射出成型、沖壓、焊接與加工機台廢熱及悶熱油煙，顯著改善產線體感溫度，降低人員中暑風險與離職率。</p>
+          </div>
+
+          <div class="card" data-reveal>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+            </div>
+            <h3>科技與半導體相關廠房</h3>
+            <p>兼顧氣流均勻度、低噪音與溫濕度穩定性，輔助既有空調系統大幅節省冰機負荷，實現廠務 ESG 節能減碳指標。</p>
+          </div>
+
+          <div class="card" data-reveal>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-6 9 6v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21V12h6v9"/></svg>
+            </div>
+            <h3>挑高倉儲與物流中心</h3>
+            <p>透過 HVLS 大吊扇打破高空熱氣滯留分層，強化大跨距空氣循環，同時有效抑止梅雨季貨品受潮與地面反潮。</p>
+          </div>
+
+          <div class="card" data-reveal>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V12M12 12C12 7 7 4 3 4c0 5 3 8 9 8zM12 12c0-5 5-8 9-8 0 5-3 8-9 8z"/></svg>
+            </div>
+            <h3>溫室農業與精緻栽培</h3>
+            <p>整合負壓排風機、濕簾與溫濕度聯動控制，維持溫室內穩定微氣候，避免高溫灼傷並降低病蟲害發生率。</p>
+          </div>
+
+          <div class="card" data-reveal>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-6 9 6M5 10v10h14V10"/><path d="M9 20v-5h6v5"/></svg>
+            </div>
+            <h3>畜牧與禽畜養殖場域</h3>
+            <p>採用耐酸鹼 FRP 喇叭扇與高效濕簾，加速氨氣與異味排出，有效緩解夏季熱緊迫，維持畜舍乾爽健康。</p>
+          </div>
+
+          <div class="card" data-reveal>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3>大型會展、球場與半開放空間</h3>
+            <p>提供超低噪音、柔和均勻的大面積自然微風覆蓋，適用於展覽館、風雨球場、車站大廳與戶外活動帳篷。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Airflow Calculator -->
+    <section class="section-alt" id="calculator">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">AIRFLOW ESTIMATOR</span>
+          <h2>廠房換氣量與設備配置快速試算</h2>
+          <p>輸入您的空間長、寬、樓高與場域類型，立即掌握建議每小時換氣量（CMH）與初步設備台數參考。</p>
+        </div>
+
+        <div class="calc-wrapper" id="airflowCalc" data-reveal>
+          <div class="calc-inputs">
+            <h3>輸入您的空間基本條件</h3>
+            <p>試算公式依據工業通風標準：需求總風量 Q (CMH) ＝ 空間體積 V (m³) × 建議換氣次數 N (次/小時)。</p>
+
+            <div class="calc-field-grid">
+              <div class="form-group">
+                <label for="calcLength">空間長度 (公尺)</label>
+                <input type="number" id="calcLength" value="40" min="5" max="300" step="1" />
+              </div>
+              <div class="form-group">
+                <label for="calcWidth">空間寬度 (公尺)</label>
+                <input type="number" id="calcWidth" value="25" min="5" max="300" step="1" />
+              </div>
+              <div class="form-group">
+                <label for="calcHeight">屋簷樓高 (公尺)</label>
+                <input type="number" id="calcHeight" value="8" min="3" max="30" step="0.5" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="calcType">場域類型與熱源負荷</label>
+              <select id="calcType">
+                <option value="20">倉儲物流 / 挑高貨倉（建議換氣 15–20 次/時）</option>
+                <option value="30" selected>一般製造加工工廠（建議換氣 25–35 次/時）</option>
+                <option value="45">高熱 / 射出 / 焊接油煙車間（建議換氣 40–60 次/時）</option>
+                <option value="35">溫室農業 / 畜牧禽舍（建議換氣 30–45 次/時）</option>
+                <option value="18">半開放場館 / 商業活動空間（建議換氣 15–20 次/時）</option>
+              </select>
+            </div>
+
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;">
+              想了解不同通風原理與選型細節？請參閱 <a href="tech.html" style="color: var(--accent); font-weight: 700; text-decoration: underline;">技術資訊與通風原理指南 →</a>
+            </p>
+          </div>
+
+          <div class="calc-results">
+            <div>
+              <div class="calc-results-head">
+                <strong>初步氣流試算結果</strong>
+                <span>REAL-TIME ESTIMATE</span>
+              </div>
+
+              <div class="calc-kpi-grid" style="margin-top: 18px;">
+                <div class="calc-kpi highlight">
+                  <label>建議每小時總換氣量 (CMH)</label>
+                  <strong id="resCmh">240,000 CMH</strong>
+                </div>
+                <div class="calc-kpi">
+                  <label>空間總體積</label>
+                  <strong id="resVolume">8,000 m³</strong>
+                </div>
+                <div class="calc-kpi">
+                  <label>負壓排風機參考台數</label>
+                  <strong id="resExhaust">6 台（54" 級參考）</strong>
+                </div>
+                <div class="calc-kpi" style="grid-column: 1 / -1;">
+                  <label>HVLS 工業大吊扇參考配置</label>
+                  <strong id="resHvls">1 台（7.3m 級）</strong>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="calc-note" style="margin-bottom: 16px;">
+                ※ 此數據為標準模型初步估算，實際配置仍須由工程師依屋頂隔熱材質、機台發熱量與門窗進氣開口現場微調。
+              </p>
+              <a href="contact.html" id="calcQuoteLink" class="btn btn-warm" style="width: 100%;">
+                帶入此試算條件，前往線上諮詢 →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Step Process & Comparison Preview -->
+    <section>
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">SERVICE PROCESS</span>
+          <h2>四步驟整廠通風規劃與落地服務</h2>
+          <p>從現況量測到完工驗收，讓每一分設備投資都轉化為真實可感的降溫與節能效益。</p>
+        </div>
+
+        <div class="grid-4" style="margin-bottom: 40px;">
+          <div class="step-card" data-reveal>
+            <div class="step-num">STEP 01</div>
+            <h3>現況勘查與需求訪談</h3>
+            <p>量測廠房面積、樓高、屋頂材質、機台熱源分佈、進氣開口位置與既有空調電力條件。</p>
+          </div>
+          <div class="step-card" data-reveal>
+            <div class="step-num">STEP 02</div>
+            <h3>氣流與設備配置規劃</h3>
+            <p>依據目標換氣次數與風速覆蓋，設計最適設備組合、吊掛點位與系統連動策略。</p>
+          </div>
+          <div class="step-card" data-reveal>
+            <div class="step-num">STEP 03</div>
+            <h3>專業施工與系統整合</h3>
+            <p>嚴格落實結構安全吊掛、防漏防水與配電工程，整合智能溫濕度變頻控制系統。</p>
+          </div>
+          <div class="step-card" data-reveal>
+            <div class="step-num">STEP 04</div>
+            <h3>效能驗收與後續保固</h3>
+            <p>完工後實測風速與運轉電流，交付操作教學與定期保養建議，提供長期技術支援。</p>
+          </div>
+        </div>
+
+        <div class="cta-banner" data-reveal>
+          <div>
+            <h2>單裝風扇還是整廠規劃？查看效能與電費差異</h2>
+            <p>我們整理了常見廠房悶熱痛點、氣流原理圖解，以及 4 種經典複合系統配置，幫助您做出最有把握的決策。</p>
+          </div>
+          <div class="cta-banner-actions">
+            <a href="solutions.html" class="btn btn-primary">查看整廠解決方案</a>
+            <a href="tech.html" class="btn btn-outline-light">瀏覽技術知識庫</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Embedded Online Inquiry -->
+    <section class="section-alt" id="contact">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">ONLINE INQUIRY</span>
+          <h2>線上諮詢</h2>
+          <p>留下您的空間資訊與需求，enzoair專案團隊將儘速與您聯繫，提供專屬配置建議與報價。</p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-panel" data-reveal>
+            <h3>聯絡enzoair</h3>
+            <p>不論是新建廠房通風規劃、既有車間降溫改善、設備規格諮詢或經銷合作洽談，都歡迎直接聯繫我們。</p>
+
+            <div class="contact-item">
+              <strong>聯絡信箱 EMAIL</strong>
+              <a href="mailto:sales@enzo.com.tw" data-config-mailto data-config="email">sales@enzo.com.tw</a>
+            </div>
+            <div class="contact-item">
+              <strong>服務專線 PHONE</strong>
+              <a href="tel:+886-4-2253-5655" data-config-phone-link data-config="phone">04-2253-5655</a>
+            </div>
+            <div class="contact-item">
+              <strong>服務據點 ADDRESS</strong>
+              <span data-config="address">407-台中市西屯區市政北二路282號21F</span>
+            </div>
+            <div class="contact-item">
+              <strong>服務時間 HOURS</strong>
+              <span data-config="serviceHours">週一至週五 08:30 – 17:30</span>
+            </div>
+          </div>
+
+          <div class="form-card" data-reveal>
+            <form action="https://api.web3forms.com/submit" method="POST">
+              <input type="hidden" name="access_key" value="22859282-480f-4564-b186-bfbf71c9f9bb" />
+              <input type="hidden" name="subject" value="【enzoair 官網】收到新的線上諮詢" />
+              <input type="hidden" name="from_name" value="enzoair 官網表單" />
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="home-name">姓名 *</label>
+                  <input type="text" id="home-name" name="姓名" placeholder="請輸入您的姓名" required />
+                </div>
+                <div class="form-group">
+                  <label for="home-company">公司 / 單位名稱</label>
+                  <input type="text" id="home-company" name="公司名稱" placeholder="請輸入公司或廠區名稱" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="home-phone">聯絡電話 *</label>
+                  <input type="tel" id="home-phone" name="聯絡電話" placeholder="請輸入手機或市話" required />
+                </div>
+                <div class="form-group">
+                  <label for="home-email">電子信箱 *</label>
+                  <input type="email" id="home-email" name="電子信箱" placeholder="name@company.com" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="home-area">應用場域類型</label>
+                  <select id="home-area" name="應用場域">
+                    <option value="傳產工廠車間">傳產工廠車間</option>
+                    <option value="科技與半導體廠房">科技與半導體廠房</option>
+                    <option value="挑高倉儲物流">挑高倉儲物流</option>
+                    <option value="溫室農業">溫室農業</option>
+                    <option value="畜牧場域">畜牧場域</option>
+                    <option value="活動會場 / 其他">活動會場 / 其他</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="home-solution">需求項目</label>
+                  <select id="home-solution" name="需求解決方案">
+                    <option value="整廠通風與節能降溫規劃">整廠通風與節能降溫規劃</option>
+                    <option value="HVLS 永磁工業大吊扇">HVLS 永磁工業大吊扇</option>
+                    <option value="負壓排風機 / FRP 喇叭扇 / 屋頂抽風">負壓排風機 / FRP 喇叭扇 / 屋頂抽風</option>
+                    <option value="環保冷風機 / 水簾降溫系統">環保冷風機 / 水簾降溫系統</option>
+                    <option value="智能溫濕度聯動環控">智能溫濕度聯動環控</option>
+                    <option value="索取完整電子型錄 / 經銷洽詢">索取完整電子型錄 / 經銷洽詢</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="home-message">需求說明 *</label>
+                <textarea id="home-message" name="需求說明" rows="4" placeholder="請簡述您的空間坪數、樓高、設備熱源或目前遇到的悶熱通風問題..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-warm" style="width: 100%;">送出線上諮詢</button>
+              <p class="form-note">※ 表單送出後系統將自動通知enzoair專案工程師，我們將於工作日儘速與您聯繫。</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="footer-logo-badge" aria-label="enzoair 首頁"><img src="assets/images/logo-enzoair.png" alt="enzoair Logo" /></a>
+          <p class="footer-desc">
+            專業的規劃 ＋ 正確的設備 ＝ 有感的整廠降溫解決方案。專注於工業廠房、科技廠區、挑高倉儲、溫室農業與畜牧場域之整廠通風節能整合。
+          </p>
+        </div>
+
+        <div>
+          <h4>產品中心</h4>
+          <ul>
+            <li><a href="product-hvls.html">HVLS 永磁工業大吊扇</a></li>
+            <li><a href="product-exhaust.html">負壓排風機 / FRP 喇叭扇</a></li>
+            <li><a href="product-exhaust.html#roof-series">屋頂抽風機與風管工程</a></li>
+            <li><a href="product-cooling.html">環保冷風機與水簾系統</a></li>
+            <li><a href="product-cooling.html#control-series">智能溫濕度聯動環控</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>網站導覽</h4>
+          <ul>
+            <li><a href="about.html">關於 enzoair</a></li>
+            <li><a href="solutions.html">整廠解決方案</a></li>
+            <li><a href="products.html">產品總覽與選型</a></li>
+            <li><a href="tech.html">技術資訊與換氣試算</a></li>
+            <li><a href="contact.html">線上諮詢 / 聯絡我們</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>聯絡資訊</h4>
+          <ul>
+            <li>信箱：<a href="mailto:sales@enzo.com.tw" data-config-mailto data-config="email">sales@enzo.com.tw</a></li>
+            <li>電話：<a href="tel:+886-4-2253-5655" data-config-phone-link data-config="phone">04-2253-5655</a></li>
+            <li>地址：<span data-config="address">407-台中市西屯區市政北二路282號21F</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span data-config="copyrightYear">2026</span> enzoair. All rights reserved.</span>
+        <span>工業通風・負壓排熱・HVLS 大吊扇・節能降溫工程</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Quick Contact Dock -->
+  <div class="floating-dock" aria-label="快速聯絡工具列">
+    <a href="contact.html" class="dock-btn dock-btn-quote">線上諮詢</a>
+    <button type="button" class="dock-btn dock-btn-top" id="backToTop" aria-label="回到頁首">↑ 頂部</button>
+  </div>
+
+  <script src="assets/js/site-config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
