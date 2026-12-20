@@ -675,9 +675,8 @@
 
     if (typeof window.L !== 'undefined') {
       map = window.L.map(mapEl, { scrollWheelZoom: false }).setView([24.25, 121.05], 7);
-      window.L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap &copy; CARTO',
-        subdomains: 'abcd',
+      window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
         maxZoom: 19
       }).addTo(map);
       markerLayer = window.L.layerGroup().addTo(map);
