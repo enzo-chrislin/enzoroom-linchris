@@ -68,8 +68,24 @@
 
         <div class="food-layout">
           <div class="map-panel">
-            <button type="button" class="map-reset-btn" id="mapResetBtn">重置全覽視角</button>
-            <div id="foodMap" aria-label="Chris Lin 互動美食地圖"></div>
+            <div class="map-toolbar">
+              <div class="map-mode-switch" role="tablist" aria-label="地圖檢視模式">
+                <button type="button" class="map-mode-btn active" id="modeGoogleBtn" data-mode="google">Google 地圖</button>
+                <button type="button" class="map-mode-btn" id="modeOverviewBtn" data-mode="overview">全台地標總覽</button>
+              </div>
+              <a class="map-ext-btn" id="mapOpenGoogleBtn" href="https://maps.app.goo.gl/SbZxPtHa438yFeq77" target="_blank" rel="noopener">開啟 Google Maps ↗</a>
+            </div>
+            <div class="google-map-wrap" id="googleMapWrap">
+              <iframe
+                id="googleMapFrame"
+                title="Google 美食地圖"
+                src="https://maps.google.com/maps?q=25.0820247,121.5789029&hl=zh-TW&z=16&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div id="foodMap" class="overview-map-wrap hidden" aria-label="全台美食地標總覽地圖"></div>
           </div>
           <div class="food-list" id="foodList" aria-label="美食口袋清單"></div>
         </div>

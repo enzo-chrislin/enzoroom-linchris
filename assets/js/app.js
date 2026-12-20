@@ -659,21 +659,27 @@
     const catBar = qs('#foodCatFilters');
     const cityBar = qs('#foodCityFilters');
     const counter = qs('#foodCounter');
-    const resetBtn = qs('#mapResetBtn');
     const mapEl = qs('#foodMap');
+    const googleWrap = qs('#googleMapWrap');
+    const googleFrame = qs('#googleMapFrame');
+    const openGoogleBtn = qs('#mapOpenGoogleBtn');
+    const modeGoogleBtn = qs('#modeGoogleBtn');
+    const modeOverviewBtn = qs('#modeOverviewBtn');
     if (!listWrap || !mapEl) return;
 
     const categories = ['全部', ...new Set(data.foodSpots.map((s) => s.category))];
     const cities = ['全部城市', ...new Set(data.foodSpots.map((s) => s.city))];
     let activeCat = '全部';
     let activeCity = '全部城市';
-    let selectedId = null;
+    let selectedId = data.foodSpots[0] ? data.foodSpots[0].id : null;
+    let mapMode = 'google';
 
     let map = null;
     let markerLayer = null;
     const markersById = new Map();
 
-    if (typeof window.L !== 'undefined') {
+    function ensureLeafletMap() {
+      if (map || typeof window.L === 'undefined') return;
       map = window.L.map(mapEl, { scrollWheelZoom: false }).setView([24.25, 121.05], 7);
       window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap contributors',
@@ -700,8 +706,41 @@
       });
     }
 
+    function updateGoogleMap(spot) {
+      if (!spot || !googleFrame) return;
+      const embedUrl = `https://maps.google.com/maps?q=${spot.lat},${spot.lng}&hl=zh-TW&z=16&output=embed`;
+      if (googleFrame.src !== embedUrl) {
+        googleFrame.src = embedUrl;
+      }
+      if (openGoogleBtn) {
+        openGoogleBtn.href = spot.googleMapsUrl || `https://www.google.com/maps/search/?api=1&query=${spot.lat},${spot.lng}`;
+        openGoogleBtn.textContent = `開啟「${spot.name}」Google Maps ↗`;
+      }
+    }
+
+    function setMapMode(nextMode) {
+      mapMode = nextMode;
+      const isGoogle = mapMode === 'google';
+      if (modeGoogleBtn) modeGoogleBtn.classList.toggle('active', isGoogle);
+      if (modeOverviewBtn) modeOverviewBtn.classList.toggle('active', !isGoogle);
+      if (googleWrap) googleWrap.classList.toggle('hidden', !isGoogle);
+      mapEl.classList.toggle('hidden', isGoogle);
+
+      if (!isGoogle) {
+        ensureLeafletMap();
+        renderMarkers(getFiltered(), true);
+        if (map) {
+          setTimeout(() => {
+            map.invalidateSize();
+            fitAllMarkers(getFiltered());
+          }, 60);
+        }
+      }
+    }
+
     function selectSpot(spotId, panMap = true) {
       selectedId = spotId;
+      const target = data.foodSpots.find((s) => s.id === spotId);
       qsa('.spot-card', listWrap).forEach((card) => {
         const isMatch = card.dataset.spotId === spotId;
         card.classList.toggle('active', isMatch);
@@ -710,13 +749,16 @@
         }
       });
 
+      if (target) {
+        updateGoogleMap(target);
+      }
+
       if (map) {
         markersById.forEach((marker, id) => {
           marker.setIcon(buildPinIcon(id === spotId));
         });
-        const target = data.foodSpots.find((s) => s.id === spotId);
         const marker = markersById.get(spotId);
-        if (target && marker && panMap) {
+        if (target && marker && panMap && mapMode === 'overview') {
           map.flyTo([target.lat, target.lng], 14, { duration: 0.7 });
           marker.openPopup();
         }
@@ -733,9 +775,37 @@
       map.fitBounds(bounds, { padding: [46, 46] });
     }
 
+    function renderMarkers(spots, shouldFit) {
+      if (!map || !markerLayer) return;
+      markerLayer.clearLayers();
+      markersById.clear();
+
+      spots.forEach((spot) => {
+        const marker = window.L.marker([spot.lat, spot.lng], {
+          icon: buildPinIcon(spot.id === selectedId)
+        });
+        marker.bindPopup(`
+          <div class="popup-box">
+            <strong>${escapeHtml(spot.name)}</strong>
+            <p>${escapeHtml(spot.city)} ${escapeHtml(spot.area)} · ★ ${spot.rating.toFixed(1)}<br/>必點：${escapeHtml(spot.mustOrder)}</p>
+            <a href="${escapeHtml(spot.googleMapsUrl)}" target="_blank" rel="noopener">開啟 Google Maps 導航 ↗</a>
+          </div>
+        `);
+        marker.on('click', () => selectSpot(spot.id, false));
+        marker.addTo(markerLayer);
+        markersById.set(spot.id, marker);
+      });
+
+      if (shouldFit) fitAllMarkers(spots);
+    }
+
     function render(shouldFit = true) {
       const spots = getFiltered();
       if (counter) counter.textContent = `收錄 ${spots.length} 間私藏好店`;
+
+      if (spots.length && !spots.some((s) => s.id === selectedId)) {
+        selectedId = spots[0].id;
+      }
 
       if (!spots.length) {
         listWrap.innerHTML = `<div class="empty-state">這個分類目前還沒有收錄店家。</div>`;
@@ -773,29 +843,13 @@
         });
       }
 
-      if (map && markerLayer) {
-        markerLayer.clearLayers();
-        markersById.clear();
-
-        spots.forEach((spot) => {
-          const marker = window.L.marker([spot.lat, spot.lng], {
-            icon: buildPinIcon(spot.id === selectedId)
-          });
-          marker.bindPopup(`
-            <div class="popup-box">
-              <strong>${escapeHtml(spot.name)}</strong>
-              <p>${escapeHtml(spot.city)} ${escapeHtml(spot.area)} · ★ ${spot.rating.toFixed(1)}<br/>必點：${escapeHtml(spot.mustOrder)}</p>
-              <a href="${escapeHtml(spot.googleMapsUrl)}" target="_blank" rel="noopener">開啟 Google Maps 導航 ↗</a>
-            </div>
-          `);
-          marker.on('click', () => selectSpot(spot.id, false));
-          marker.addTo(markerLayer);
-          markersById.set(spot.id, marker);
-        });
-
-        if (shouldFit) fitAllMarkers(spots);
-      }
+      const activeSpot = spots.find((s) => s.id === selectedId) || spots[0];
+      if (activeSpot) updateGoogleMap(activeSpot);
+      renderMarkers(spots, shouldFit);
     }
+
+    if (modeGoogleBtn) modeGoogleBtn.addEventListener('click', () => setMapMode('google'));
+    if (modeOverviewBtn) modeOverviewBtn.addEventListener('click', () => setMapMode('overview'));
 
     if (catBar) {
       catBar.innerHTML = categories
@@ -829,19 +883,12 @@
       });
     }
 
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        selectedId = null;
-        render(true);
-      });
+    const hashId = window.location.hash.replace('#', '');
+    if (hashId && data.foodSpots.some((s) => s.id === hashId)) {
+      selectedId = hashId;
     }
 
     render(true);
-
-    const hashId = window.location.hash.replace('#', '');
-    if (hashId && data.foodSpots.some((s) => s.id === hashId)) {
-      setTimeout(() => selectSpot(hashId, true), 250);
-    }
   }
 
   /* ---------- Page: About ---------- */
