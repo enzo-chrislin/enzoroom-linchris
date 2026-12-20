@@ -452,7 +452,7 @@ window.CHRIS_DATA = {
       note: '內湖江南街主打個人也能輕鬆開吃的酸菜魚！酸香濃郁超級下飯，還附鹽滷豆花與魚酥、內用白飯與飲料無限供應，日常正餐超滿足。',
       visitedDate: '2026.12',
       photo: 'assets/images/food-xiyu.jpg',
-      googleMapsUrl: 'https://maps.app.goo.gl/haXi2bJjC4A5NwQ2A'
+      googleMapsUrl: 'https://maps.app.goo.gl/T2uz3ou6YjhAZtWN7'
     },
     {
       id: 'spot-pinchen',
@@ -523,23 +523,6 @@ window.CHRIS_DATA = {
       googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=25.0596,121.5633'
     },
     {
-      id: 'spot-02',
-      name: '巷口老湯牛肉麵',
-      category: '在地小吃',
-      city: '台北',
-      area: '大安區',
-      rating: 4.8,
-      price: '$ · NT$180–260',
-      lat: 25.0332,
-      lng: 121.5436,
-      address: '台北市大安區永康街周邊',
-      mustOrder: '半筋半肉紅燒牛肉麵、手炒花椒辣油',
-      note: '湯頭喝起來清甜不死鹹，帶一點淡淡中藥與牛骨醇香，牛筋燉到入口即化。建議加半匙店家自製辣油，層次立刻拉滿。',
-      visitedDate: '2026.11',
-      photo: 'assets/images/food-noodles.jpg',
-      googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=25.0332,121.5436'
-    },
-    {
       id: 'spot-03',
       name: '炭火小酌・森居 Bistro',
       category: '深夜食堂',
@@ -589,23 +572,6 @@ window.CHRIS_DATA = {
       visitedDate: '2026.11',
       photo: 'assets/images/photo-travel.jpg',
       googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=23.8624,121.6012'
-    },
-    {
-      id: 'spot-06',
-      name: '赤崁慢火乾麵舖',
-      category: '在地小吃',
-      city: '台南',
-      area: '中西區',
-      rating: 4.7,
-      price: '$ · NT$100–180',
-      lat: 22.9971,
-      lng: 120.2025,
-      address: '台南市中西區民權路周邊',
-      mustOrder: '手工麻醬乾麵、滷味拼盤、清燉綜合湯',
-      note: '看似簡單的一碗古早味乾麵，麻醬香氣濃郁但不膩口，配上熱騰騰的清燉湯，每次到台南都會特別繞過來吃一碗。',
-      visitedDate: '2026.09',
-      photo: 'assets/images/food-noodles.jpg',
-      googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=22.9971,120.2025'
     }
   ]
 };
