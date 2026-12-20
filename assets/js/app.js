@@ -476,6 +476,7 @@
   /* ---------- Page: Photos ---------- */
   function initPhotos() {
     const grid = qs('#photoGrid');
+    const albumsGrid = qs('#albumsGrid');
     const filterBar = qs('#photoFilters');
     const counter = qs('#photoCounter');
     const lightbox = createPhotoLightbox();
@@ -483,6 +484,58 @@
 
     const categories = ['全部', ...new Set(data.photos.map((p) => p.category))];
     let activeCat = '全部';
+
+    function setCategory(cat) {
+      activeCat = cat;
+      if (filterBar) {
+        qsa('.filter-pill', filterBar).forEach((b) => b.classList.toggle('active', b.dataset.cat === activeCat));
+      }
+      if (albumsGrid) {
+        qsa('.album-card', albumsGrid).forEach((c) => c.classList.toggle('active', c.dataset.cat === activeCat));
+      }
+      render();
+    }
+
+    if (albumsGrid && Array.isArray(data.albums) && data.albums.length) {
+      albumsGrid.innerHTML = data.albums
+        .map((album) => {
+          const count =
+            album.category === '全部'
+              ? data.photos.length
+              : data.photos.filter((p) => p.category === album.category).length;
+          return `
+            <article class="album-card ${album.category === activeCat ? 'active' : ''}" data-album-id="${escapeHtml(album.id)}" data-cat="${escapeHtml(album.category)}" tabindex="0" role="button">
+              <div class="album-cover">
+                <img src="${escapeHtml(album.cover)}" alt="${escapeHtml(album.title)}" loading="lazy" />
+              </div>
+              <div>
+                <div class="album-badge">ALBUM · ${escapeHtml(album.location)}</div>
+                <h2 class="album-title">${escapeHtml(album.title)}</h2>
+                <p class="album-desc">${escapeHtml(album.description)}</p>
+                <div class="album-meta">
+                  <span>${count} 張相片</span>
+                  <span class="read-link">檢視相簿 →</span>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      qsa('.album-card', albumsGrid).forEach((card) => {
+        const activate = () => {
+          setCategory(card.dataset.cat);
+          grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+        card.addEventListener('click', activate);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activate();
+          }
+        });
+      });
+    }
 
     if (filterBar) {
       filterBar.innerHTML = categories
@@ -492,18 +545,19 @@
         )
         .join('');
       qsa('.filter-pill', filterBar).forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeCat = btn.dataset.cat;
-          qsa('.filter-pill', filterBar).forEach((b) => b.classList.toggle('active', b === btn));
-          render();
-        });
+        btn.addEventListener('click', () => setCategory(btn.dataset.cat));
       });
     }
 
     function render() {
       const filtered =
         activeCat === '全部' ? data.photos : data.photos.filter((p) => p.category === activeCat);
-      if (counter) counter.textContent = `共 ${filtered.length} 張攝影紀錄`;
+      if (counter) {
+        counter.textContent =
+          activeCat === '全部'
+            ? `共 ${filtered.length} 張攝影紀錄`
+            : `${activeCat} · ${filtered.length} 張相片`;
+      }
       grid.innerHTML = filtered.map(photoCardHtml).join('');
       qsa('[data-photo-id]', grid).forEach((card) => {
         const open = () => lightbox && lightbox.open(card.dataset.photoId, filtered);
@@ -517,7 +571,13 @@
       });
     }
 
-    render();
+    const hashId = window.location.hash.replace('#', '');
+    if (hashId && Array.isArray(data.albums)) {
+      const targetAlbum = data.albums.find((a) => a.id === hashId);
+      if (targetAlbum) activeCat = targetAlbum.category;
+    }
+
+    setCategory(activeCat);
   }
 
   /* ---------- Page: Videos ---------- */

@@ -87,10 +87,54 @@ window.CHRIS_DATA = {
   ],
 
   /**
-   * 2. 生活相簿 (Photo Gallery)
-   * categories: '街拍日常' | '旅行風景' | '咖啡與食' | '生活光影'
+   * 2. 主題相簿與生活相簿 (Photo Albums & Gallery)
+   * categories: '2026 歐洲蜜月之旅' | '街拍日常' | '旅行風景' | '咖啡與食' | '生活光影'
    */
+  albums: [
+    {
+      id: 'album-2026-europe-honeymoon',
+      title: '2026 歐洲蜜月之旅',
+      category: '2026 歐洲蜜月之旅',
+      date: '2026',
+      location: 'Europe · Honeymoon',
+      cover: 'assets/images/2026-europe-honeymoon/europe-lake.jpg',
+      description: '專屬於 2026 歐洲蜜月之旅的紀念相簿，收藏沿途湖畔夕陽、歐風石板街角與兩人慢步調的美好風景。'
+    },
+    {
+      id: 'album-daily-life',
+      title: '日常光影與生活片刻',
+      category: '全部',
+      date: '2026',
+      location: 'Taiwan & Travel',
+      cover: 'assets/images/hero-lifestyle.jpg',
+      description: '彙整街拍日常、旅行風景、咖啡餐桌與生活光影，點選可一次瀏覽全部相片紀錄。'
+    }
+  ],
+
   photos: [
+    {
+      id: 'ph-eu-01',
+      title: '阿爾卑斯湖畔的黃昏微光',
+      category: '2026 歐洲蜜月之旅',
+      albumId: 'album-2026-europe-honeymoon',
+      src: 'assets/images/2026-europe-honeymoon/europe-lake.jpg',
+      location: '歐洲 · 湖畔小鎮',
+      date: '2026',
+      camera: '35mm · Golden Hour',
+      caption: '2026 歐洲蜜月之旅紀念相簿封面——平靜如鏡的湖面與溫柔日落色調。（之後可直接替換為實拍蜜月照片）',
+      featured: true
+    },
+    {
+      id: 'ph-eu-02',
+      title: '午後石板巷與露天咖啡桌',
+      category: '2026 歐洲蜜月之旅',
+      albumId: 'album-2026-europe-honeymoon',
+      src: 'assets/images/2026-europe-honeymoon/europe-street.jpg',
+      location: '歐洲 · 舊城街角',
+      date: '2026',
+      camera: '35mm · Natural Light',
+      caption: '兩杯濃縮咖啡與午後斜陽，慢慢把歐洲街頭的浪漫步調收進回憶裡。（之後可直接替換為實拍蜜月照片）'
+    },
     {
       id: 'ph-01',
       title: '晨光與手沖桌角',
