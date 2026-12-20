@@ -289,6 +289,50 @@ window.CHRIS_DATA = {
       caption: '站在高處將彩繪塔、蜿蜒的伏爾塔瓦河泛舟與整片紅屋頂一次收入眼底，替奧捷蜜月寫下最美的一頁。'
     },
     {
+      id: 'ph-eu-15',
+      title: '石橋欄杆旁的托腮凝望',
+      category: '2026 歐洲蜜月之旅',
+      albumId: 'album-2026-europe-honeymoon',
+      src: 'assets/images/2026-europe-honeymoon/ck-08.jpg',
+      location: '捷克 · 庫倫洛夫石橋',
+      date: '2026.08.18',
+      camera: '54mm · f/8.0 · ISO 250 · 1/200s',
+      caption: '輕靠在老城石橋欄杆上，身後鵝黃與橘紅交織的捷克老屋色彩柔和又治癒。'
+    },
+    {
+      id: 'ph-eu-16',
+      title: '伏爾塔瓦河水聲與河岸屋影',
+      category: '2026 歐洲蜜月之旅',
+      albumId: 'album-2026-europe-honeymoon',
+      src: 'assets/images/2026-europe-honeymoon/ck-09.jpg',
+      location: '捷克 · 庫倫洛夫伏爾塔瓦河畔',
+      date: '2026.08.18',
+      camera: '23mm · f/8.0 · ISO 320 · 1/200s',
+      caption: '聽著攔河堰潺潺的水流聲、看著偶爾划過河面的橡皮艇，步調自然慢了下來。'
+    },
+    {
+      id: 'ph-eu-17',
+      title: '石磚橋道與童話彩色街景',
+      category: '2026 歐洲蜜月之旅',
+      albumId: 'album-2026-europe-honeymoon',
+      src: 'assets/images/2026-europe-honeymoon/ck-10.jpg',
+      location: '捷克 · 庫倫洛夫老城橋道',
+      date: '2026.08.18',
+      camera: '30mm · f/8.0 · ISO 320 · 1/200s',
+      caption: '腳下是整齊的歐洲石磚路，橋的那一頭是奶油黃與磚紅色的波希米亞童話小屋。'
+    },
+    {
+      id: 'ph-eu-18',
+      title: '山崖綠意與河面倒影',
+      category: '2026 歐洲蜜月之旅',
+      albumId: 'album-2026-europe-honeymoon',
+      src: 'assets/images/2026-europe-honeymoon/ck-11.jpg',
+      location: '捷克 · 庫倫洛夫河岸景觀',
+      date: '2026.08.18',
+      camera: '48mm · f/8.0 · ISO 500 · 1/200s',
+      caption: '平靜的河面映著紅白小屋與滿山蒼翠綠意，把庫倫洛夫最寧靜溫柔的時刻留在相簿裡。'
+    },
+    {
       id: 'ph-01',
       title: '晨光與手沖桌角',
       category: '生活光影',
