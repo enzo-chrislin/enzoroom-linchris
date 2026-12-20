@@ -161,6 +161,18 @@ window.CHRIS_DATA = {
    */
   videos: [
     {
+      id: 'vid-mianmian-feed-bobo',
+      title: '麵麵餵波波…｜兄弟倆的溫馨日常片段',
+      category: '親子日常',
+      duration: 'YouTube',
+      date: '2026.12',
+      location: '微風中的麵波豆',
+      thumbnail: 'https://i.ytimg.com/vi/FmMgP3VeWHw/hqdefault.jpg',
+      description: '記錄麵麵貼心餵二兒子波波的可愛瞬間，收藏孩子們一起長大的溫暖日常。',
+      youtubeId: 'FmMgP3VeWHw',
+      videoUrl: ''
+    },
+    {
       id: 'vid-bobo-monkey',
       title: '2歲波波遇見猴子！｜和二兒子的日常互動紀錄',
       category: '親子日常',
