@@ -241,6 +241,23 @@ window.CHRIS_DATA = {
    */
   foodSpots: [
     {
+      id: 'spot-yijiaren',
+      name: '一家人食堂',
+      category: '在地小吃',
+      city: '台北',
+      area: '內湖區',
+      rating: 4.8,
+      price: '$ · 平價家常',
+      lat: 25.0820247,
+      lng: 121.5789029,
+      address: '台北市內湖區',
+      mustOrder: '牛肉麵、家常中式料理',
+      note: '親自造訪後覺得很順口耐吃的內湖口袋食堂，餐點實在美味，是日常想好好吃一頓飯會想再訪的好店。',
+      visitedDate: '2026.12',
+      photo: 'assets/images/food-noodles.jpg',
+      googleMapsUrl: 'https://maps.app.goo.gl/SbZxPtHa438yFeq77'
+    },
+    {
       id: 'spot-01',
       name: '木光手沖珈琲 Mokko Coffee',
       category: '咖啡甜點',
