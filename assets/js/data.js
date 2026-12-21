@@ -1,893 +1,975 @@
 /**
  * Chris Lin 個人生活部落格 — 內容資料檔
  * ---------------------------------------------------------
- * 日後想新增照片、影片、美食地圖店家或生活隨筆，
- * 只需要編輯這個檔案並推送至 GitHub 即可自動更新網站。
+ * 由站長管理後台或手動維護，更新推送至 GitHub 即可自動同步全站。
  */
 
 window.CHRIS_DATA = {
-  site: {
-    title: 'Chris Lin',
-    eyebrow: 'PERSONAL LIFESTYLE JOURNAL',
-    headline: '收藏日常的光影、\n旅途與城市味道。',
-    intro:
-      '嗨，我是 Chris Lin。這裡是我的個人生活筆記——記錄日常隨手拍下的光線與街景、剪進生活的短片片段，還有一張持續更新、只收錄真心會回訪的私藏美食地圖。',
-    location: 'Taiwan · Living Slowly',
-    social: [
-      { label: 'Instagram', href: 'https://instagram.com/', handle: '@chrislin' },
-      { label: 'YouTube', href: 'https://www.youtube.com/@Chris-and-3boys', handle: '微風中的麵波豆' },
-      { label: 'GitHub', href: 'https://github.com/enzo-chrislin', handle: 'enzo-chrislin' }
+  "site": {
+    "title": "Chris Lin",
+    "eyebrow": "PERSONAL LIFESTYLE JOURNAL",
+    "headline": "收藏日常的光影、\n旅途與城市味道。",
+    "intro": "嗨，我是 Chris Lin。這裡是我的個人生活筆記——記錄日常隨手拍下的光線與街景、剪進生活的短片片段，還有一張持續更新、只收錄真心會回訪的私藏美食地圖。",
+    "location": "Taiwan · Living Slowly",
+    "social": [
+      {
+        "label": "Instagram",
+        "href": "https://instagram.com/",
+        "handle": "@chrislin"
+      },
+      {
+        "label": "YouTube",
+        "href": "https://www.youtube.com/@Chris-and-3boys",
+        "handle": "微風中的麵波豆"
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/enzo-chrislin",
+        "handle": "enzo-chrislin"
+      }
     ]
   },
-
-  /**
-   * 0. 背景音樂設定 (Background Music)
-   * 預設使用內建的北歐輕柔鋼琴氛圍音效（免外連、無版權問題）。
-   * 若想換成自己喜歡的 MP3，將檔案放到 assets/audio/ 並填入 audioUrl（例如 'assets/audio/bgm.mp3'）即可。
-   */
-  bgm: {
-    title: 'Nordic Breeze',
-    subtitle: '北歐輕鬆輕柔',
-    audioUrl: '',
-    defaultVolume: 0.35
+  "bgm": {
+    "title": "Nordic Breeze",
+    "subtitle": "北歐輕鬆輕柔",
+    "audioUrl": "",
+    "defaultVolume": 0.35
   },
-
-  /**
-   * 1. 生活隨筆 (Journal / Blog)
-   */
-  posts: [
+  "posts": [
     {
-      id: 'post-morning-brew',
-      title: '週日早晨的慢沖儀式：在光線剛好的窗邊，留一段空白給自己',
-      category: '生活節奏',
-      date: '2026.12.18',
-      readTime: '3 分鐘閱讀',
-      cover: 'assets/images/hero-lifestyle.jpg',
-      excerpt:
-        '忙碌的一週過後，最療癒的往往不是遠行，而是九點鐘灑進木桌的斜陽、剛磨好的淺焙豆香，與翻開筆記本的那十五分鐘。',
-      content: [
-        '以前總覺得休假一定要把行程排滿才算充實，這兩年反而越來越喜歡「留白」的週末。不用趕著出門，先拉開亞麻窗簾讓光線慢慢進來，燒一壺九十度的水，聽手沖壺細水柱落進濾杯的聲音。',
-        '桌上習慣放著一台老底片機和一本無格線筆記本。沒有什麼非寫不可的大事，只是把這週遇到的好店、突然閃過的靈感，或是單純覺得很舒服的天氣記下來。',
-        '這個網站也是在這樣的心情下誕生的——比起演算法推播的短暫動態，我更想要一個像北歐房間一樣安靜、乾淨的空間，讓照片、影片和美食記憶可以慢慢累積。'
+      "id": "post-morning-brew",
+      "title": "週日早晨的慢沖儀式：在光線剛好的窗邊，留一段空白給自己",
+      "category": "生活節奏",
+      "date": "2026.12.18",
+      "readTime": "3 分鐘閱讀",
+      "cover": "assets/images/hero-lifestyle.jpg",
+      "excerpt": "忙碌的一週過後，最療癒的往往不是遠行，而是九點鐘灑進木桌的斜陽、剛磨好的淺焙豆香，與翻開筆記本的那十五分鐘。",
+      "content": [
+        "以前總覺得休假一定要把行程排滿才算充實，這兩年反而越來越喜歡「留白」的週末。不用趕著出門，先拉開亞麻窗簾讓光線慢慢進來，燒一壺九十度的水，聽手沖壺細水柱落進濾杯的聲音。",
+        "桌上習慣放著一台老底片機和一本無格線筆記本。沒有什麼非寫不可的大事，只是把這週遇到的好店、突然閃過的靈感，或是單純覺得很舒服的天氣記下來。",
+        "這個網站也是在這樣的心情下誕生的——比起演算法推播的短暫動態，我更想要一個像北歐房間一樣安靜、乾淨的空間，讓照片、影片和美食記憶可以慢慢累積。"
       ]
     },
     {
-      id: 'post-taipei-alley',
-      title: '巷弄散步計畫：用 35mm 焦段，重新認識每天經過的街景',
-      category: '攝影觀察',
-      date: '2026.12.11',
-      readTime: '4 分鐘閱讀',
-      cover: 'assets/images/photo-street.jpg',
-      excerpt:
-        '午後四點半是城市最溫柔的時刻。把耳機拿下來、放慢腳步，連轉角的老公寓、盆栽與單車影子都成了最好的構圖。',
-      content: [
-        '我們常常把相機留到出國旅行才拿出來，但真正最容易忘記、也最珍貴的，其實是平常生活的街區。',
-        '這個月開始給自己一個小練習：每週至少選一天下午，不設目的地在城市巷弄裡走四十分鐘。只帶一顆定焦鏡頭，專心觀察光影落在水泥牆與植物葉片上的層次。',
-        '拍久了會發現，台灣巷弄裡其實藏著很多極簡又耐看的角落——木框窗、手寫招牌、咖啡店門口的一張長椅，只要慢下來，每一條路都有故事。'
+      "id": "post-taipei-alley",
+      "title": "巷弄散步計畫：用 35mm 焦段，重新認識每天經過的街景",
+      "category": "攝影觀察",
+      "date": "2026.12.11",
+      "readTime": "4 分鐘閱讀",
+      "cover": "assets/images/photo-street.jpg",
+      "excerpt": "午後四點半是城市最溫柔的時刻。把耳機拿下來、放慢腳步，連轉角的老公寓、盆栽與單車影子都成了最好的構圖。",
+      "content": [
+        "我們常常把相機留到出國旅行才拿出來，但真正最容易忘記、也最珍貴的，其實是平常生活的街區。",
+        "這個月開始給自己一個小練習：每週至少選一天下午，不設目的地在城市巷弄裡走四十分鐘。只帶一顆定焦鏡頭，專心觀察光影落在水泥牆與植物葉片上的層次。",
+        "拍久了會發現，台灣巷弄裡其實藏著很多極簡又耐看的角落——木框窗、手寫招牌、咖啡店門口的一張長椅，只要慢下來，每一條路都有故事。"
       ]
     },
     {
-      id: 'post-east-coast',
-      title: '沿著太平洋慢開的兩天一夜：沒有必去清單的公路小旅行',
-      category: '旅途筆記',
-      date: '2026.11.29',
-      readTime: '5 分鐘閱讀',
-      cover: 'assets/images/photo-travel.jpg',
-      excerpt:
-        '把導航切到海岸線，看到喜歡的觀景台就停下來吹風。這趟旅程拍了幾段很安靜的短片，也把海風的顏色收進相簿裡。',
-      content: [
-        '出發前只訂好了落腳的民宿，其餘全部留給當下的天氣決定。過了中午雲層散開，整片太平洋在午後陽光下透出很純淨的藍綠色。',
-        '沿途停在一個幾乎沒有人的海岸步道，坐著看浪打在礁岩上將近一個小時。順手用手機和相機錄了幾段環境音——海浪聲、風吹過草坡的聲音，回來剪成三分鐘的小短片，工作累的時候打開看還是覺得很解壓。',
-        '好的旅行不一定要打卡十個景點，能記住一個下午的光線和海風，就已經很夠了。'
+      "id": "post-east-coast",
+      "title": "沿著太平洋慢開的兩天一夜：沒有必去清單的公路小旅行",
+      "category": "旅途筆記",
+      "date": "2026.11.29",
+      "readTime": "5 分鐘閱讀",
+      "cover": "assets/images/photo-travel.jpg",
+      "excerpt": "把導航切到海岸線，看到喜歡的觀景台就停下來吹風。這趟旅程拍了幾段很安靜的短片，也把海風的顏色收進相簿裡。",
+      "content": [
+        "出發前只訂好了落腳的民宿，其餘全部留給當下的天氣決定。過了中午雲層散開，整片太平洋在午後陽光下透出很純淨的藍綠色。",
+        "沿途停在一個幾乎沒有人的海岸步道，坐著看浪打在礁岩上將近一個小時。順手用手機和相機錄了幾段環境音——海浪聲、風吹過草坡的聲音，回來剪成三分鐘的小短片，工作累的時候打開看還是覺得很解壓。",
+        "好的旅行不一定要打卡十個景點，能記住一個下午的光線和海風，就已經很夠了。"
       ]
     },
     {
-      id: 'post-food-map-rule',
-      title: '我的私藏美食地圖標準：只收錄「真心願意帶朋友回訪」的店',
-      category: '飲食紀錄',
-      date: '2026.11.15',
-      readTime: '3 分鐘閱讀',
-      cover: 'assets/images/food-noodles.jpg',
-      excerpt:
-        '手機裡存了上百個地標卻常常忘記哪家好吃？決定把真正吃過、想再訪的咖啡館、牛肉麵與深夜食堂整理成一張自己的地圖。',
-      content: [
-        '以前每次朋友問「附近有什麼推薦吃的？」我總要滑好久的 Google Maps 清單，還常忘記當時點了哪道菜最驚豔。',
-        '所以在這個網站裡做了一個「美食地圖」專區。每一筆收錄的店家都有三個條件：親自吃過、食材與空間有記憶點、而且會想帶朋友再來一次。',
-        '不管是巷口一碗湯頭清甜的紅燒牛肉麵、安靜適合工作的手沖咖啡，或是下班後可以放鬆小酌的深夜串燒，都會陸續更新在這張地圖上。'
+      "id": "post-food-map-rule",
+      "title": "我的私藏美食地圖標準：只收錄「真心願意帶朋友回訪」的店",
+      "category": "飲食紀錄",
+      "date": "2026.11.15",
+      "readTime": "3 分鐘閱讀",
+      "cover": "assets/images/food-noodles.jpg",
+      "excerpt": "手機裡存了上百個地標卻常常忘記哪家好吃？決定把真正吃過、想再訪的咖啡館、牛肉麵與深夜食堂整理成一張自己的地圖。",
+      "content": [
+        "以前每次朋友問「附近有什麼推薦吃的？」我總要滑好久的 Google Maps 清單，還常忘記當時點了哪道菜最驚豔。",
+        "所以在這個網站裡做了一個「美食地圖」專區。每一筆收錄的店家都有三個條件：親自吃過、食材與空間有記憶點、而且會想帶朋友再來一次。",
+        "不管是巷口一碗湯頭清甜的紅燒牛肉麵、安靜適合工作的手沖咖啡，或是下班後可以放鬆小酌的深夜串燒，都會陸續更新在這張地圖上。"
       ]
     }
   ],
-
-  /**
-   * 2. 主題相簿與生活相簿 (Photo Albums & Gallery)
-   * categories: '2026 歐洲蜜月之旅' | '街拍日常' | '旅行風景' | '咖啡與食' | '生活光影'
-   */
-  albums: [
+  "albums": [
     {
-      id: 'album-us-and-kids',
-      title: '我們與孩子',
-      category: '我們與孩子',
-      date: 'Family',
-      location: 'Family · Growing Together',
-      cover: 'assets/images/us-and-kids/family-01.jpg',
-      description: '記錄爸媽與孩子們一起出遊、依偎與成長的每個幸福日常，把一家人的燦爛笑臉收進時光相簿。'
+      "id": "album-us-and-kids",
+      "title": "我們與孩子",
+      "category": "我們與孩子",
+      "date": "Family",
+      "location": "Family · Growing Together",
+      "cover": "assets/images/us-and-kids/family-01.jpg",
+      "description": "記錄爸媽與孩子們一起出遊、依偎與成長的每個幸福日常，把一家人的燦爛笑臉收進時光相簿。"
     },
     {
-      id: 'album-beloved-grandparents',
-      title: '我的摯愛(爺爺奶奶)',
-      category: '我的摯愛(爺爺奶奶)',
-      date: 'Forever',
-      location: 'Family · Cherished Memories',
-      cover: 'assets/images/beloved-grandparents/grandma-01.jpg',
-      description: '珍藏與摯愛爺爺奶奶相伴的每一張合照與笑容，把最溫柔、最難忘的家人時光永遠留在這裡。'
+      "id": "album-beloved-grandparents",
+      "title": "我的摯愛(爺爺奶奶)",
+      "category": "我的摯愛(爺爺奶奶)",
+      "date": "Forever",
+      "location": "Family · Cherished Memories",
+      "cover": "assets/images/beloved-grandparents/grandma-01.jpg",
+      "description": "珍藏與摯愛爺爺奶奶相伴的每一張合照與笑容，把最溫柔、最難忘的家人時光永遠留在這裡。"
     },
     {
-      id: 'album-mian-bo-dou',
-      title: '麵波豆三兄弟',
-      category: '麵波豆三兄弟',
-      date: '2026',
-      location: 'Family · Three Brothers',
-      cover: 'assets/images/mian-bo-dou/brothers-01.jpg',
-      description: '記錄麵麵、波波、豆豆三兄弟一起長大的熱鬧日常——草地騎車、笑聲與每一個值得收藏的童年瞬間。'
+      "id": "album-mian-bo-dou",
+      "title": "麵波豆三兄弟",
+      "category": "麵波豆三兄弟",
+      "date": "2026",
+      "location": "Family · Three Brothers",
+      "cover": "assets/images/mian-bo-dou/brothers-01.jpg",
+      "description": "記錄麵麵、波波、豆豆三兄弟一起長大的熱鬧日常——草地騎車、笑聲與每一個值得收藏的童年瞬間。"
     },
     {
-      id: 'album-2026-europe-honeymoon',
-      title: '2026 歐洲蜜月之旅',
-      category: '2026 歐洲蜜月之旅',
-      date: '2026.08',
-      location: 'Austria & Czechia · Europe',
-      cover: 'assets/images/2026-europe-honeymoon/hallstatt-01.jpg',
-      description: '2026 歐洲蜜月之旅的珍貴實拍紀錄——走過奧地利哈爾施塔特湖光、維也納黃昏教堂，以及捷克布拉格與童話般的庫倫洛夫 CK 小鎮，收藏每一刻陽光、對戒與笑容。'
+      "id": "album-2026-europe-honeymoon",
+      "title": "2026 歐洲蜜月之旅",
+      "category": "2026 歐洲蜜月之旅",
+      "date": "2026.08",
+      "location": "Austria & Czechia · Europe",
+      "cover": "assets/images/2026-europe-honeymoon/hallstatt-01.jpg",
+      "description": "2026 歐洲蜜月之旅的珍貴實拍紀錄——走過奧地利哈爾施塔特湖光、維也納黃昏教堂，以及捷克布拉格與童話般的庫倫洛夫 CK 小鎮，收藏每一刻陽光、對戒與笑容。"
     },
     {
-      id: 'album-daily-life',
-      title: '日常光影與生活片刻',
-      category: '全部',
-      date: '2026',
-      location: 'Taiwan & Travel',
-      cover: 'assets/images/hero-lifestyle.jpg',
-      description: '彙整街拍日常、旅行風景、咖啡餐桌與生活光影，點選可一次瀏覽全部相片紀錄。'
+      "id": "album-daily-life",
+      "title": "日常光影與生活片刻",
+      "category": "全部",
+      "date": "2026",
+      "location": "Taiwan & Travel",
+      "cover": "assets/images/hero-lifestyle.jpg",
+      "description": "彙整街拍日常、旅行風景、咖啡餐桌與生活光影，點選可一次瀏覽全部相片紀錄。"
     }
   ],
-
-  photos: [
+  "photos": [
     {
-      id: 'ph-fam-01',
-      title: '湖畔陽光與萌萌小寶貝',
-      category: '我們與孩子',
-      albumId: 'album-us-and-kids',
-      src: 'assets/images/us-and-kids/family-01.jpg',
-      location: '湖畔出遊 · 親子時光',
-      date: 'Family',
-      camera: 'Family Portrait',
-      caption: '溫暖柔和的湖畔光線下，抱著圓滾滾超可愛的小寶貝留下最甜美的笑容。',
-      featured: true
+      "id": "ph-fam-01",
+      "title": "湖畔陽光與萌萌小寶貝",
+      "category": "我們與孩子",
+      "albumId": "album-us-and-kids",
+      "src": "assets/images/us-and-kids/family-01.jpg",
+      "location": "湖畔出遊 · 親子時光",
+      "date": "Family",
+      "camera": "Family Portrait",
+      "caption": "溫暖柔和的湖畔光線下，抱著圓滾滾超可愛的小寶貝留下最甜美的笑容。",
+      "featured": true
     },
     {
-      id: 'ph-gp-01',
-      title: '與最愛奶奶的溫暖合照',
-      category: '我的摯愛(爺爺奶奶)',
-      albumId: 'album-beloved-grandparents',
-      src: 'assets/images/beloved-grandparents/grandma-01.jpg',
-      location: '家庭聚餐 · 珍貴時光',
-      date: 'Cherished',
-      camera: 'Family Portrait',
-      caption: '牽著手、搭著肩一起留下燦爛笑容，是心底最珍貴、最溫暖的畫面。',
-      featured: true
+      "id": "ph-gp-01",
+      "title": "與最愛奶奶的溫暖合照",
+      "category": "我的摯愛(爺爺奶奶)",
+      "albumId": "album-beloved-grandparents",
+      "src": "assets/images/beloved-grandparents/grandma-01.jpg",
+      "location": "家庭聚餐 · 珍貴時光",
+      "date": "Cherished",
+      "camera": "Family Portrait",
+      "caption": "牽著手、搭著肩一起留下燦爛笑容，是心底最珍貴、最溫暖的畫面。",
+      "featured": true
     },
     {
-      id: 'ph-mbd-01',
-      title: '金色午後的單車三兄弟',
-      category: '麵波豆三兄弟',
-      albumId: 'album-mian-bo-dou',
-      src: 'assets/images/mian-bo-dou/brothers-01.jpg',
-      location: '微風河濱草地 · 親子日常',
-      date: '2026',
-      camera: 'Golden Hour · Telephoto',
-      caption: '午後暖陽灑在綠油油的草地上，麵麵、波波、豆豆三兄弟戴著安全帽騎單車、一起望向鏡頭的超可愛畫面。',
-      featured: true
+      "id": "ph-mbd-01",
+      "title": "金色午後的單車三兄弟",
+      "category": "麵波豆三兄弟",
+      "albumId": "album-mian-bo-dou",
+      "src": "assets/images/mian-bo-dou/brothers-01.jpg",
+      "location": "微風河濱草地 · 親子日常",
+      "date": "2026",
+      "camera": "Golden Hour · Telephoto",
+      "caption": "午後暖陽灑在綠油油的草地上，麵麵、波波、豆豆三兄弟戴著安全帽騎單車、一起望向鏡頭的超可愛畫面。",
+      "featured": true
     },
     {
-      id: 'ph-mbd-02',
-      title: '草坡逆光下的並肩小騎士',
-      category: '麵波豆三兄弟',
-      albumId: 'album-mian-bo-dou',
-      src: 'assets/images/mian-bo-dou/brothers-02.jpg',
-      location: '微風河濱草地 · 親子日常',
-      date: '2026',
-      camera: 'Golden Hour · Telephoto',
-      caption: '斜陽拉長了草坡上的光影，兄弟倆各自跨上紅色單車並肩望向遠方，滿滿都是自由奔跑的童年氣息。'
+      "id": "ph-mbd-02",
+      "title": "草坡逆光下的並肩小騎士",
+      "category": "麵波豆三兄弟",
+      "albumId": "album-mian-bo-dou",
+      "src": "assets/images/mian-bo-dou/brothers-02.jpg",
+      "location": "微風河濱草地 · 親子日常",
+      "date": "2026",
+      "camera": "Golden Hour · Telephoto",
+      "caption": "斜陽拉長了草坡上的光影，兄弟倆各自跨上紅色單車並肩望向遠方，滿滿都是自由奔跑的童年氣息。"
     },
     {
-      id: 'ph-mbd-03',
-      title: '低頭探險的三個小腦袋',
-      category: '麵波豆三兄弟',
-      albumId: 'album-mian-bo-dou',
-      src: 'assets/images/mian-bo-dou/brothers-03.jpg',
-      location: '山景步道 · 親子日常',
-      date: '2026',
-      camera: 'Outdoor · Natural Light',
-      caption: '遠方是淡淡的山嵐與綠草地，三兄弟湊在一起蹲在步道上專注研究地上的小發現，像一場專屬於他們的微型探險。'
+      "id": "ph-mbd-03",
+      "title": "低頭探險的三個小腦袋",
+      "category": "麵波豆三兄弟",
+      "albumId": "album-mian-bo-dou",
+      "src": "assets/images/mian-bo-dou/brothers-03.jpg",
+      "location": "山景步道 · 親子日常",
+      "date": "2026",
+      "camera": "Outdoor · Natural Light",
+      "caption": "遠方是淡淡的山嵐與綠草地，三兄弟湊在一起蹲在步道上專注研究地上的小發現，像一場專屬於他們的微型探險。"
     },
     {
-      id: 'ph-eu-01',
-      title: '哈爾施塔特的盛夏湖光與笑容',
-      category: '2026 歐洲蜜月之旅',
-      albumId: 'album-2026-europe-honeymoon',
-      src: 'assets/images/2026-europe-honeymoon/hallstatt-01.jpg',
-      location: '奧地利 · 哈爾施塔特 Hallstatt',
-      date: '2026.08.15',
-      camera: '23mm · f/8.0 · ISO 160 · 1/250s',
-      caption: '在經典的哈爾施塔特觀景台前，身後是如畫般的尖塔教堂、阿爾卑斯山脈與清澈湖面。',
-      featured: true
+      "id": "ph-eu-01",
+      "title": "哈爾施塔特的盛夏湖光與笑容",
+      "category": "2026 歐洲蜜月之旅",
+      "albumId": "album-2026-europe-honeymoon",
+      "src": "assets/images/2026-europe-honeymoon/hallstatt-01.jpg",
+      "location": "奧地利 · 哈爾施塔特 Hallstatt",
+      "date": "2026.08.15",
+      "camera": "23mm · f/8.0 · ISO 160 · 1/250s",
+      "caption": "在經典的哈爾施塔特觀景台前，身後是如畫般的尖塔教堂、阿爾卑斯山脈與清澈湖面。",
+      "featured": true
     },
     {
-      id: 'ph-eu-02',
-      title: '明信片視角下的湖畔小鎮',
-      category: '2026 歐洲蜜月之旅',
-      albumId: 'album-2026-europe-honeymoon',
-      src: 'assets/images/2026-europe-honeymoon/hallstatt-02.jpg',
-      location: '奧地利 · 哈爾施塔特 Hallstatt',
-      date: '2026.08.15',
-      camera: '21mm · f/6.3 · ISO 100 · 1/250s',
-      caption: '盛夏陽光灑在群山與藍綠色湖水上，把歐洲蜜月最難忘的明信片風景收進鏡頭裡。'
+      "id": "ph-eu-02",
+      "title": "明信片視角下的湖畔小鎮",
+      "category": "2026 歐洲蜜月之旅",
+      "albumId": "album-2026-europe-honeymoon",
+      "src": "assets/images/2026-europe-honeymoon/hallstatt-02.jpg",
+      "location": "奧地利 · 哈爾施塔特 Hallstatt",
+      "date": "2026.08.15",
+      "camera": "21mm · f/6.3 · ISO 100 · 1/250s",
+      "caption": "盛夏陽光灑在群山與藍綠色湖水上，把歐洲蜜月最難忘的明信片風景收進鏡頭裡。"
     },
     {
-      id: 'ph-eu-03',
-      title: '轉角回眸與小鎮尖塔街道',
-      category: '2026 歐洲蜜月之旅',
-      albumId: 'album-2026-europe-honeymoon',
-      src: 'assets/images/2026-europe-honeymoon/hallstatt-03.jpg',
-      location: '奧地利 · 哈爾施塔特 Hallstatt',
-      date: '2026.08.15',
-      camera: 'Hallstatt Village Lane · Portrait',
-      caption: '漫步在哈爾施塔特靜謐的巷道裡，身後高聳的教堂尖塔與阿爾卑斯山景成了最溫柔的背景。'
+      "id": "ph-eu-03",
+      "title": "轉角回眸與小鎮尖塔街道",
+      "category": "2026 歐洲蜜月之旅",
+      "albumId": "album-2026-europe-honeymoon",
+      "src": "assets/images/2026-europe-honeymoon/hallstatt-03.jpg",
+      "location": "奧地利 · 哈爾施塔特 Hallstatt",
+      "date": "2026.08.15",
+      "camera": "Hallstatt Village Lane · Portrait",
+      "caption": "漫步在哈爾施塔特靜謐的巷道裡，身後高聳的教堂尖塔與阿爾卑斯山景成了最溫柔的背景。"
     },
     {
-      id: 'ph-eu-04',
-      title: '維也納感恩教堂前的黃昏漫步',
-      category: '2026 歐洲蜜月之旅',
-      albumId: 'album-2026-europe-honeymoon',
-      src: 'assets/images/2026-europe-honeymoon/vienna-votivkirche.jpg',
-      location: '奧地利 · 維也納 Votivkirche',
-      date: '2026.08',
-      camera: 'Vienna · Sunset Portrait',
-      caption: '夏末傍晚的維也納佛洛伊德公園，夕陽微光照在感恩教堂的雙尖塔上，公園草地滿是悠閒乘涼的旅人與當地人。'
+      "id": "ph-eu-04",
+      "title": "維也納感恩教堂前的黃昏漫步",
+      "category": "2026 歐洲蜜月之旅",
+      "albumId": "album-2026-europe-honeymoon",
+      "src": "assets/images/2026-europe-honeymoon/vienna-votivkirche.jpg",
+      "location": "奧地利 · 維也納 Votivkirche",
+      "date": "2026.08",
+      "camera": "Vienna · Sunset Portrait",
+      "caption": "夏末傍晚的維也納佛洛伊德公園，夕陽微光照在感恩教堂的雙尖塔上，公園草地滿是悠閒乘涼的旅人與當地人。"
     },
     {
-      id: 'ph-eu-05',
-      title: '暮色金光與哥德式雙塔',
-      category: '2026 歐洲蜜月之旅',
-      albumId: 'album-2026-europe-honeymoon',
-      src: 'assets/images/2026-europe-honeymoon/vienna-votivkirche-02.jpg',
-      location: '奧地利 · 維也納 Votivkirche',
-      date: '2026.08',
-      camera: 'Vienna · Golden Hour Portrait',
-      caption: '走近感恩教堂正門仰望壯麗的新哥德式石雕與彩繪玻璃窗，晚霞在雙尖塔之間透出溫暖的金橘色微光。'
+      "id": "ph-eu-05",
+      "title": "暮色金光與哥德式雙塔",
+      "category": "2026 歐洲蜜月之旅",
+      "albumId": "album-2026-europe-honeymoon",
+      "src": "assets/images/2026-europe-honeymoon/vienna-votivkirche-02.jpg",
+      "location": "奧地利 · 維也納 Votivkirche",
+      "date": "2026.08",
+      "camera": "Vienna · Golden Hour Portrait",
+      "caption": "走近感恩教堂正門仰望壯麗的新哥德式石雕與彩繪玻璃窗，晚霞在雙尖塔之間透出溫暖的金橘色微光。"
     },
     {
-      id: 'ph-eu-06',
-      title: '布拉格泰恩教堂與舊城廣場',
-      category: '2026 歐洲蜜月之旅',
-      albumId: 'album-2026-europe-honeymoon',
-      src: 'assets/images/2026-europe-honeymoon/prague-tyn.jpg',
-      location: '捷克 · 布拉格 Old Town Square',
-      date: '2026.08.17',
-      camera: '50mm · f/8.0 · ISO 125 · 1/320s',
-      caption: '站在布拉格舊城廣場的陽光裡，身後童話般的魔鬼教堂（泰恩教堂）雙尖塔與粉橘色老屋群像極了歐洲電影場景。'
+      "id": "ph-eu-06",
+      "title": "布拉格泰恩教堂與舊城廣場",
+      "category": "2026 歐洲蜜月之旅",
+      "albumId": "album-2026-europe-honeymoon",
+      "src": "assets/images/2026-europe-honeymoon/prague-tyn.jpg",
+      "location": "捷克 · 布拉格 Old Town Square",
+      "date": "2026.08.17",
+      "camera": "50mm · f/8.0 · ISO 125 · 1/320s",
+      "caption": "站在布拉格舊城廣場的陽光裡，身後童話般的魔鬼教堂（泰恩教堂）雙尖塔與粉橘色老屋群像極了歐洲電影場景。"
     },
     {
-      id: 'ph-eu-07',
-      title: '布拉格天文鐘前的夏日漫步',
-      category: '2026 歐洲蜜月之旅',
-      albumId: 'album-2026-europe-honeymoon',
-      src: 'assets/images/2026-europe-honeymoon/prague-orloj.jpg',
-      location: '捷克 · 布拉格天文鐘 Orloj',
-      date: '2026.08.17',
-      camera: '50mm · f/8.0 · ISO 160 · 1/320s',
-      caption: '走過六百多年歷史的布拉格天文鐘，細緻的星象錶盤與石磚廣場見證了這趟難忘的奧捷蜜月旅行。'
+      "id": "ph-eu-07",
+      "title": "布拉格天文鐘前的夏日漫步",
+      "category": "2026 歐洲蜜月之旅",
+      "albumId": "album-2026-europe-honeymoon",
+      "src": "assets/images/2026-europe-honeymoon/prague-orloj.jpg",
+      "location": "捷克 · 布拉格天文鐘 Orloj",
+      "date": "2026.08.17",
+      "camera": "50mm · f/8.0 · ISO 160 · 1/320s",
+      "caption": "走過六百多年歷史的布拉格天文鐘，細緻的星象錶盤與石磚廣場見證了這趟難忘的奧捷蜜月旅行。"
     },
     {
-      id: 'ph-eu-08',
-      title: '庫倫洛夫紅屋頂與閃耀婚戒',
-      category: '2026 歐洲蜜月之旅',
-      albumId: 'album-2026-europe-honeymoon',
-      src: 'assets/images/2026-europe-honeymoon/ck-01.jpg',
-      location: '捷克 · 庫倫洛夫 Český Krumlov',
-      date: '2026.08.18',
-      camera: '18mm · f/8.0 · ISO 500 · 1/320s',
-      caption: '在童話般的 CK 小鎮城堡觀景台揮手留影，身後綿延不絕的橘紅色屋頂與聖維特教堂宛如中世紀畫卷。'
+      "id": "ph-eu-08",
+      "title": "庫倫洛夫紅屋頂與閃耀婚戒",
+      "category": "2026 歐洲蜜月之旅",
+      "albumId": "album-2026-europe-honeymoon",
+      "src": "assets/images/2026-europe-honeymoon/ck-01.jpg",
+      "location": "捷克 · 庫倫洛夫 Český Krumlov",
+      "date": "2026.08.18",
+      "camera": "18mm · f/8.0 · ISO 500 · 1/320s",
+      "caption": "在童話般的 CK 小鎮城堡觀景台揮手留影，身後綿延不絕的橘紅色屋頂與聖維特教堂宛如中世紀畫卷。"
     },
     {
-      id: 'ph-eu-09',
-      title: '拱窗裡的牽手與蜜月對戒',
-      category: '2026 歐洲蜜月之旅',
-      albumId: 'album-2026-europe-honeymoon',
-      src: 'assets/images/2026-europe-honeymoon/ck-02.jpg',
-      location: '捷克 · 庫倫洛夫城堡拱橋',
-      date: '2026.08.18',
-      camera: '18mm · f/8.0 · ISO 400 · 1/320s',
-      caption: '透過古老的石砌拱窗，把彼此的婚戒與整座波希米亞童話小鎮一起框進最珍貴的蜜月畫面裡。'
+      "id": "ph-eu-09",
+      "title": "拱窗裡的牽手與蜜月對戒",
+      "category": "2026 歐洲蜜月之旅",
+      "albumId": "album-2026-europe-honeymoon",
+      "src": "assets/images/2026-europe-honeymoon/ck-02.jpg",
+      "location": "捷克 · 庫倫洛夫城堡拱橋",
+      "date": "2026.08.18",
+      "camera": "18mm · f/8.0 · ISO 400 · 1/320s",
+      "caption": "透過古老的石砌拱窗，把彼此的婚戒與整座波希米亞童話小鎮一起框進最珍貴的蜜月畫面裡。"
     },
     {
-      id: 'ph-eu-10',
-      title: '波希米亞小鎮的溫柔笑容',
-      category: '2026 歐洲蜜月之旅',
-      albumId: 'album-2026-europe-honeymoon',
-      src: 'assets/images/2026-europe-honeymoon/ck-03.jpg',
-      location: '捷克 · 庫倫洛夫 Český Krumlov',
-      date: '2026.08.18',
-      camera: '32mm · f/8.0 · ISO 1000 · 1/320s',
-      caption: '層層疊疊的紅磚斜屋頂與翠綠山坡，襯托著這趟蜜月旅行最放鬆、最幸福的神情。'
+      "id": "ph-eu-10",
+      "title": "波希米亞小鎮的溫柔笑容",
+      "category": "2026 歐洲蜜月之旅",
+      "albumId": "album-2026-europe-honeymoon",
+      "src": "assets/images/2026-europe-honeymoon/ck-03.jpg",
+      "location": "捷克 · 庫倫洛夫 Český Krumlov",
+      "date": "2026.08.18",
+      "camera": "32mm · f/8.0 · ISO 1000 · 1/320s",
+      "caption": "層層疊疊的紅磚斜屋頂與翠綠山坡，襯托著這趟蜜月旅行最放鬆、最幸福的神情。"
     },
     {
-      id: 'ph-eu-11',
-      title: '聖維特教堂前的片刻留白',
-      category: '2026 歐洲蜜月之旅',
-      albumId: 'album-2026-europe-honeymoon',
-      src: 'assets/images/2026-europe-honeymoon/ck-04.jpg',
-      location: '捷克 · 庫倫洛夫 Český Krumlov',
-      date: '2026.08.18',
-      camera: '32mm · f/8.0 · ISO 1000 · 1/320s',
-      caption: '微涼微陰的歐洲夏日午後，沒有刺眼陽光，卻讓整座老城的色彩顯得格外柔和耐看。'
+      "id": "ph-eu-11",
+      "title": "聖維特教堂前的片刻留白",
+      "category": "2026 歐洲蜜月之旅",
+      "albumId": "album-2026-europe-honeymoon",
+      "src": "assets/images/2026-europe-honeymoon/ck-04.jpg",
+      "location": "捷克 · 庫倫洛夫 Český Krumlov",
+      "date": "2026.08.18",
+      "camera": "32mm · f/8.0 · ISO 1000 · 1/320s",
+      "caption": "微涼微陰的歐洲夏日午後，沒有刺眼陽光，卻讓整座老城的色彩顯得格外柔和耐看。"
     },
     {
-      id: 'ph-eu-12',
-      title: '彩繪塔下的蜜月約定',
-      category: '2026 歐洲蜜月之旅',
-      albumId: 'album-2026-europe-honeymoon',
-      src: 'assets/images/2026-europe-honeymoon/ck-05.jpg',
-      location: '捷克 · 庫倫洛夫彩繪塔',
-      date: '2026.08.18',
-      camera: '28mm · f/7.1 · ISO 160 · 1/320s',
-      caption: '舉起戴著婚戒的手，與遠方極具代表性的庫倫洛夫彩繪高塔和城堡一起留下浪漫紀念。'
+      "id": "ph-eu-12",
+      "title": "彩繪塔下的蜜月約定",
+      "category": "2026 歐洲蜜月之旅",
+      "albumId": "album-2026-europe-honeymoon",
+      "src": "assets/images/2026-europe-honeymoon/ck-05.jpg",
+      "location": "捷克 · 庫倫洛夫彩繪塔",
+      "date": "2026.08.18",
+      "camera": "28mm · f/7.1 · ISO 160 · 1/320s",
+      "caption": "舉起戴著婚戒的手，與遠方極具代表性的庫倫洛夫彩繪高塔和城堡一起留下浪漫紀念。"
     },
     {
-      id: 'ph-eu-13',
-      title: '石砌拱門裡的轉身回眸',
-      category: '2026 歐洲蜜月之旅',
-      albumId: 'album-2026-europe-honeymoon',
-      src: 'assets/images/2026-europe-honeymoon/ck-06.jpg',
-      location: '捷克 · 庫倫洛夫城堡走廊',
-      date: '2026.08.18',
-      camera: '72mm · f/8.0 · ISO 500 · 1/320s',
-      caption: '斑駁的老城石拱門成為天然畫框，窗外是紅白交錯的屋瓦，窗內是燦爛回眸。'
+      "id": "ph-eu-13",
+      "title": "石砌拱門裡的轉身回眸",
+      "category": "2026 歐洲蜜月之旅",
+      "albumId": "album-2026-europe-honeymoon",
+      "src": "assets/images/2026-europe-honeymoon/ck-06.jpg",
+      "location": "捷克 · 庫倫洛夫城堡走廊",
+      "date": "2026.08.18",
+      "camera": "72mm · f/8.0 · ISO 500 · 1/320s",
+      "caption": "斑駁的老城石拱門成為天然畫框，窗外是紅白交錯的屋瓦，窗內是燦爛回眸。"
     },
     {
-      id: 'ph-eu-14',
-      title: '俯瞰伏爾塔瓦河與整座 CK 小鎮',
-      category: '2026 歐洲蜜月之旅',
-      albumId: 'album-2026-europe-honeymoon',
-      src: 'assets/images/2026-europe-honeymoon/ck-07.jpg',
-      location: '捷克 · 庫倫洛夫全景觀景台',
-      date: '2026.08.18',
-      camera: '18mm · f/8.0 · ISO 200 · 1/320s',
-      caption: '站在高處將彩繪塔、蜿蜒的伏爾塔瓦河泛舟與整片紅屋頂一次收入眼底，替奧捷蜜月寫下最美的一頁。'
+      "id": "ph-eu-14",
+      "title": "俯瞰伏爾塔瓦河與整座 CK 小鎮",
+      "category": "2026 歐洲蜜月之旅",
+      "albumId": "album-2026-europe-honeymoon",
+      "src": "assets/images/2026-europe-honeymoon/ck-07.jpg",
+      "location": "捷克 · 庫倫洛夫全景觀景台",
+      "date": "2026.08.18",
+      "camera": "18mm · f/8.0 · ISO 200 · 1/320s",
+      "caption": "站在高處將彩繪塔、蜿蜒的伏爾塔瓦河泛舟與整片紅屋頂一次收入眼底，替奧捷蜜月寫下最美的一頁。"
     },
     {
-      id: 'ph-eu-15',
-      title: '石橋欄杆旁的托腮凝望',
-      category: '2026 歐洲蜜月之旅',
-      albumId: 'album-2026-europe-honeymoon',
-      src: 'assets/images/2026-europe-honeymoon/ck-08.jpg',
-      location: '捷克 · 庫倫洛夫石橋',
-      date: '2026.08.18',
-      camera: '54mm · f/8.0 · ISO 250 · 1/200s',
-      caption: '輕靠在老城石橋欄杆上，身後鵝黃與橘紅交織的捷克老屋色彩柔和又治癒。'
+      "id": "ph-eu-15",
+      "title": "石橋欄杆旁的托腮凝望",
+      "category": "2026 歐洲蜜月之旅",
+      "albumId": "album-2026-europe-honeymoon",
+      "src": "assets/images/2026-europe-honeymoon/ck-08.jpg",
+      "location": "捷克 · 庫倫洛夫石橋",
+      "date": "2026.08.18",
+      "camera": "54mm · f/8.0 · ISO 250 · 1/200s",
+      "caption": "輕靠在老城石橋欄杆上，身後鵝黃與橘紅交織的捷克老屋色彩柔和又治癒。"
     },
     {
-      id: 'ph-eu-16',
-      title: '伏爾塔瓦河水聲與河岸屋影',
-      category: '2026 歐洲蜜月之旅',
-      albumId: 'album-2026-europe-honeymoon',
-      src: 'assets/images/2026-europe-honeymoon/ck-09.jpg',
-      location: '捷克 · 庫倫洛夫伏爾塔瓦河畔',
-      date: '2026.08.18',
-      camera: '23mm · f/8.0 · ISO 320 · 1/200s',
-      caption: '聽著攔河堰潺潺的水流聲、看著偶爾划過河面的橡皮艇，步調自然慢了下來。'
+      "id": "ph-eu-16",
+      "title": "伏爾塔瓦河水聲與河岸屋影",
+      "category": "2026 歐洲蜜月之旅",
+      "albumId": "album-2026-europe-honeymoon",
+      "src": "assets/images/2026-europe-honeymoon/ck-09.jpg",
+      "location": "捷克 · 庫倫洛夫伏爾塔瓦河畔",
+      "date": "2026.08.18",
+      "camera": "23mm · f/8.0 · ISO 320 · 1/200s",
+      "caption": "聽著攔河堰潺潺的水流聲、看著偶爾划過河面的橡皮艇，步調自然慢了下來。"
     },
     {
-      id: 'ph-eu-17',
-      title: '石磚橋道與童話彩色街景',
-      category: '2026 歐洲蜜月之旅',
-      albumId: 'album-2026-europe-honeymoon',
-      src: 'assets/images/2026-europe-honeymoon/ck-10.jpg',
-      location: '捷克 · 庫倫洛夫老城橋道',
-      date: '2026.08.18',
-      camera: '30mm · f/8.0 · ISO 320 · 1/200s',
-      caption: '腳下是整齊的歐洲石磚路，橋的那一頭是奶油黃與磚紅色的波希米亞童話小屋。'
+      "id": "ph-eu-17",
+      "title": "石磚橋道與童話彩色街景",
+      "category": "2026 歐洲蜜月之旅",
+      "albumId": "album-2026-europe-honeymoon",
+      "src": "assets/images/2026-europe-honeymoon/ck-10.jpg",
+      "location": "捷克 · 庫倫洛夫老城橋道",
+      "date": "2026.08.18",
+      "camera": "30mm · f/8.0 · ISO 320 · 1/200s",
+      "caption": "腳下是整齊的歐洲石磚路，橋的那一頭是奶油黃與磚紅色的波希米亞童話小屋。"
     },
     {
-      id: 'ph-eu-18',
-      title: '山崖綠意與河面倒影',
-      category: '2026 歐洲蜜月之旅',
-      albumId: 'album-2026-europe-honeymoon',
-      src: 'assets/images/2026-europe-honeymoon/ck-11.jpg',
-      location: '捷克 · 庫倫洛夫河岸景觀',
-      date: '2026.08.18',
-      camera: '48mm · f/8.0 · ISO 500 · 1/200s',
-      caption: '平靜的河面映著紅白小屋與滿山蒼翠綠意，把庫倫洛夫最寧靜溫柔的時刻留在相簿裡。'
+      "id": "ph-eu-18",
+      "title": "山崖綠意與河面倒影",
+      "category": "2026 歐洲蜜月之旅",
+      "albumId": "album-2026-europe-honeymoon",
+      "src": "assets/images/2026-europe-honeymoon/ck-11.jpg",
+      "location": "捷克 · 庫倫洛夫河岸景觀",
+      "date": "2026.08.18",
+      "camera": "48mm · f/8.0 · ISO 500 · 1/200s",
+      "caption": "平靜的河面映著紅白小屋與滿山蒼翠綠意，把庫倫洛夫最寧靜溫柔的時刻留在相簿裡。"
     },
     {
-      id: 'ph-eu-19',
-      title: '雨後仰望庫倫洛夫斗篷橋',
-      category: '2026 歐洲蜜月之旅',
-      albumId: 'album-2026-europe-honeymoon',
-      src: 'assets/images/2026-europe-honeymoon/ck-cloak-bridge.jpg',
-      location: '捷克 · 庫倫洛夫斗篷橋 Cloak Bridge',
-      date: '2026.08.18',
-      camera: '18mm · f/8.0 · ISO 320 · 1/320s',
-      caption: '細雨剛停的城堡步道上，仰望層層挑高的百年石砌拱門斗篷橋，氣勢壯麗又帶著中世紀的浪漫氣息。'
+      "id": "ph-eu-19",
+      "title": "雨後仰望庫倫洛夫斗篷橋",
+      "category": "2026 歐洲蜜月之旅",
+      "albumId": "album-2026-europe-honeymoon",
+      "src": "assets/images/2026-europe-honeymoon/ck-cloak-bridge.jpg",
+      "location": "捷克 · 庫倫洛夫斗篷橋 Cloak Bridge",
+      "date": "2026.08.18",
+      "camera": "18mm · f/8.0 · ISO 320 · 1/320s",
+      "caption": "細雨剛停的城堡步道上，仰望層層挑高的百年石砌拱門斗篷橋，氣勢壯麗又帶著中世紀的浪漫氣息。"
     },
     {
-      id: 'ph-eu-20',
-      title: '布拉格帝國咖啡館的優雅時光',
-      category: '2026 歐洲蜜月之旅',
-      albumId: 'album-2026-europe-honeymoon',
-      src: 'assets/images/2026-europe-honeymoon/prague-cafe-imperial.jpg',
-      location: '捷克 · 布拉格 Café Imperial',
-      date: '2026.08.19',
-      camera: '18mm · f/3.5 · ISO 1000 · 1/125s',
-      caption: '走進百年裝飾藝術名店帝國咖啡館，在華麗磁磚穹頂與銀盤奶油咖啡香氣裡，留下最燦爛迷人的微笑。'
+      "id": "ph-eu-20",
+      "title": "布拉格帝國咖啡館的優雅時光",
+      "category": "2026 歐洲蜜月之旅",
+      "albumId": "album-2026-europe-honeymoon",
+      "src": "assets/images/2026-europe-honeymoon/prague-cafe-imperial.jpg",
+      "location": "捷克 · 布拉格 Café Imperial",
+      "date": "2026.08.19",
+      "camera": "18mm · f/3.5 · ISO 1000 · 1/125s",
+      "caption": "走進百年裝飾藝術名店帝國咖啡館，在華麗磁磚穹頂與銀盤奶油咖啡香氣裡，留下最燦爛迷人的微笑。"
     },
     {
-      id: 'ph-01',
-      title: '晨光與手沖桌角',
-      category: '生活光影',
-      src: 'assets/images/hero-lifestyle.jpg',
-      location: '台北 · 居家日常',
-      date: '2026.12.18',
-      camera: '35mm · f/2.0 · Classic Chrome',
-      caption: '九點鐘穿過亞麻窗簾的柔和晨光，是一天最安靜的開始。',
-      featured: true
+      "id": "ph-01",
+      "title": "晨光與手沖桌角",
+      "category": "生活光影",
+      "src": "assets/images/hero-lifestyle.jpg",
+      "location": "台北 · 居家日常",
+      "date": "2026.12.18",
+      "camera": "35mm · f/2.0 · Classic Chrome",
+      "caption": "九點鐘穿過亞麻窗簾的柔和晨光，是一天最安靜的開始。",
+      "featured": true
     },
     {
-      id: 'ph-02',
-      title: '午後四點半的靜謐巷弄',
-      category: '街拍日常',
-      src: 'assets/images/photo-street.jpg',
-      location: '台北 · 民生社區',
-      date: '2026.12.11',
-      camera: '35mm · f/2.8 · ISO 200',
-      caption: '樹影斜斜落在灰色牆面與老單車上，整條巷子像按了慢動作鍵。'
+      "id": "ph-02",
+      "title": "午後四點半的靜謐巷弄",
+      "category": "街拍日常",
+      "src": "assets/images/photo-street.jpg",
+      "location": "台北 · 民生社區",
+      "date": "2026.12.11",
+      "camera": "35mm · f/2.8 · ISO 200",
+      "caption": "樹影斜斜落在灰色牆面與老單車上，整條巷子像按了慢動作鍵。"
     },
     {
-      id: 'ph-03',
-      title: '太平洋的藍與黃昏海風',
-      category: '旅行風景',
-      src: 'assets/images/photo-travel.jpg',
-      location: '花蓮 · 台 11 線海岸',
-      date: '2026.11.29',
-      camera: '28mm · f/5.6 · ISO 100',
-      caption: '沿著海線公路走一段步道，日落前把整片海收進觀景窗。'
+      "id": "ph-03",
+      "title": "太平洋的藍與黃昏海風",
+      "category": "旅行風景",
+      "src": "assets/images/photo-travel.jpg",
+      "location": "花蓮 · 台 11 線海岸",
+      "date": "2026.11.29",
+      "camera": "28mm · f/5.6 · ISO 100",
+      "caption": "沿著海線公路走一段步道，日落前把整片海收進觀景窗。"
     },
     {
-      id: 'ph-04',
-      title: '慢燉琥珀湯頭的牛肉麵',
-      category: '咖啡與食',
-      src: 'assets/images/food-noodles.jpg',
-      location: '台北 · 大安區',
-      date: '2026.11.21',
-      camera: '50mm · f/2.0 · Natural Light',
-      caption: '剛上桌還冒著熱氣，牛腱軟嫩帶點微微花椒香，冬天吃特別滿足。'
+      "id": "ph-04",
+      "title": "慢燉琥珀湯頭的牛肉麵",
+      "category": "咖啡與食",
+      "src": "assets/images/food-noodles.jpg",
+      "location": "台北 · 大安區",
+      "date": "2026.11.21",
+      "camera": "50mm · f/2.0 · Natural Light",
+      "caption": "剛上桌還冒著熱氣，牛腱軟嫩帶點微微花椒香，冬天吃特別滿足。"
     },
     {
-      id: 'ph-05',
-      title: '冰手沖與焦糖巴斯克',
-      category: '咖啡與食',
-      src: 'assets/images/food-coffee.jpg',
-      location: '台中 · 西區巷內',
-      date: '2026.11.14',
-      camera: '35mm · f/2.2 · ISO 160',
-      caption: '微酸果香的淺焙冰手沖，搭上半熟流心口感的巴斯克乳酪。'
+      "id": "ph-05",
+      "title": "冰手沖與焦糖巴斯克",
+      "category": "咖啡與食",
+      "src": "assets/images/food-coffee.jpg",
+      "location": "台中 · 西區巷內",
+      "date": "2026.11.14",
+      "camera": "35mm · f/2.2 · ISO 160",
+      "caption": "微酸果香的淺焙冰手沖，搭上半熟流心口感的巴斯克乳酪。"
     },
     {
-      id: 'ph-06',
-      title: '微醺的木質吧檯夜色',
-      category: '生活光影',
-      src: 'assets/images/food-bistro.jpg',
-      location: '台北 · 中山區',
-      date: '2026.11.02',
-      camera: '35mm · f/1.8 · ISO 800',
-      caption: '週五晚上的炭火串燒香氣與暖黃燈光，把一週的疲憊慢慢卸下。'
+      "id": "ph-06",
+      "title": "微醺的木質吧檯夜色",
+      "category": "生活光影",
+      "src": "assets/images/food-bistro.jpg",
+      "location": "台北 · 中山區",
+      "date": "2026.11.02",
+      "camera": "35mm · f/1.8 · ISO 800",
+      "caption": "週五晚上的炭火串燒香氣與暖黃燈光，把一週的疲憊慢慢卸下。"
     }
   ],
-
-  /**
-   * 3. 日常影音 (Videos / Vlogs)
-   * 若要嵌入真實 YouTube 影片，填入 youtubeId（例如 'dQw4w9WgXcQ'）即可；
-   * 若要播放本機影片，將檔案放到 assets/videos/ 並填入 videoUrl。
-   */
-  videos: [
+  "videos": [
     {
-      id: 'vid-bobo-medicine',
-      title: '世界最難的事 = 餵波波吃藥',
-      category: '親子日常',
-      duration: 'YouTube',
-      date: '2026.12',
-      location: '微風中的麵波豆',
-      thumbnail: 'https://i.ytimg.com/vi/3iX_LbUlZsc/hqdefault.jpg',
-      description: '每個爸媽都超有共鳴的親子大作戰——記錄「世界最難的事：餵波波吃藥」的真實爆笑日常。',
-      youtubeId: '3iX_LbUlZsc',
-      videoUrl: ''
+      "id": "vid-bobo-medicine",
+      "title": "世界最難的事 = 餵波波吃藥",
+      "category": "親子日常",
+      "duration": "YouTube",
+      "date": "2026.12",
+      "location": "微風中的麵波豆",
+      "thumbnail": "https://i.ytimg.com/vi/3iX_LbUlZsc/hqdefault.jpg",
+      "description": "每個爸媽都超有共鳴的親子大作戰——記錄「世界最難的事：餵波波吃藥」的真實爆笑日常。",
+      "youtubeId": "3iX_LbUlZsc",
+      "videoUrl": ""
     },
     {
-      id: 'vid-bo-dou-brothers',
-      title: '波豆兄弟｜波波與豆豆的可愛互動日常',
-      category: '親子日常',
-      duration: 'YouTube',
-      date: '2026.12',
-      location: '微風中的麵波豆',
-      thumbnail: 'https://i.ytimg.com/vi/6Ha3_QdgPx0/hqdefault.jpg',
-      description: '記錄波波與豆豆兩兄弟相處的日常片段，滿滿童趣與讓人會心一笑的可愛互動。',
-      youtubeId: '6Ha3_QdgPx0',
-      videoUrl: ''
+      "id": "vid-bo-dou-brothers",
+      "title": "波豆兄弟｜波波與豆豆的可愛互動日常",
+      "category": "親子日常",
+      "duration": "YouTube",
+      "date": "2026.12",
+      "location": "微風中的麵波豆",
+      "thumbnail": "https://i.ytimg.com/vi/6Ha3_QdgPx0/hqdefault.jpg",
+      "description": "記錄波波與豆豆兩兄弟相處的日常片段，滿滿童趣與讓人會心一笑的可愛互動。",
+      "youtubeId": "6Ha3_QdgPx0",
+      "videoUrl": ""
     },
     {
-      id: 'vid-kiss-everyone',
-      title: '通通都要親…｜三寶的療癒親子日常',
-      category: '親子日常',
-      duration: 'YouTube',
-      date: '2026.12',
-      location: '微風中的麵波豆',
-      thumbnail: 'https://i.ytimg.com/vi/BRc_psdhNhg/hqdefault.jpg',
-      description: '記錄孩子們超有愛的可愛瞬間，通通都要親一下的甜蜜親子日常。',
-      youtubeId: 'BRc_psdhNhg',
-      videoUrl: ''
+      "id": "vid-kiss-everyone",
+      "title": "通通都要親…｜三寶的療癒親子日常",
+      "category": "親子日常",
+      "duration": "YouTube",
+      "date": "2026.12",
+      "location": "微風中的麵波豆",
+      "thumbnail": "https://i.ytimg.com/vi/BRc_psdhNhg/hqdefault.jpg",
+      "description": "記錄孩子們超有愛的可愛瞬間，通通都要親一下的甜蜜親子日常。",
+      "youtubeId": "BRc_psdhNhg",
+      "videoUrl": ""
     },
     {
-      id: 'vid-mianmian-feed-bobo',
-      title: '麵麵餵波波…｜兄弟倆的溫馨日常片段',
-      category: '親子日常',
-      duration: 'YouTube',
-      date: '2026.12',
-      location: '微風中的麵波豆',
-      thumbnail: 'https://i.ytimg.com/vi/FmMgP3VeWHw/hqdefault.jpg',
-      description: '記錄麵麵貼心餵二兒子波波的可愛瞬間，收藏孩子們一起長大的溫暖日常。',
-      youtubeId: 'FmMgP3VeWHw',
-      videoUrl: ''
+      "id": "vid-mianmian-feed-bobo",
+      "title": "麵麵餵波波…｜兄弟倆的溫馨日常片段",
+      "category": "親子日常",
+      "duration": "YouTube",
+      "date": "2026.12",
+      "location": "微風中的麵波豆",
+      "thumbnail": "https://i.ytimg.com/vi/FmMgP3VeWHw/hqdefault.jpg",
+      "description": "記錄麵麵貼心餵二兒子波波的可愛瞬間，收藏孩子們一起長大的溫暖日常。",
+      "youtubeId": "FmMgP3VeWHw",
+      "videoUrl": ""
     },
     {
-      id: 'vid-bobo-monkey',
-      title: '2歲波波遇見猴子！｜和二兒子的日常互動紀錄',
-      category: '親子日常',
-      duration: 'YouTube',
-      date: '2026.12',
-      location: '微風中的麵波豆',
-      thumbnail: 'https://i.ytimg.com/vi/oMu46oUcPos/hqdefault.jpg',
-      description: '記錄我和二兒子波波的生活日常——兩歲小波波遇見猴子的可愛真實反應。',
-      youtubeId: 'oMu46oUcPos',
-      videoUrl: ''
+      "id": "vid-bobo-monkey",
+      "title": "2歲波波遇見猴子！｜和二兒子的日常互動紀錄",
+      "category": "親子日常",
+      "duration": "YouTube",
+      "date": "2026.12",
+      "location": "微風中的麵波豆",
+      "thumbnail": "https://i.ytimg.com/vi/oMu46oUcPos/hqdefault.jpg",
+      "description": "記錄我和二兒子波波的生活日常——兩歲小波波遇見猴子的可愛真實反應。",
+      "youtubeId": "oMu46oUcPos",
+      "videoUrl": ""
     },
     {
-      id: 'vid-01',
-      title: 'EP.12｜週日慢活晨間 Vlog：手沖咖啡、整理相簿與散步光影',
-      category: '日常 Vlog',
-      duration: '04:36',
-      date: '2026.12.17',
-      location: 'Taipei',
-      thumbnail: 'assets/images/hero-lifestyle.jpg',
-      description: '記錄一個沒有鬧鐘的週末早晨，從磨豆手沖到帶著相機下樓散步的安靜片段。',
-      youtubeId: '',
-      videoUrl: ''
+      "id": "vid-01",
+      "title": "EP.12｜週日慢活晨間 Vlog：手沖咖啡、整理相簿與散步光影",
+      "category": "日常 Vlog",
+      "duration": "04:36",
+      "date": "2026.12.17",
+      "location": "Taipei",
+      "thumbnail": "assets/images/hero-lifestyle.jpg",
+      "description": "記錄一個沒有鬧鐘的週末早晨，從磨豆手沖到帶著相機下樓散步的安靜片段。",
+      "youtubeId": "",
+      "videoUrl": ""
     },
     {
-      id: 'vid-02',
-      title: 'EP.11｜東海岸 48 小時公路旅行：把海風與日落剪進三分鐘',
-      category: '旅行紀錄',
-      duration: '03:18',
-      date: '2026.11.30',
-      location: 'Hualien',
-      thumbnail: 'assets/images/photo-travel.jpg',
-      description: '保留大量原始環境音的公路短片，只有海浪、樹影與午後的橘色天空。',
-      youtubeId: '',
-      videoUrl: ''
+      "id": "vid-02",
+      "title": "EP.11｜東海岸 48 小時公路旅行：把海風與日落剪進三分鐘",
+      "category": "旅行紀錄",
+      "duration": "03:18",
+      "date": "2026.11.30",
+      "location": "Hualien",
+      "thumbnail": "assets/images/photo-travel.jpg",
+      "description": "保留大量原始環境音的公路短片，只有海浪、樹影與午後的橘色天空。",
+      "youtubeId": "",
+      "videoUrl": ""
     },
     {
-      id: 'vid-03',
-      title: 'EP.10｜台北咖啡與美食探店：三家私藏木質系小店分享',
-      category: '美食探店',
-      duration: '05:42',
-      date: '2026.11.16',
-      location: 'Taipei & Taichung',
-      thumbnail: 'assets/images/food-coffee.jpg',
-      description: '從下午的極簡手沖咖啡館，一路吃到夜晚的炭火居酒屋，一次整理推薦品項。',
-      youtubeId: '',
-      videoUrl: ''
+      "id": "vid-03",
+      "title": "EP.10｜台北咖啡與美食探店：三家私藏木質系小店分享",
+      "category": "美食探店",
+      "duration": "05:42",
+      "date": "2026.11.16",
+      "location": "Taipei & Taichung",
+      "thumbnail": "assets/images/food-coffee.jpg",
+      "description": "從下午的極簡手沖咖啡館，一路吃到夜晚的炭火居酒屋，一次整理推薦品項。",
+      "youtubeId": "",
+      "videoUrl": ""
     }
   ],
-
-  /**
-   * 4. 美食地圖 (Food Map)
-   * categories: '咖啡甜點' | '在地小吃' | '聚餐正餐' | '深夜食堂'
-   * lat / lng 為經緯度，可於 Google Maps 右鍵複製貼上
-   */
-  foodSpots: [
+  "foodSpots": [
     {
-      id: 'spot-jialao-tofu',
-      name: '茄荖臭豆腐',
-      category: '在地小吃',
-      city: '彰化',
-      area: '芬園（鄰近草屯）',
-      rating: 4.8,
-      price: '$ · 銅板價（約 NT$50–100）',
-      hours: '14:30 – 18:00（賣完為止・週一公休）',
-      transport: '近草屯交流道・芬園農會斜對面路邊好停',
-      highlights: ['現點現炸外脆內軟', '獨家刨絲大黃瓜', '大腸豬血湯必配'],
-      lat: 24.0105759,
-      lng: 120.6458008,
-      address: '彰化縣芬園鄉芬草路一段210號',
-      mustOrder: '現炸臭豆腐（配刨絲大黃瓜）、大腸豬血湯',
-      note: '家鄉路邊的好滋味！現炸外脆內軟又多汁的臭豆腐，配上清爽脆口的刨絲大黃瓜與特調醬汁，再來一碗大腸豬血湯，是每次回去都想念的在地小確幸。',
-      tips: '下午剛開攤人潮就很多，建議提早到或外帶；可提前告知店家做素食版本。',
-      visitedDate: '2026.12',
-      photo: 'assets/images/food-jialao-01.webp',
-      photos: [
-        { src: 'assets/images/food-jialao-01.webp', caption: '外脆內軟現炸臭豆腐，配上滿滿清爽大黃瓜絲與特調醬汁' },
-        { src: 'assets/images/food-jialao-02.webp', caption: '滿滿人情味的在地小攤車、油鍋現炸與佛心銅板價目表' },
-        { src: 'assets/images/food-jialao-03.webp', caption: '湯頭清甜、料多實在的招牌大腸豬血湯' }
+      "id": "spot-jialao-tofu",
+      "name": "茄荖臭豆腐",
+      "category": "在地小吃",
+      "city": "彰化",
+      "area": "芬園（鄰近草屯）",
+      "rating": 4.8,
+      "price": "$ · 銅板價（約 NT$50–100）",
+      "hours": "14:30 – 18:00（賣完為止・週一公休）",
+      "transport": "近草屯交流道・芬園農會斜對面路邊好停",
+      "highlights": [
+        "現點現炸外脆內軟",
+        "獨家刨絲大黃瓜",
+        "大腸豬血湯必配"
       ],
-      googleMapsUrl: 'https://maps.app.goo.gl/Xhzpd6eaQgV7DRmBA'
+      "lat": 24.0105759,
+      "lng": 120.6458008,
+      "address": "彰化縣芬園鄉芬草路一段210號",
+      "mustOrder": "現炸臭豆腐（配刨絲大黃瓜）、大腸豬血湯",
+      "note": "家鄉路邊的好滋味！現炸外脆內軟又多汁的臭豆腐，配上清爽脆口的刨絲大黃瓜與特調醬汁，再來一碗大腸豬血湯，是每次回去都想念的在地小確幸。",
+      "tips": "下午剛開攤人潮就很多，建議提早到或外帶；可提前告知店家做素食版本。",
+      "visitedDate": "2026.12",
+      "photo": "assets/images/food-jialao-01.webp",
+      "photos": [
+        {
+          "src": "assets/images/food-jialao-01.webp",
+          "caption": "外脆內軟現炸臭豆腐，配上滿滿清爽大黃瓜絲與特調醬汁"
+        },
+        {
+          "src": "assets/images/food-jialao-02.webp",
+          "caption": "滿滿人情味的在地小攤車、油鍋現炸與佛心銅板價目表"
+        },
+        {
+          "src": "assets/images/food-jialao-03.webp",
+          "caption": "湯頭清甜、料多實在的招牌大腸豬血湯"
+        }
+      ],
+      "googleMapsUrl": "https://maps.app.goo.gl/Xhzpd6eaQgV7DRmBA"
     },
     {
-      id: 'spot-kamo-to-negi',
-      name: 'らーめん 鴨to葱（上野御徒町本店）',
-      category: '深夜食堂',
-      city: '東京',
-      area: '上野・御徒町',
-      rating: 4.9,
-      price: '$$ · ¥1,080–1,600',
-      hours: '24 小時營業（全年無休・湯頭售完暫歇）',
-      transport: 'JR 御徒町站北口步行 1 分鐘・鄰近阿美橫町',
-      highlights: ['鴨・蔥・水無添加湯頭', '24小時營業', '可任選兩款季節青蔥'],
-      lat: 35.7083768,
-      lng: 139.7752537,
-      address: '東京都台東区上野6-4-15',
-      mustOrder: '鴨肉拉麵（鴨コンフィ麺）、鴨肉親子丼、炙燒大蔥',
-      note: '10 月東京出差時造訪的上野御徒町 24 小時排隊名店！湯頭只用「鴨、蔥、水」慢火熬煮，清甜濃醇毫無腥味，粉嫩鴨肉叉燒配上滑蛋鴨肉親子丼讓人一吃難忘。',
-      tips: '門口採現金食券機點餐，離峰時段或宵夜去較不用排隊；加一點桌上的無添加柚子胡椒超提鮮！',
-      visitedDate: '2026.10',
-      photo: 'assets/images/food-kamo-01.jpg',
-      photos: [
-        { src: 'assets/images/food-kamo-01.jpg', caption: '招牌粉嫩低溫烹調鴨肉拉麵，鋪滿鴨肉叉燒、炙燒蔥段與白蔥絲' },
-        { src: 'assets/images/food-kamo-02.jpg', caption: '傍晚點燈的上野御徒町本店門面與標誌性綠色小鴨招牌' },
-        { src: 'assets/images/food-kamo-03.jpg', caption: '榻榻米吧檯必加的無添加自製柚子胡椒（超可愛黃柚子陶罐）' }
+      "id": "spot-kamo-to-negi",
+      "name": "らーめん 鴨to葱（上野御徒町本店）",
+      "category": "深夜食堂",
+      "city": "東京",
+      "area": "上野・御徒町",
+      "rating": 4.9,
+      "price": "$$ · ¥1,080–1,600",
+      "hours": "24 小時營業（全年無休・湯頭售完暫歇）",
+      "transport": "JR 御徒町站北口步行 1 分鐘・鄰近阿美橫町",
+      "highlights": [
+        "鴨・蔥・水無添加湯頭",
+        "24小時營業",
+        "可任選兩款季節青蔥"
       ],
-      googleMapsUrl: 'https://maps.app.goo.gl/KBJ5zeh1bRxeoJwz5'
+      "lat": 35.7083768,
+      "lng": 139.7752537,
+      "address": "東京都台東区上野6-4-15",
+      "mustOrder": "鴨肉拉麵（鴨コンフィ麺）、鴨肉親子丼、炙燒大蔥",
+      "note": "10 月東京出差時造訪的上野御徒町 24 小時排隊名店！湯頭只用「鴨、蔥、水」慢火熬煮，清甜濃醇毫無腥味，粉嫩鴨肉叉燒配上滑蛋鴨肉親子丼讓人一吃難忘。",
+      "tips": "門口採現金食券機點餐，離峰時段或宵夜去較不用排隊；加一點桌上的無添加柚子胡椒超提鮮！",
+      "visitedDate": "2026.10",
+      "photo": "assets/images/food-kamo-01.jpg",
+      "photos": [
+        {
+          "src": "assets/images/food-kamo-01.jpg",
+          "caption": "招牌粉嫩低溫烹調鴨肉拉麵，鋪滿鴨肉叉燒、炙燒蔥段與白蔥絲"
+        },
+        {
+          "src": "assets/images/food-kamo-02.jpg",
+          "caption": "傍晚點燈的上野御徒町本店門面與標誌性綠色小鴨招牌"
+        },
+        {
+          "src": "assets/images/food-kamo-03.jpg",
+          "caption": "榻榻米吧檯必加的無添加自製柚子胡椒（超可愛黃柚子陶罐）"
+        }
+      ],
+      "googleMapsUrl": "https://maps.app.goo.gl/KBJ5zeh1bRxeoJwz5"
     },
     {
-      id: 'spot-shinchiku-tokyo',
-      name: '『新竹』臺灣客家料理',
-      category: '聚餐正餐',
-      city: '東京',
-      area: '台東區・仲御徒町',
-      rating: 4.8,
-      price: '$$ · ¥1,500–3,000',
-      hours: '11:30 – 14:00 / 17:00 – 21:00（週日公休）',
-      transport: '東京地鐵仲御徒町站 1 號出口步行 3 分鐘',
-      highlights: ['東京老字號台灣味', '道地客家熱炒', '充滿人情味家常菜'],
-      lat: 35.7044496,
-      lng: 139.7765516,
-      address: '東京都台東区台東3-14-9 水野ビル 1F',
-      mustOrder: '客家小炒、梅菜扣肉、新竹炒米粉、魯肉飯',
-      note: '10 月到東京出差時偶然路過發現的寶藏好店！隱身在仲御徒町巷弄裡的老字號台灣客家菜，客家小炒鑊氣十足、梅菜扣肉與炒米粉超道地，出差在外吃到這口溫暖家鄉味特別療癒。',
-      tips: '午間套餐份量十足、晚上非常適合約同事朋友點滿一桌熱炒小酌；週末晚餐建議提前確認座位。',
-      visitedDate: '2026.10',
-      photo: 'assets/images/food-shinchiku-tokyo.jpg',
-      photos: [
-        { src: 'assets/images/food-shinchiku-tokyo.jpg', caption: '鑊氣十足的道地客家小炒與炒米粉' },
-        { src: 'assets/images/food-shinchiku-meicai.jpg', caption: '肥瘦相間、鹹香下飯的梅菜扣肉' },
-        { src: 'assets/images/food-cozy-diner.jpg', caption: '溫暖懷舊的巷弄餐館空間' }
+      "id": "spot-shinchiku-tokyo",
+      "name": "『新竹』臺灣客家料理",
+      "category": "聚餐正餐",
+      "city": "東京",
+      "area": "台東區・仲御徒町",
+      "rating": 4.8,
+      "price": "$$ · ¥1,500–3,000",
+      "hours": "11:30 – 14:00 / 17:00 – 21:00（週日公休）",
+      "transport": "東京地鐵仲御徒町站 1 號出口步行 3 分鐘",
+      "highlights": [
+        "東京老字號台灣味",
+        "道地客家熱炒",
+        "充滿人情味家常菜"
       ],
-      googleMapsUrl: 'https://maps.app.goo.gl/2KbJ32WBg2ecj7AA9'
+      "lat": 35.7044496,
+      "lng": 139.7765516,
+      "address": "東京都台東区台東3-14-9 水野ビル 1F",
+      "mustOrder": "客家小炒、梅菜扣肉、新竹炒米粉、魯肉飯",
+      "note": "10 月到東京出差時偶然路過發現的寶藏好店！隱身在仲御徒町巷弄裡的老字號台灣客家菜，客家小炒鑊氣十足、梅菜扣肉與炒米粉超道地，出差在外吃到這口溫暖家鄉味特別療癒。",
+      "tips": "午間套餐份量十足、晚上非常適合約同事朋友點滿一桌熱炒小酌；週末晚餐建議提前確認座位。",
+      "visitedDate": "2026.10",
+      "photo": "assets/images/food-shinchiku-tokyo.jpg",
+      "photos": [
+        {
+          "src": "assets/images/food-shinchiku-tokyo.jpg",
+          "caption": "鑊氣十足的道地客家小炒與炒米粉"
+        },
+        {
+          "src": "assets/images/food-shinchiku-meicai.jpg",
+          "caption": "肥瘦相間、鹹香下飯的梅菜扣肉"
+        },
+        {
+          "src": "assets/images/food-cozy-diner.jpg",
+          "caption": "溫暖懷舊的巷弄餐館空間"
+        }
+      ],
+      "googleMapsUrl": "https://maps.app.goo.gl/2KbJ32WBg2ecj7AA9"
     },
     {
-      id: 'spot-xiyu-neihu',
-      name: '喜魚 小酸菜魚（內湖店）',
-      category: '聚餐正餐',
-      city: '台北',
-      area: '內湖區江南街',
-      rating: 4.8,
-      price: '$$ · NT$200–350',
-      hours: '11:30 – 21:00（建議以現場公告為準）',
-      transport: '捷運港墘站步行約 7 分鐘・內湖江南街商圈',
-      highlights: ['一人就能開吃酸菜魚', '白飯與飲料無限續', '附贈鹽滷豆花與魚酥'],
-      lat: 25.0766782,
-      lng: 121.576309,
-      address: '台北市內湖區江南街112巷2號',
-      mustOrder: '金湯酸菜魚、檸檬青花椒魚、鹽滷豆花與魚酥',
-      note: '內湖江南街主打個人也能輕鬆開吃的酸菜魚！酸香濃郁超級下飯，還附鹽滷豆花與魚酥、內用白飯與飲料無限供應，日常正餐超滿足。',
-      tips: '點中盛以上就會附滑嫩鹽滷豆花與香脆魚酥；不吃辣的朋友也有番茄酸湯或壽喜燒可選。',
-      visitedDate: '2026.12',
-      photo: 'assets/images/food-xiyu.jpg',
-      photos: [
-        { src: 'assets/images/food-xiyu.jpg', caption: '酸香濃郁、魚片滑嫩的金湯酸菜魚' },
-        { src: 'assets/images/food-xiyu-douhua.jpg', caption: '人氣必配鹽滷豆花、香酥魚酥與冰烏梅汁' },
-        { src: 'assets/images/food-cozy-diner.jpg', caption: '乾淨明亮的木質簡約用餐空間' }
+      "id": "spot-xiyu-neihu",
+      "name": "喜魚 小酸菜魚（內湖店）",
+      "category": "聚餐正餐",
+      "city": "台北",
+      "area": "內湖區江南街",
+      "rating": 4.8,
+      "price": "$$ · NT$200–350",
+      "hours": "11:30 – 21:00（建議以現場公告為準）",
+      "transport": "捷運港墘站步行約 7 分鐘・內湖江南街商圈",
+      "highlights": [
+        "一人就能開吃酸菜魚",
+        "白飯與飲料無限續",
+        "附贈鹽滷豆花與魚酥"
       ],
-      googleMapsUrl: 'https://maps.app.goo.gl/T2uz3ou6YjhAZtWN7'
+      "lat": 25.0766782,
+      "lng": 121.576309,
+      "address": "台北市內湖區江南街112巷2號",
+      "mustOrder": "金湯酸菜魚、檸檬青花椒魚、鹽滷豆花與魚酥",
+      "note": "內湖江南街主打個人也能輕鬆開吃的酸菜魚！酸香濃郁超級下飯，還附鹽滷豆花與魚酥、內用白飯與飲料無限供應，日常正餐超滿足。",
+      "tips": "點中盛以上就會附滑嫩鹽滷豆花與香脆魚酥；不吃辣的朋友也有番茄酸湯或壽喜燒可選。",
+      "visitedDate": "2026.12",
+      "photo": "assets/images/food-xiyu.jpg",
+      "photos": [
+        {
+          "src": "assets/images/food-xiyu.jpg",
+          "caption": "酸香濃郁、魚片滑嫩的金湯酸菜魚"
+        },
+        {
+          "src": "assets/images/food-xiyu-douhua.jpg",
+          "caption": "人氣必配鹽滷豆花、香酥魚酥與冰烏梅汁"
+        },
+        {
+          "src": "assets/images/food-cozy-diner.jpg",
+          "caption": "乾淨明亮的木質簡約用餐空間"
+        }
+      ],
+      "googleMapsUrl": "https://maps.app.goo.gl/T2uz3ou6YjhAZtWN7"
     },
     {
-      id: 'spot-pinchen',
-      name: '品辰素食坊・健康素食麵疙瘩',
-      category: '在地小吃',
-      city: '基隆',
-      area: '仁愛區孝三路',
-      rating: 4.8,
-      price: '$ · NT$80–130',
-      hours: '06:00 – 20:00（每週日公休）',
-      transport: '基隆火車站步行約 4 分鐘・孝三路美食街',
-      highlights: ['蔬菜清甜鮮美湯頭', '純手工現捏麵疙瘩', '自製香辣椒醬超加分'],
-      lat: 25.130969,
-      lng: 121.7397479,
-      address: '基隆市仁愛區孝三路101號',
-      mustOrder: '手工蔬菜麵疙瘩、芋頭麵疙瘩、自製辣椒醬',
-      note: '基隆孝三路很推薦的素食餐廳，湯頭非常鮮美清甜、完全不油膩！搭配手工現捏Ｑ彈有嚼勁的麵疙瘩，就算平常不吃素也會一喝就愛上。',
-      tips: '愛吃芋頭必點芋頭口味，燉得鬆軟綿密；喜歡微辣一定要加一小匙店家自製辣椒醬！',
-      visitedDate: '2026.12',
-      photo: 'assets/images/food-pinchen.jpg',
-      photos: [
-        { src: 'assets/images/food-pinchen.jpg', caption: '湯頭清甜鮮美、滿滿配料的手工素食麵疙瘩' },
-        { src: 'assets/images/food-cozy-diner.jpg', caption: '乾淨清爽的在地麵食空間' },
-        { src: 'assets/images/photo-street.jpg', caption: '基隆車站孝三路周邊散步街景' }
+      "id": "spot-pinchen",
+      "name": "品辰素食坊・健康素食麵疙瘩",
+      "category": "在地小吃",
+      "city": "基隆",
+      "area": "仁愛區孝三路",
+      "rating": 4.8,
+      "price": "$ · NT$80–130",
+      "hours": "06:00 – 20:00（每週日公休）",
+      "transport": "基隆火車站步行約 4 分鐘・孝三路美食街",
+      "highlights": [
+        "蔬菜清甜鮮美湯頭",
+        "純手工現捏麵疙瘩",
+        "自製香辣椒醬超加分"
       ],
-      googleMapsUrl: 'https://maps.app.goo.gl/haXi2bJjC4A5NwQ2A'
+      "lat": 25.130969,
+      "lng": 121.7397479,
+      "address": "基隆市仁愛區孝三路101號",
+      "mustOrder": "手工蔬菜麵疙瘩、芋頭麵疙瘩、自製辣椒醬",
+      "note": "基隆孝三路很推薦的素食餐廳，湯頭非常鮮美清甜、完全不油膩！搭配手工現捏Ｑ彈有嚼勁的麵疙瘩，就算平常不吃素也會一喝就愛上。",
+      "tips": "愛吃芋頭必點芋頭口味，燉得鬆軟綿密；喜歡微辣一定要加一小匙店家自製辣椒醬！",
+      "visitedDate": "2026.12",
+      "photo": "assets/images/food-pinchen.jpg",
+      "photos": [
+        {
+          "src": "assets/images/food-pinchen.jpg",
+          "caption": "湯頭清甜鮮美、滿滿配料的手工素食麵疙瘩"
+        },
+        {
+          "src": "assets/images/food-cozy-diner.jpg",
+          "caption": "乾淨清爽的在地麵食空間"
+        },
+        {
+          "src": "assets/images/photo-street.jpg",
+          "caption": "基隆車站孝三路周邊散步街景"
+        }
+      ],
+      "googleMapsUrl": "https://maps.app.goo.gl/haXi2bJjC4A5NwQ2A"
     },
     {
-      id: 'spot-kangkangzhu',
-      name: '康康豬豬血湯',
-      category: '在地小吃',
-      city: '台中',
-      area: '豐原區',
-      rating: 4.8,
-      price: '$ · NT$80–150',
-      hours: '06:00 – 13:30（每週一公休）',
-      transport: '店家備有 3 座專屬免費停車場・開車超方便',
-      highlights: ['靈魂自製蔥辣醬', '料多新鮮綜合湯', '附設專屬免費停車場'],
-      lat: 24.243591,
-      lng: 120.706005,
-      address: '台中市豐原區西勢二街21號',
-      mustOrder: '炒麵（必加蔥辣醬）、綜合湯、豬血湯、爌肉飯',
-      note: '台中豐原超人氣台式早午餐！炒麵淋上肉燥再配靈魂蔥辣醬與東泉辣椒醬超級過癮，豬血與綜合湯料多新鮮又沒腥味，還有專屬停車場。',
-      tips: '桌上的「蔥辣醬（韭菜辣椒醬）」是最大精髓，炒麵一定要拌滿滿一匙再搭綜合湯！',
-      visitedDate: '2026.12',
-      photo: 'assets/images/food-kangkangzhu.png',
-      photos: [
-        { src: 'assets/images/food-kangkangzhu.png', caption: '淋滿靈魂蔥辣醬與肉燥的招牌台式炒麵' },
-        { src: 'assets/images/food-kangkang-soup.jpg', caption: '經典台中早午餐：綜合豬血湯配爌肉飯' },
-        { src: 'assets/images/food-cozy-diner.jpg', caption: '清爽明亮的在地用餐空間與早晨氛圍' }
+      "id": "spot-kangkangzhu",
+      "name": "康康豬豬血湯",
+      "category": "在地小吃",
+      "city": "台中",
+      "area": "豐原區",
+      "rating": 4.8,
+      "price": "$ · NT$80–150",
+      "hours": "06:00 – 13:30（每週一公休）",
+      "transport": "店家備有 3 座專屬免費停車場・開車超方便",
+      "highlights": [
+        "靈魂自製蔥辣醬",
+        "料多新鮮綜合湯",
+        "附設專屬免費停車場"
       ],
-      googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%BA%B7%E5%BA%B7%E8%B1%AC%E8%B1%AC%E8%A1%80%E6%B9%AF'
+      "lat": 24.243591,
+      "lng": 120.706005,
+      "address": "台中市豐原區西勢二街21號",
+      "mustOrder": "炒麵（必加蔥辣醬）、綜合湯、豬血湯、爌肉飯",
+      "note": "台中豐原超人氣台式早午餐！炒麵淋上肉燥再配靈魂蔥辣醬與東泉辣椒醬超級過癮，豬血與綜合湯料多新鮮又沒腥味，還有專屬停車場。",
+      "tips": "桌上的「蔥辣醬（韭菜辣椒醬）」是最大精髓，炒麵一定要拌滿滿一匙再搭綜合湯！",
+      "visitedDate": "2026.12",
+      "photo": "assets/images/food-kangkangzhu.png",
+      "photos": [
+        {
+          "src": "assets/images/food-kangkangzhu.png",
+          "caption": "淋滿靈魂蔥辣醬與肉燥的招牌台式炒麵"
+        },
+        {
+          "src": "assets/images/food-kangkang-soup.jpg",
+          "caption": "經典台中早午餐：綜合豬血湯配爌肉飯"
+        },
+        {
+          "src": "assets/images/food-cozy-diner.jpg",
+          "caption": "清爽明亮的在地用餐空間與早晨氛圍"
+        }
+      ],
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E5%BA%B7%E5%BA%B7%E8%B1%AC%E8%B1%AC%E8%A1%80%E6%B9%AF"
     },
     {
-      id: 'spot-yijiaren',
-      name: '一家人食堂',
-      category: '在地小吃',
-      city: '台北',
-      area: '內湖區',
-      rating: 4.8,
-      price: '$ · 平價家常（約 NT$150–250）',
-      hours: '午晚餐時段（建議點 Google Maps 確認即時營業狀態）',
-      transport: '台北內湖區巷弄・鄰近內湖科技園區周邊',
-      highlights: ['溫馨家常味道', '餐點實在順口', '內湖上班族口袋食堂'],
-      lat: 25.0820247,
-      lng: 121.5789029,
-      address: '台北市內湖區',
-      mustOrder: '牛肉麵、家常中式料理',
-      note: '親自造訪後覺得很順口耐吃的內湖口袋食堂，餐點實在美味，是日常想好好吃一頓飯會想再訪的好店。',
-      tips: '平日午間人潮較多，建議避開 12:00–12:40 尖峰時段用餐更從容。',
-      visitedDate: '2026.12',
-      photo: 'assets/images/food-noodles.jpg',
-      photos: [
-        { src: 'assets/images/food-noodles.jpg', caption: '溫潤醇香、份量實在的家常牛肉麵' },
-        { src: 'assets/images/food-cozy-diner.jpg', caption: '輕鬆自在的日常食堂氛圍' },
-        { src: 'assets/images/photo-street.jpg', caption: '台北內湖巷弄散步街景' }
+      "id": "spot-yijiaren",
+      "name": "一家人食堂",
+      "category": "在地小吃",
+      "city": "台北",
+      "area": "內湖區",
+      "rating": 4.8,
+      "price": "$ · 平價家常（約 NT$150–250）",
+      "hours": "午晚餐時段（建議點 Google Maps 確認即時營業狀態）",
+      "transport": "台北內湖區巷弄・鄰近內湖科技園區周邊",
+      "highlights": [
+        "溫馨家常味道",
+        "餐點實在順口",
+        "內湖上班族口袋食堂"
       ],
-      googleMapsUrl: 'https://maps.app.goo.gl/SbZxPtHa438yFeq77'
+      "lat": 25.0820247,
+      "lng": 121.5789029,
+      "address": "台北市內湖區",
+      "mustOrder": "牛肉麵、家常中式料理",
+      "note": "親自造訪後覺得很順口耐吃的內湖口袋食堂，餐點實在美味，是日常想好好吃一頓飯會想再訪的好店。",
+      "tips": "平日午間人潮較多，建議避開 12:00–12:40 尖峰時段用餐更從容。",
+      "visitedDate": "2026.12",
+      "photo": "assets/images/food-noodles.jpg",
+      "photos": [
+        {
+          "src": "assets/images/food-noodles.jpg",
+          "caption": "溫潤醇香、份量實在的家常牛肉麵"
+        },
+        {
+          "src": "assets/images/food-cozy-diner.jpg",
+          "caption": "輕鬆自在的日常食堂氛圍"
+        },
+        {
+          "src": "assets/images/photo-street.jpg",
+          "caption": "台北內湖巷弄散步街景"
+        }
+      ],
+      "googleMapsUrl": "https://maps.app.goo.gl/SbZxPtHa438yFeq77"
     },
     {
-      id: 'spot-01',
-      name: '木光手沖珈琲 Mokko Coffee',
-      category: '咖啡甜點',
-      city: '台北',
-      area: '民生社區',
-      rating: 4.9,
-      price: '$$ · NT$200–350',
-      hours: '10:00 – 18:30（週二公休）',
-      transport: '民生社區富錦街周邊・適合散步騎車前往',
-      highlights: ['大面積自然採光', '職人手沖淺焙豆', '半熟流心巴斯克'],
-      lat: 25.0596,
-      lng: 121.5633,
-      address: '台北市松山區富錦街巷弄內',
-      mustOrder: '淺焙衣索比亞冰手沖、焦糖巴斯克乳酪',
-      note: '大面積自然採光配上淺色樺木桌，空間非常安靜。巴斯克外層焦香、中心綿密，是週末想帶書坐整個下午的首選。',
-      tips: '窗邊座位採光最美，推薦上午 11 點前抵達，點一杯冰手沖配巴斯克最愜意。',
-      visitedDate: '2026.12',
-      photo: 'assets/images/food-coffee.jpg',
-      photos: [
-        { src: 'assets/images/food-coffee.jpg', caption: '淺焙冰手沖與焦糖巴斯克乳酪' },
-        { src: 'assets/images/hero-lifestyle.jpg', caption: '窗邊自然晨光與手沖慢節奏' },
-        { src: 'assets/images/food-cozy-diner.jpg', caption: '極簡樺木桌椅與靜謐空間' }
+      "id": "spot-03",
+      "name": "炭火小酌・森居 Bistro",
+      "category": "深夜食堂",
+      "city": "台北",
+      "area": "中山區",
+      "rating": 4.8,
+      "price": "$$$ · NT$700–1,000",
+      "hours": "18:00 – 00:30（週日公休）",
+      "transport": "捷運中山站步行約 5 分鐘・赤峰街巷弄",
+      "highlights": [
+        "十二席溫馨木質吧檯",
+        "精準炭火直烤",
+        "微醺小酌推薦"
       ],
-      googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=25.0596,121.5633'
+      "lat": 25.0528,
+      "lng": 121.5229,
+      "address": "台北市中山區赤峰街附近",
+      "mustOrder": "鹽烤雞腿蔥串、明太子山藥、柚子沙瓦",
+      "note": "只有十二個吧檯座位的溫暖小店，炭火控溫非常精準，雞皮烤得微酥多汁。適合週五下班約一兩位好友慢慢聊。",
+      "tips": "吧檯座位有限，週五與週末晚上建議提前訂位，坐在師傅面前看炭火料理更有氣氛。",
+      "visitedDate": "2026.11",
+      "photo": "assets/images/food-bistro.jpg",
+      "photos": [
+        {
+          "src": "assets/images/food-bistro.jpg",
+          "caption": "微醺暖光吧檯與現烤炭火串燒"
+        },
+        {
+          "src": "assets/images/food-cozy-diner.jpg",
+          "caption": "沈穩溫暖的木質用餐空間"
+        },
+        {
+          "src": "assets/images/photo-street.jpg",
+          "caption": "中山赤峰街散步氛圍"
+        }
+      ],
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=25.0528,121.5229"
     },
     {
-      id: 'spot-03',
-      name: '炭火小酌・森居 Bistro',
-      category: '深夜食堂',
-      city: '台北',
-      area: '中山區',
-      rating: 4.8,
-      price: '$$$ · NT$700–1,000',
-      hours: '18:00 – 00:30（週日公休）',
-      transport: '捷運中山站步行約 5 分鐘・赤峰街巷弄',
-      highlights: ['十二席溫馨木質吧檯', '精準炭火直烤', '微醺小酌推薦'],
-      lat: 25.0528,
-      lng: 121.5229,
-      address: '台北市中山區赤峰街附近',
-      mustOrder: '鹽烤雞腿蔥串、明太子山藥、柚子沙瓦',
-      note: '只有十二個吧檯座位的溫暖小店，炭火控溫非常精準，雞皮烤得微酥多汁。適合週五下班約一兩位好友慢慢聊。',
-      tips: '吧檯座位有限，週五與週末晚上建議提前訂位，坐在師傅面前看炭火料理更有氣氛。',
-      visitedDate: '2026.11',
-      photo: 'assets/images/food-bistro.jpg',
-      photos: [
-        { src: 'assets/images/food-bistro.jpg', caption: '微醺暖光吧檯與現烤炭火串燒' },
-        { src: 'assets/images/food-cozy-diner.jpg', caption: '沈穩溫暖的木質用餐空間' },
-        { src: 'assets/images/photo-street.jpg', caption: '中山赤峰街散步氛圍' }
+      "id": "spot-04",
+      "name": "白日樹影喫茶室",
+      "category": "咖啡甜點",
+      "city": "台中",
+      "area": "西區",
+      "rating": 4.7,
+      "price": "$$ · NT$220–380",
+      "hours": "11:00 – 19:00（週三公休）",
+      "transport": "台中西區美村路巷內・鄰近勤美綠園道",
+      "highlights": [
+        "老宅磨石子空間",
+        "庭院樹影綠意",
+        "手作焙茶布丁"
       ],
-      googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=25.0528,121.5229'
+      "lat": 24.1477,
+      "lng": 120.6632,
+      "address": "台中市西區美村路一段巷內",
+      "mustOrder": "西西里檸檬氣泡咖啡、焙茶布丁",
+      "note": "老宅改造的北歐風簡約空間，保留了磨石子地板與庭院綠意。布丁口感偏紮實帶淡淡茶韻，拍照跟味覺都在線。",
+      "tips": "午後陽光斜射進庭院窗邊最有味道，甜點每日限量，想吃焙茶布丁建議早點來。",
+      "visitedDate": "2026.10",
+      "photo": "assets/images/photo-street.jpg",
+      "photos": [
+        {
+          "src": "assets/images/photo-street.jpg",
+          "caption": "老宅庭院綠意與午後巷弄光影"
+        },
+        {
+          "src": "assets/images/food-coffee.jpg",
+          "caption": "清爽手沖咖啡與手作甜點"
+        },
+        {
+          "src": "assets/images/food-cozy-diner.jpg",
+          "caption": "北歐極簡木質室內座位"
+        }
+      ],
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=24.1477,120.6632"
     },
     {
-      id: 'spot-04',
-      name: '白日樹影喫茶室',
-      category: '咖啡甜點',
-      city: '台中',
-      area: '西區',
-      rating: 4.7,
-      price: '$$ · NT$220–380',
-      hours: '11:00 – 19:00（週三公休）',
-      transport: '台中西區美村路巷內・鄰近勤美綠園道',
-      highlights: ['老宅磨石子空間', '庭院樹影綠意', '手作焙茶布丁'],
-      lat: 24.1477,
-      lng: 120.6632,
-      address: '台中市西區美村路一段巷內',
-      mustOrder: '西西里檸檬氣泡咖啡、焙茶布丁',
-      note: '老宅改造的北歐風簡約空間，保留了磨石子地板與庭院綠意。布丁口感偏紮實帶淡淡茶韻，拍照跟味覺都在線。',
-      tips: '午後陽光斜射進庭院窗邊最有味道，甜點每日限量，想吃焙茶布丁建議早點來。',
-      visitedDate: '2026.10',
-      photo: 'assets/images/photo-street.jpg',
-      photos: [
-        { src: 'assets/images/photo-street.jpg', caption: '老宅庭院綠意與午後巷弄光影' },
-        { src: 'assets/images/food-coffee.jpg', caption: '清爽手沖咖啡與手作甜點' },
-        { src: 'assets/images/food-cozy-diner.jpg', caption: '北歐極簡木質室內座位' }
+      "id": "spot-05",
+      "name": "海風慢食餐桌",
+      "category": "聚餐正餐",
+      "city": "花蓮",
+      "area": "壽豐海線",
+      "rating": 4.9,
+      "price": "$$ · NT$450–650",
+      "hours": "11:30 – 17:30（週二、三公休）",
+      "transport": "花蓮台 11 線海線公路旁・附設戶外停車空間",
+      "highlights": [
+        "無敵太平洋海景",
+        "當日現撈鮮魚料理",
+        "公路旅行必停車站"
       ],
-      googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=24.1477,120.6632'
-    },
-    {
-      id: 'spot-05',
-      name: '海風慢食餐桌',
-      category: '聚餐正餐',
-      city: '花蓮',
-      area: '壽豐海線',
-      rating: 4.9,
-      price: '$$ · NT$450–650',
-      hours: '11:30 – 17:30（週二、三公休）',
-      transport: '花蓮台 11 線海線公路旁・附設戶外停車空間',
-      highlights: ['無敵太平洋海景', '當日現撈鮮魚料理', '公路旅行必停車站'],
-      lat: 23.8624,
-      lng: 121.6012,
-      address: '花蓮縣壽豐鄉台 11 線旁',
-      mustOrder: '香煎鬼頭刀定食、季節野菜湯',
-      note: '看得到海的木造餐廳，選用當天現撈漁獲與在地小農蔬菜，調味乾淨簡單卻很吃得出食材鮮甜，公路旅行必停的一站。',
-      tips: '推薦預約午餐靠窗位，飯後可以沿著海岸步道吹風散步看海。',
-      visitedDate: '2026.11',
-      photo: 'assets/images/photo-travel.jpg',
-      photos: [
-        { src: 'assets/images/photo-travel.jpg', caption: '台 11 線湛藍太平洋與日落海景' },
-        { src: 'assets/images/food-cozy-diner.jpg', caption: '溫潤木造海景餐桌空間' },
-        { src: 'assets/images/food-coffee.jpg', caption: '餐後慢步調甜點與咖啡時光' }
+      "lat": 23.8624,
+      "lng": 121.6012,
+      "address": "花蓮縣壽豐鄉台 11 線旁",
+      "mustOrder": "香煎鬼頭刀定食、季節野菜湯",
+      "note": "看得到海的木造餐廳，選用當天現撈漁獲與在地小農蔬菜，調味乾淨簡單卻很吃得出食材鮮甜，公路旅行必停的一站。",
+      "tips": "推薦預約午餐靠窗位，飯後可以沿著海岸步道吹風散步看海。",
+      "visitedDate": "2026.11",
+      "photo": "assets/images/photo-travel.jpg",
+      "photos": [
+        {
+          "src": "assets/images/photo-travel.jpg",
+          "caption": "台 11 線湛藍太平洋與日落海景"
+        },
+        {
+          "src": "assets/images/food-cozy-diner.jpg",
+          "caption": "溫潤木造海景餐桌空間"
+        },
+        {
+          "src": "assets/images/food-coffee.jpg",
+          "caption": "餐後慢步調甜點與咖啡時光"
+        }
       ],
-      googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=23.8624,121.6012'
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.8624,121.6012"
     }
   ]
 };
