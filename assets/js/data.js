@@ -104,6 +104,15 @@ window.CHRIS_DATA = {
    */
   albums: [
     {
+      id: 'album-us-and-kids',
+      title: '我們與孩子',
+      category: '我們與孩子',
+      date: 'Family',
+      location: 'Family · Growing Together',
+      cover: 'assets/images/us-and-kids/family-01.jpg',
+      description: '記錄爸媽與孩子們一起出遊、依偎與成長的每個幸福日常，把一家人的燦爛笑臉收進時光相簿。'
+    },
+    {
       id: 'album-beloved-grandparents',
       title: '我的摯愛(爺爺奶奶)',
       category: '我的摯愛(爺爺奶奶)',
@@ -142,6 +151,18 @@ window.CHRIS_DATA = {
   ],
 
   photos: [
+    {
+      id: 'ph-fam-01',
+      title: '湖畔陽光與萌萌小寶貝',
+      category: '我們與孩子',
+      albumId: 'album-us-and-kids',
+      src: 'assets/images/us-and-kids/family-01.jpg',
+      location: '湖畔出遊 · 親子時光',
+      date: 'Family',
+      camera: 'Family Portrait',
+      caption: '溫暖柔和的湖畔光線下，抱著圓滾滾超可愛的小寶貝留下最甜美的笑容。',
+      featured: true
+    },
     {
       id: 'ph-gp-01',
       title: '與最愛奶奶的溫暖合照',
