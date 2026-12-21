@@ -575,11 +575,11 @@ window.CHRIS_DATA = {
       note: '家鄉路邊的好滋味！現炸外脆內軟又多汁的臭豆腐，配上清爽脆口的刨絲大黃瓜與特調醬汁，再來一碗大腸豬血湯，是每次回去都想念的在地小確幸。',
       tips: '下午剛開攤人潮就很多，建議提早到或外帶；可提前告知店家做素食版本。',
       visitedDate: '2026.12',
-      photo: 'assets/images/food-jialao-tofu.jpg',
+      photo: 'assets/images/food-jialao-01.webp',
       photos: [
-        { src: 'assets/images/food-jialao-tofu.jpg', caption: '金黃酥脆、咬下多汁的現炸臭豆腐' },
-        { src: 'assets/images/food-kangkang-soup.jpg', caption: '在地老饕每桌必配的大腸豬血湯與台式早午茶' },
-        { src: 'assets/images/photo-street.jpg', caption: '午後悠閒散步與家鄉街邊氣息' }
+        { src: 'assets/images/food-jialao-01.webp', caption: '外脆內軟現炸臭豆腐，配上滿滿清爽大黃瓜絲與特調醬汁' },
+        { src: 'assets/images/food-jialao-02.webp', caption: '滿滿人情味的在地小攤車、油鍋現炸與佛心銅板價目表' },
+        { src: 'assets/images/food-jialao-03.webp', caption: '湯頭清甜、料多實在的招牌大腸豬血湯' }
       ],
       googleMapsUrl: 'https://maps.app.goo.gl/Xhzpd6eaQgV7DRmBA'
     },
