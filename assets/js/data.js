@@ -855,45 +855,6 @@ window.CHRIS_DATA = {
       "googleMapsUrl": "https://maps.app.goo.gl/SbZxPtHa438yFeq77"
     },
     {
-      "id": "spot-03",
-      "name": "炭火小酌・森居 Bistro",
-      "category": "深夜食堂",
-      "city": "台北",
-      "area": "中山區",
-      "rating": 4.8,
-      "price": "$$$ · NT$700–1,000",
-      "hours": "18:00 – 00:30（週日公休）",
-      "transport": "捷運中山站步行約 5 分鐘・赤峰街巷弄",
-      "highlights": [
-        "十二席溫馨木質吧檯",
-        "精準炭火直烤",
-        "微醺小酌推薦"
-      ],
-      "lat": 25.0528,
-      "lng": 121.5229,
-      "address": "台北市中山區赤峰街附近",
-      "mustOrder": "鹽烤雞腿蔥串、明太子山藥、柚子沙瓦",
-      "note": "只有十二個吧檯座位的溫暖小店，炭火控溫非常精準，雞皮烤得微酥多汁。適合週五下班約一兩位好友慢慢聊。",
-      "tips": "吧檯座位有限，週五與週末晚上建議提前訂位，坐在師傅面前看炭火料理更有氣氛。",
-      "visitedDate": "2026.11",
-      "photo": "assets/images/food-bistro.jpg",
-      "photos": [
-        {
-          "src": "assets/images/food-bistro.jpg",
-          "caption": "微醺暖光吧檯與現烤炭火串燒"
-        },
-        {
-          "src": "assets/images/food-cozy-diner.jpg",
-          "caption": "沈穩溫暖的木質用餐空間"
-        },
-        {
-          "src": "assets/images/photo-street.jpg",
-          "caption": "中山赤峰街散步氛圍"
-        }
-      ],
-      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=25.0528,121.5229"
-    },
-    {
       "id": "spot-04",
       "name": "白日樹影喫茶室",
       "category": "咖啡甜點",
