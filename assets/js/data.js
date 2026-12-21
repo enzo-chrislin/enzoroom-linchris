@@ -853,45 +853,6 @@ window.CHRIS_DATA = {
         }
       ],
       "googleMapsUrl": "https://maps.app.goo.gl/SbZxPtHa438yFeq77"
-    },
-    {
-      "id": "spot-05",
-      "name": "海風慢食餐桌",
-      "category": "聚餐正餐",
-      "city": "花蓮",
-      "area": "壽豐海線",
-      "rating": 4.9,
-      "price": "$$ · NT$450–650",
-      "hours": "11:30 – 17:30（週二、三公休）",
-      "transport": "花蓮台 11 線海線公路旁・附設戶外停車空間",
-      "highlights": [
-        "無敵太平洋海景",
-        "當日現撈鮮魚料理",
-        "公路旅行必停車站"
-      ],
-      "lat": 23.8624,
-      "lng": 121.6012,
-      "address": "花蓮縣壽豐鄉台 11 線旁",
-      "mustOrder": "香煎鬼頭刀定食、季節野菜湯",
-      "note": "看得到海的木造餐廳，選用當天現撈漁獲與在地小農蔬菜，調味乾淨簡單卻很吃得出食材鮮甜，公路旅行必停的一站。",
-      "tips": "推薦預約午餐靠窗位，飯後可以沿著海岸步道吹風散步看海。",
-      "visitedDate": "2026.11",
-      "photo": "assets/images/photo-travel.jpg",
-      "photos": [
-        {
-          "src": "assets/images/photo-travel.jpg",
-          "caption": "台 11 線湛藍太平洋與日落海景"
-        },
-        {
-          "src": "assets/images/food-cozy-diner.jpg",
-          "caption": "溫潤木造海景餐桌空間"
-        },
-        {
-          "src": "assets/images/food-coffee.jpg",
-          "caption": "餐後慢步調甜點與咖啡時光"
-        }
-      ],
-      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.8624,121.6012"
     }
   ]
 };
