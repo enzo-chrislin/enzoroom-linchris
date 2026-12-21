@@ -855,45 +855,6 @@ window.CHRIS_DATA = {
       "googleMapsUrl": "https://maps.app.goo.gl/SbZxPtHa438yFeq77"
     },
     {
-      "id": "spot-04",
-      "name": "白日樹影喫茶室",
-      "category": "咖啡甜點",
-      "city": "台中",
-      "area": "西區",
-      "rating": 4.7,
-      "price": "$$ · NT$220–380",
-      "hours": "11:00 – 19:00（週三公休）",
-      "transport": "台中西區美村路巷內・鄰近勤美綠園道",
-      "highlights": [
-        "老宅磨石子空間",
-        "庭院樹影綠意",
-        "手作焙茶布丁"
-      ],
-      "lat": 24.1477,
-      "lng": 120.6632,
-      "address": "台中市西區美村路一段巷內",
-      "mustOrder": "西西里檸檬氣泡咖啡、焙茶布丁",
-      "note": "老宅改造的北歐風簡約空間，保留了磨石子地板與庭院綠意。布丁口感偏紮實帶淡淡茶韻，拍照跟味覺都在線。",
-      "tips": "午後陽光斜射進庭院窗邊最有味道，甜點每日限量，想吃焙茶布丁建議早點來。",
-      "visitedDate": "2026.10",
-      "photo": "assets/images/photo-street.jpg",
-      "photos": [
-        {
-          "src": "assets/images/photo-street.jpg",
-          "caption": "老宅庭院綠意與午後巷弄光影"
-        },
-        {
-          "src": "assets/images/food-coffee.jpg",
-          "caption": "清爽手沖咖啡與手作甜點"
-        },
-        {
-          "src": "assets/images/food-cozy-diner.jpg",
-          "caption": "北歐極簡木質室內座位"
-        }
-      ],
-      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=24.1477,120.6632"
-    },
-    {
       "id": "spot-05",
       "name": "海風慢食餐桌",
       "category": "聚餐正餐",
