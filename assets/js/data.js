@@ -478,6 +478,18 @@ window.CHRIS_DATA = {
    */
   videos: [
     {
+      id: 'vid-bobo-medicine',
+      title: '世界最難的事 = 餵波波吃藥',
+      category: '親子日常',
+      duration: 'YouTube',
+      date: '2026.12',
+      location: '微風中的麵波豆',
+      thumbnail: 'https://i.ytimg.com/vi/3iX_LbUlZsc/hqdefault.jpg',
+      description: '每個爸媽都超有共鳴的親子大作戰——記錄「世界最難的事：餵波波吃藥」的真實爆笑日常。',
+      youtubeId: '3iX_LbUlZsc',
+      videoUrl: ''
+    },
+    {
       id: 'vid-bo-dou-brothers',
       title: '波豆兄弟｜波波與豆豆的可愛互動日常',
       category: '親子日常',
