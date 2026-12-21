@@ -104,6 +104,15 @@ window.CHRIS_DATA = {
    */
   albums: [
     {
+      id: 'album-beloved-grandparents',
+      title: '我的摯愛(爺爺奶奶)',
+      category: '我的摯愛(爺爺奶奶)',
+      date: 'Forever',
+      location: 'Family · Cherished Memories',
+      cover: 'assets/images/beloved-grandparents/grandma-01.jpg',
+      description: '珍藏與摯愛爺爺奶奶相伴的每一張合照與笑容，把最溫柔、最難忘的家人時光永遠留在這裡。'
+    },
+    {
       id: 'album-mian-bo-dou',
       title: '麵波豆三兄弟',
       category: '麵波豆三兄弟',
@@ -133,6 +142,18 @@ window.CHRIS_DATA = {
   ],
 
   photos: [
+    {
+      id: 'ph-gp-01',
+      title: '與最愛奶奶的溫暖合照',
+      category: '我的摯愛(爺爺奶奶)',
+      albumId: 'album-beloved-grandparents',
+      src: 'assets/images/beloved-grandparents/grandma-01.jpg',
+      location: '家庭聚餐 · 珍貴時光',
+      date: 'Cherished',
+      camera: 'Family Portrait',
+      caption: '牽著手、搭著肩一起留下燦爛笑容，是心底最珍貴、最溫暖的畫面。',
+      featured: true
+    },
     {
       id: 'ph-mbd-01',
       title: '金色午後的單車三兄弟',
