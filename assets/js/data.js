@@ -613,11 +613,11 @@ window.CHRIS_DATA = {
       note: '10 月東京出差時造訪的上野御徒町 24 小時排隊名店！湯頭只用「鴨、蔥、水」慢火熬煮，清甜濃醇毫無腥味，粉嫩鴨肉叉燒配上滑蛋鴨肉親子丼讓人一吃難忘。',
       tips: '門口採現金食券機點餐，離峰時段或宵夜去較不用排隊；加一點桌上的無添加柚子胡椒超提鮮！',
       visitedDate: '2026.10',
-      photo: 'assets/images/food-kamo-to-negi.jpg',
+      photo: 'assets/images/food-kamo-01.jpg',
       photos: [
-        { src: 'assets/images/food-kamo-to-negi.jpg', caption: '琥珀清湯鴨肉拉麵與炙燒粗蔥段' },
-        { src: 'assets/images/food-kamo-don.jpg', caption: '入口即化的滑蛋鴨肉親子丼' },
-        { src: 'assets/images/food-cozy-diner.jpg', caption: '溫潤木質拉麵吧檯用餐氛圍' }
+        { src: 'assets/images/food-kamo-01.jpg', caption: '招牌粉嫩低溫烹調鴨肉拉麵，鋪滿鴨肉叉燒、炙燒蔥段與白蔥絲' },
+        { src: 'assets/images/food-kamo-02.jpg', caption: '傍晚點燈的上野御徒町本店門面與標誌性綠色小鴨招牌' },
+        { src: 'assets/images/food-kamo-03.jpg', caption: '榻榻米吧檯必加的無添加自製柚子胡椒（超可愛黃柚子陶罐）' }
       ],
       googleMapsUrl: 'https://maps.app.goo.gl/KBJ5zeh1bRxeoJwz5'
     },
