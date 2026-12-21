@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "enzoroom-linchris",
+  "main": "worker.js",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "GITHUB_OWNER": "enzo-chrislin",
+    "GITHUB_REPO": "enzoroom-linchris",
+    "GITHUB_BRANCH": "main"
+  }
+}

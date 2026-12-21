@@ -349,8 +349,8 @@
     document.body.appendChild(ribbon);
     const logoutBtn = qs('#ribbonLogoutBtn', ribbon);
     if (logoutBtn) {
-      logoutBtn.addEventListener('click', () => {
-        admin.clearSession();
+      logoutBtn.addEventListener('click', async () => {
+        await admin.clearSession();
         window.location.reload();
       });
     }
@@ -1772,45 +1772,45 @@
       audioEl.volume = volume;
     }
 
-    // Mode B: Lush Icelandic / Scandinavian Felt-Piano + Warm Shimmer Reverb (Web Audio API)
+    // Mode B: Light, Breezy & Relaxed Scandinavian Morning Acoustic-Café (Web Audio API)
     let ctx = null;
     let masterGain = null;
     let wetBus = null;
     let stepTimer = null;
     let stepIdx = 0;
 
-    // Serene Nordic chord voicings in D Major / B Minor (Dmaj9 -> Bm9 -> Gmaj9 -> Asus4/A6)
+    // Warm sunlit Copenhagen café chord progression (Cadd9 -> Gmaj7 -> Am7 -> Fmaj7)
     const progressions = [
-      { bass: 146.83, pad: [220.0, 277.18, 329.63], melody: [369.99, 440.0, 554.37, 659.25] }, // Dmaj9
-      { bass: 123.47, pad: [185.0, 220.0, 293.66], melody: [329.63, 369.99, 440.0, 493.88] },  // Bm9
-      { bass: 98.0,   pad: [196.0, 246.94, 329.63], melody: [369.99, 440.0, 493.88, 587.33] }, // Gmaj9
-      { bass: 110.0,  pad: [220.0, 293.66, 329.63], melody: [369.99, 329.63, 440.0, 293.66] }  // A6sus4
+      { bass: 130.81, arp: [261.63, 329.63, 392.0, 587.33, 523.25, 392.0], chime: 659.25 }, // Cadd9
+      { bass: 98.0,   arp: [246.94, 293.66, 369.99, 493.88, 392.0, 293.66], chime: 587.33 }, // Gmaj7
+      { bass: 110.0,  arp: [261.63, 329.63, 392.0, 523.25, 440.0, 329.63], chime: 659.25 }, // Am7
+      { bass: 174.61, arp: [220.0, 261.63, 329.63, 440.0, 392.0, 329.63], chime: 523.25 }   // Fmaj7
     ];
 
     function buildReverbBus(audioCtx, dest) {
       const input = audioCtx.createGain();
       const dry = audioCtx.createGain();
-      dry.gain.value = 0.72;
+      dry.gain.value = 0.78;
 
-      const delayL = audioCtx.createDelay(2.0);
-      const delayR = audioCtx.createDelay(2.0);
-      delayL.delayTime.value = 0.44;
-      delayR.delayTime.value = 0.67;
+      const delayL = audioCtx.createDelay(1.5);
+      const delayR = audioCtx.createDelay(1.5);
+      delayL.delayTime.value = 0.28;
+      delayR.delayTime.value = 0.43;
 
       const dampL = audioCtx.createBiquadFilter();
       const dampR = audioCtx.createBiquadFilter();
       dampL.type = 'lowpass';
       dampR.type = 'lowpass';
-      dampL.frequency.value = 1150;
-      dampR.frequency.value = 980;
+      dampL.frequency.value = 1650;
+      dampR.frequency.value = 1400;
 
       const fbL = audioCtx.createGain();
       const fbR = audioCtx.createGain();
-      fbL.gain.value = 0.44;
-      fbR.gain.value = 0.42;
+      fbL.gain.value = 0.34;
+      fbR.gain.value = 0.32;
 
       const wetGain = audioCtx.createGain();
-      wetGain.gain.value = 0.46;
+      wetGain.gain.value = 0.36;
 
       input.connect(dry);
       dry.connect(dest);
@@ -1831,77 +1831,86 @@
       return input;
     }
 
-    function triggerNordicFeltNote(freq, startTime, duration, level) {
+    function triggerAcousticPluck(freq, startTime, duration, level) {
       if (!ctx || !wetBus) return;
-      // Soft slightly-detuned sine pair for warm acoustic felt-piano bloom
-      const oscA = ctx.createOscillator();
-      const oscB = ctx.createOscillator();
+      const osc = ctx.createOscillator();
+      const body = ctx.createOscillator();
       const filter = ctx.createBiquadFilter();
       const gain = ctx.createGain();
+      const bodyGain = ctx.createGain();
 
-      oscA.type = 'sine';
-      oscB.type = 'sine';
-      oscA.frequency.setValueAtTime(freq, startTime);
-      oscB.frequency.setValueAtTime(freq * 1.0018, startTime);
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, startTime);
+      body.type = 'sine';
+      body.frequency.setValueAtTime(freq, startTime);
+      bodyGain.gain.setValueAtTime(0.65, startTime);
 
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(680, startTime);
-      filter.frequency.exponentialRampToValueAtTime(260, startTime + duration);
+      filter.frequency.setValueAtTime(1450, startTime);
+      filter.frequency.exponentialRampToValueAtTime(420, startTime + duration);
 
       gain.gain.setValueAtTime(0.0001, startTime);
-      gain.gain.linearRampToValueAtTime(level, startTime + 0.16);
+      gain.gain.linearRampToValueAtTime(level, startTime + 0.035);
       gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
 
-      oscA.connect(filter);
-      oscB.connect(filter);
+      osc.connect(filter);
+      body.connect(bodyGain);
+      bodyGain.connect(filter);
       filter.connect(gain);
       gain.connect(wetBus);
 
-      oscA.start(startTime);
-      oscB.start(startTime);
-      oscA.stop(startTime + duration + 0.15);
-      oscB.stop(startTime + duration + 0.15);
+      osc.start(startTime);
+      body.start(startTime);
+      osc.stop(startTime + duration + 0.08);
+      body.stop(startTime + duration + 0.08);
     }
 
-    function triggerWarmPad(freqs, startTime, duration, level) {
+    function triggerSoftWarmth(freq, startTime, duration, level) {
       if (!ctx || !wetBus) return;
-      freqs.forEach((f) => {
-        const osc = ctx.createOscillator();
-        const filter = ctx.createBiquadFilter();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(f, startTime);
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(480, startTime);
+      const osc = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, startTime);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(520, startTime);
 
-        gain.gain.setValueAtTime(0.0001, startTime);
-        gain.gain.linearRampToValueAtTime(level, startTime + 2.2);
-        gain.gain.linearRampToValueAtTime(level * 0.75, startTime + duration - 2.0);
-        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.linearRampToValueAtTime(level, startTime + 0.35);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
 
-        osc.connect(filter);
-        filter.connect(gain);
-        gain.connect(wetBus);
-        osc.start(startTime);
-        osc.stop(startTime + duration + 0.2);
-      });
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(wetBus);
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.1);
     }
 
     function playAmbientBar() {
       if (!ctx || !isPlaying) return;
-      const now = ctx.currentTime + 0.08;
+      const now = ctx.currentTime + 0.05;
       const chord = progressions[stepIdx % progressions.length];
       const barParity = stepIdx % 2;
       stepIdx += 1;
 
-      // Deep calm Nordic air pad & soft bass
-      triggerWarmPad([chord.bass, ...chord.pad], now, 7.6, 0.055);
+      // Gentle breezy bass & sunlit warm chord bed
+      triggerSoftWarmth(chord.bass, now, 3.8, 0.14);
+      triggerSoftWarmth(chord.arp[0], now + 0.08, 3.6, 0.055);
+      triggerSoftWarmth(chord.arp[1], now + 0.08, 3.6, 0.05);
 
-      // Sparse, unhurried felt-piano raindrops with generous breathing space
-      triggerNordicFeltNote(chord.melody[0], now + 0.4, 4.6, 0.12);
-      triggerNordicFeltNote(chord.melody[1], now + 1.9, 4.2, 0.105);
-      triggerNordicFeltNote(chord.melody[barParity === 0 ? 2 : 3], now + 3.6, 4.5, 0.095);
-      triggerNordicFeltNote(chord.melody[barParity === 0 ? 3 : 1], now + 5.4, 3.8, 0.08);
+      // Light, relaxed fingerpicked acoustic rhythm (~84 BPM, 6 gentle eighth-note sway)
+      const beat = 0.62;
+      chord.arp.forEach((note, idx) => {
+        const swing = idx % 2 === 1 ? 0.03 : 0;
+        triggerAcousticPluck(note, now + idx * beat + swing, 1.85, idx === 0 ? 0.11 : 0.085);
+      });
+
+      // Occasional sparkling Nordic celesta/bell accent on off-beat
+      if (barParity === 0) {
+        triggerSoftWarmth(chord.chime, now + beat * 3.5, 2.2, 0.055);
+      } else {
+        triggerSoftWarmth(chord.chime * 1.5, now + beat * 4.5, 1.9, 0.038);
+      }
     }
 
     function updateUi(playing, customText) {
@@ -1950,10 +1959,10 @@
         }
         isPlaying = true;
         masterGain.gain.cancelScheduledValues(ctx.currentTime);
-        masterGain.gain.linearRampToValueAtTime(Math.max(0.0001, volume * 0.72), ctx.currentTime + 1.1);
+        masterGain.gain.linearRampToValueAtTime(Math.max(0.0001, volume * 0.72), ctx.currentTime + 0.8);
         playAmbientBar();
         clearInterval(stepTimer);
-        stepTimer = setInterval(playAmbientBar, 7200);
+        stepTimer = setInterval(playAmbientBar, 3720);
         updateUi(true);
         if (persist) {
           try {
@@ -2038,6 +2047,11 @@
     const dashboard = qs('#adminDashboard');
     const statusBadge = qs('#adminStatusBadge');
     const welcomeText = qs('#adminWelcomeText');
+    const passwordForm = qs('#adminPasswordForm');
+    const passwordInput = qs('#adminPasswordInput');
+    const passwordBtn = qs('#adminPasswordBtn');
+    const passwordMsg = qs('#adminPasswordMsg');
+    const workerNotice = qs('#workerStatusNotice');
     const loginForm = qs('#adminLoginForm');
     const tokenInput = qs('#adminTokenInput');
     const rememberCheck = qs('#adminRememberCheck');
@@ -2175,6 +2189,28 @@
       }
     }
 
+    if (passwordForm) {
+      passwordForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pwd = passwordInput ? passwordInput.value : '';
+        if (!pwd) return;
+        passwordBtn.disabled = true;
+        passwordBtn.textContent = '驗證中…';
+        setMsg(passwordMsg, '');
+        try {
+          const user = await admin.loginWithPassword(pwd);
+          if (passwordInput) passwordInput.value = '';
+          updateAuthView();
+          showToast(`✓ 歡迎回來，${user.login}`);
+        } catch (err) {
+          setMsg(passwordMsg, err.message, true);
+        } finally {
+          passwordBtn.disabled = false;
+          passwordBtn.textContent = '登入管理後台';
+        }
+      });
+    }
+
     if (loginForm) {
       loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -2198,8 +2234,8 @@
     }
 
     if (logoutBtn) {
-      logoutBtn.addEventListener('click', () => {
-        admin.clearSession();
+      logoutBtn.addEventListener('click', async () => {
+        await admin.clearSession();
         updateAuthView();
         showToast('已登出管理模式');
       });
@@ -2452,6 +2488,24 @@
     }
 
     updateAuthView();
+
+    // 自動偵測 Cloudflare Workers 後端登入狀態（與 enzo.com.tw 一致）
+    if (typeof admin.checkWorkerAuth === 'function') {
+      admin.checkWorkerAuth().then((status) => {
+        if (status.available) {
+          if (workerNotice && status.configured && (!status.configured.adminPassword || !status.configured.githubToken)) {
+            const missing = [];
+            if (!status.configured.adminPassword) missing.push('ADMIN_PASSWORD');
+            if (!status.configured.githubToken) missing.push('GITHUB_TOKEN');
+            workerNotice.innerHTML = `<strong>尚未完成 Cloudflare Workers 變數設定</strong>：缺少 <code>${missing.join('、')}</code>，請至 Cloudflare Workers「設定 → 變數和機密」新增後儲存即可用密碼登入。`;
+            workerNotice.classList.remove('hidden');
+          }
+          if (status.authenticated) {
+            updateAuthView();
+          }
+        }
+      });
+    }
   }
 
   /* ---------- Boot ---------- */
