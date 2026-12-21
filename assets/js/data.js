@@ -478,6 +478,18 @@ window.CHRIS_DATA = {
    */
   videos: [
     {
+      id: 'vid-bo-dou-brothers',
+      title: '波豆兄弟｜波波與豆豆的可愛互動日常',
+      category: '親子日常',
+      duration: 'YouTube',
+      date: '2026.12',
+      location: '微風中的麵波豆',
+      thumbnail: 'https://i.ytimg.com/vi/6Ha3_QdgPx0/hqdefault.jpg',
+      description: '記錄波波與豆豆兩兄弟相處的日常片段，滿滿童趣與讓人會心一笑的可愛互動。',
+      youtubeId: '6Ha3_QdgPx0',
+      videoUrl: ''
+    },
+    {
       id: 'vid-kiss-everyone',
       title: '通通都要親…｜三寶的療癒親子日常',
       category: '親子日常',
