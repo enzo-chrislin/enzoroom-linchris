@@ -409,6 +409,28 @@ window.CHRIS_DATA = {
       caption: '平靜的河面映著紅白小屋與滿山蒼翠綠意，把庫倫洛夫最寧靜溫柔的時刻留在相簿裡。'
     },
     {
+      id: 'ph-eu-19',
+      title: '雨後仰望庫倫洛夫斗篷橋',
+      category: '2026 歐洲蜜月之旅',
+      albumId: 'album-2026-europe-honeymoon',
+      src: 'assets/images/2026-europe-honeymoon/ck-cloak-bridge.jpg',
+      location: '捷克 · 庫倫洛夫斗篷橋 Cloak Bridge',
+      date: '2026.08.18',
+      camera: '18mm · f/8.0 · ISO 320 · 1/320s',
+      caption: '細雨剛停的城堡步道上，仰望層層挑高的百年石砌拱門斗篷橋，氣勢壯麗又帶著中世紀的浪漫氣息。'
+    },
+    {
+      id: 'ph-eu-20',
+      title: '布拉格帝國咖啡館的優雅時光',
+      category: '2026 歐洲蜜月之旅',
+      albumId: 'album-2026-europe-honeymoon',
+      src: 'assets/images/2026-europe-honeymoon/prague-cafe-imperial.jpg',
+      location: '捷克 · 布拉格 Café Imperial',
+      date: '2026.08.19',
+      camera: '18mm · f/3.5 · ISO 1000 · 1/125s',
+      caption: '走進百年裝飾藝術名店帝國咖啡館，在華麗磁磚穹頂與銀盤奶油咖啡香氣裡，留下最燦爛迷人的微笑。'
+    },
+    {
       id: 'ph-01',
       title: '晨光與手沖桌角',
       category: '生活光影',
