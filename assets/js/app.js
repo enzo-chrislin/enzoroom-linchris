@@ -146,6 +146,10 @@
           <label for="editCaption">照片內文 / 說明 *</label>
           <textarea id="editCaption" class="admin-input" rows="4" required>${escapeHtml(item.caption)}</textarea>
         </div>
+        <div class="form-row form-row-full">
+          <label for="editPhotoReplaceFile">替換這張照片（選填，留空保留原圖）</label>
+          <input type="file" id="editPhotoReplaceFile" class="admin-input" accept="image/*" />
+        </div>
         <div class="form-row-full modal-meta-actions">
           <button type="submit" class="btn btn-primary" id="adminEditSaveBtn">儲存變更並同步至 GitHub</button>
           <span class="admin-feedback" id="adminEditMsg"></span>
@@ -184,7 +188,12 @@
         </div>
       `;
     } else if (kind === 'food') {
-      heading.textContent = '編輯美食店家資訊';
+      const workingPhotos = (Array.isArray(item.photos) && item.photos.length
+        ? item.photos
+        : [{ src: item.photo, caption: item.name }]
+      ).map((p) => (typeof p === 'string' ? { src: p, caption: item.name } : { ...p }));
+
+      heading.textContent = '編輯美食店家資訊與照片';
       form.innerHTML = `
         <div class="form-row">
           <label for="editName">店家名稱 *</label>
@@ -210,13 +219,21 @@
           <label for="editHours">營業時間</label>
           <input type="text" id="editHours" class="admin-input" value="${escapeHtml(item.hours || '')}" />
         </div>
-        <div class="form-row form-row-full">
+        <div class="form-row">
           <label for="editAddress">完整地址</label>
           <input type="text" id="editAddress" class="admin-input" value="${escapeHtml(item.address || '')}" />
         </div>
-        <div class="form-row form-row-full">
+        <div class="form-row">
+          <label for="editTransport">交通與停車</label>
+          <input type="text" id="editTransport" class="admin-input" value="${escapeHtml(item.transport || '')}" />
+        </div>
+        <div class="form-row">
           <label for="editMustOrder">必點推薦</label>
           <input type="text" id="editMustOrder" class="admin-input" value="${escapeHtml(item.mustOrder || '')}" />
+        </div>
+        <div class="form-row">
+          <label for="editMapsUrl">Google Maps 連結</label>
+          <input type="url" id="editMapsUrl" class="admin-input" value="${escapeHtml(item.googleMapsUrl || '')}" />
         </div>
         <div class="form-row form-row-full">
           <label for="editNote">個人食記心得 *</label>
@@ -226,11 +243,68 @@
           <label for="editTips">造訪小撇步</label>
           <textarea id="editTips" class="admin-input" rows="2">${escapeHtml(item.tips || '')}</textarea>
         </div>
+        <div class="form-row form-row-full">
+          <label>目前照片（可改圖說、移除舊照，第 1 張為主圖）</label>
+          <div class="edit-photo-list" id="editFoodPhotosWrap"></div>
+          <label for="editFoodNewPhotos" style="margin-top:4px;">＋ 新增圖片（可一次多選上傳，會自動加入這家店相片列）</label>
+          <input type="file" id="editFoodNewPhotos" class="admin-input" accept="image/*" multiple />
+        </div>
         <div class="form-row-full modal-meta-actions">
           <button type="submit" class="btn btn-primary" id="adminEditSaveBtn">儲存變更並同步至 GitHub</button>
           <span class="admin-feedback" id="adminEditMsg"></span>
         </div>
       `;
+
+      const photosWrap = qs('#editFoodPhotosWrap', form);
+      function renderFoodEditPhotos() {
+        if (!photosWrap) return;
+        if (!workingPhotos.length) {
+          photosWrap.innerHTML = `<div style="grid-column:1/-1;font-size:0.8rem;color:var(--ink-muted);">目前沒有照片，請從下方選擇新圖片上傳。</div>`;
+          return;
+        }
+        photosWrap.innerHTML = workingPhotos
+          .map(
+            (p, idx) => `
+            <div class="edit-photo-card" data-edit-photo-idx="${idx}">
+              <img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.caption || '')}" />
+              <button type="button" class="edit-photo-remove" data-remove-food-photo="${idx}" title="移除這張照片" aria-label="移除照片">✕</button>
+              <input type="text" class="admin-input" data-food-photo-cap="${idx}" value="${escapeHtml(p.caption || '')}" placeholder="照片說明" />
+              ${
+                idx === 0
+                  ? `<span style="font-size:0.72rem;color:var(--accent);font-weight:600;text-align:center;">★ 目前主圖</span>`
+                  : `<button type="button" class="share-trigger" style="justify-content:center;font-size:0.72rem;padding:3px 8px;" data-promote-food-photo="${idx}">設為主圖</button>`
+              }
+            </div>
+          `
+          )
+          .join('');
+
+        qsa('[data-food-photo-cap]', photosWrap).forEach((inp) => {
+          inp.addEventListener('input', () => {
+            const i = Number(inp.dataset.foodPhotoCap);
+            if (workingPhotos[i]) workingPhotos[i].caption = inp.value;
+          });
+        });
+        qsa('[data-remove-food-photo]', photosWrap).forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const i = Number(btn.dataset.removeFoodPhoto);
+            workingPhotos.splice(i, 1);
+            renderFoodEditPhotos();
+          });
+        });
+        qsa('[data-promote-food-photo]', photosWrap).forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const i = Number(btn.dataset.promoteFoodPhoto);
+            if (i > 0 && workingPhotos[i]) {
+              const [picked] = workingPhotos.splice(i, 1);
+              workingPhotos.unshift(picked);
+              renderFoodEditPhotos();
+            }
+          });
+        });
+      }
+      renderFoodEditPhotos();
+      form._workingFoodPhotos = workingPhotos;
     } else if (kind === 'post') {
       heading.textContent = '編輯生活隨筆';
       form.innerHTML = `
@@ -245,6 +319,10 @@
         <div class="form-row form-row-full">
           <label for="editExcerpt">摘要 *</label>
           <input type="text" id="editExcerpt" class="admin-input" value="${escapeHtml(item.excerpt)}" required />
+        </div>
+        <div class="form-row form-row-full">
+          <label for="editPostCoverFile">更換封面圖片（選填）</label>
+          <input type="file" id="editPostCoverFile" class="admin-input" accept="image/*" />
         </div>
         <div class="form-row form-row-full">
           <label for="editContent">文章內文（換行分段）*</label>
@@ -263,58 +341,94 @@
       const msgEl = qs('#adminEditMsg', form);
       const snapshot = JSON.parse(JSON.stringify(item));
 
-      if (kind === 'photo') {
-        item.title = qs('#editTitle', form).value.trim() || item.title;
-        item.category = qs('#editCategory', form).value.trim() || item.category;
-        const matchedAlbum = (data.albums || []).find((a) => a.category === item.category);
-        if (matchedAlbum) item.albumId = matchedAlbum.id;
-        item.date = qs('#editDate', form).value.trim() || item.date;
-        item.location = qs('#editLocation', form).value.trim() || item.location;
-        item.camera = qs('#editCamera', form).value.trim();
-        item.caption = qs('#editCaption', form).value.trim();
-      } else if (kind === 'video') {
-        item.title = qs('#editTitle', form).value.trim() || item.title;
-        item.category = qs('#editCategory', form).value.trim() || item.category;
-        item.location = qs('#editLocation', form).value.trim() || item.location;
-        item.date = qs('#editDate', form).value.trim() || item.date;
-        const rawYt = qs('#editYtUrl', form).value.trim();
-        if (rawYt) {
-          const parsedId = admin.extractYouTubeId(rawYt);
-          if (parsedId) {
-            item.youtubeId = parsedId;
-            item.thumbnail = `https://i.ytimg.com/vi/${parsedId}/hqdefault.jpg`;
-          }
-        }
-        item.description = qs('#editDesc', form).value.trim();
-      } else if (kind === 'food') {
-        item.name = qs('#editName', form).value.trim() || item.name;
-        item.category = qs('#editCategory', form).value.trim() || item.category;
-        item.city = qs('#editCity', form).value.trim() || item.city;
-        item.area = qs('#editArea', form).value.trim() || item.area;
-        item.price = qs('#editPrice', form).value.trim();
-        item.hours = qs('#editHours', form).value.trim();
-        item.address = qs('#editAddress', form).value.trim();
-        item.mustOrder = qs('#editMustOrder', form).value.trim();
-        item.note = qs('#editNote', form).value.trim();
-        item.tips = qs('#editTips', form).value.trim();
-      } else if (kind === 'post') {
-        item.title = qs('#editTitle', form).value.trim() || item.title;
-        item.category = qs('#editCategory', form).value.trim() || item.category;
-        item.excerpt = qs('#editExcerpt', form).value.trim();
-        const paras = qs('#editContent', form)
-          .value.split(/\n+/)
-          .map((s) => s.trim())
-          .filter(Boolean);
-        if (paras.length) item.content = paras;
-      }
-
       saveBtn.disabled = true;
       if (msgEl) {
         msgEl.classList.remove('error');
-        msgEl.textContent = '正在儲存並同步至 GitHub…';
+        msgEl.textContent = '正在處理並同步至 GitHub…';
       }
 
       try {
+        if (kind === 'photo') {
+          const replaceInput = qs('#editPhotoReplaceFile', form);
+          const replaceFile = replaceInput && replaceInput.files && replaceInput.files[0];
+          if (replaceFile) {
+            if (msgEl) msgEl.textContent = '正在上傳新照片…';
+            const path = `assets/images/uploads/${admin.sanitizeFilename(replaceFile.name)}`;
+            await admin.uploadImageToGitHub(replaceFile, path, `Replace photo: ${item.title}`);
+            item.src = path;
+          }
+          item.title = qs('#editTitle', form).value.trim() || item.title;
+          item.category = qs('#editCategory', form).value.trim() || item.category;
+          const matchedAlbum = (data.albums || []).find((a) => a.category === item.category);
+          if (matchedAlbum) item.albumId = matchedAlbum.id;
+          item.date = qs('#editDate', form).value.trim() || item.date;
+          item.location = qs('#editLocation', form).value.trim() || item.location;
+          item.camera = qs('#editCamera', form).value.trim();
+          item.caption = qs('#editCaption', form).value.trim();
+        } else if (kind === 'video') {
+          item.title = qs('#editTitle', form).value.trim() || item.title;
+          item.category = qs('#editCategory', form).value.trim() || item.category;
+          item.location = qs('#editLocation', form).value.trim() || item.location;
+          item.date = qs('#editDate', form).value.trim() || item.date;
+          const rawYt = qs('#editYtUrl', form).value.trim();
+          if (rawYt) {
+            const parsedId = admin.extractYouTubeId(rawYt);
+            if (parsedId) {
+              item.youtubeId = parsedId;
+              item.thumbnail = `https://i.ytimg.com/vi/${parsedId}/hqdefault.jpg`;
+            }
+          }
+          item.description = qs('#editDesc', form).value.trim();
+        } else if (kind === 'food') {
+          item.name = qs('#editName', form).value.trim() || item.name;
+          item.category = qs('#editCategory', form).value.trim() || item.category;
+          item.city = qs('#editCity', form).value.trim() || item.city;
+          item.area = qs('#editArea', form).value.trim() || item.area;
+          item.price = qs('#editPrice', form).value.trim();
+          item.hours = qs('#editHours', form).value.trim();
+          item.address = qs('#editAddress', form).value.trim();
+          item.transport = qs('#editTransport', form).value.trim();
+          item.mustOrder = qs('#editMustOrder', form).value.trim();
+          const mapsUrlVal = qs('#editMapsUrl', form).value.trim();
+          if (mapsUrlVal) item.googleMapsUrl = mapsUrlVal;
+          item.note = qs('#editNote', form).value.trim();
+          item.tips = qs('#editTips', form).value.trim();
+
+          const currentPhotos = Array.isArray(form._workingFoodPhotos) ? form._workingFoodPhotos.slice() : [];
+          const newFilesInput = qs('#editFoodNewPhotos', form);
+          const newFiles = newFilesInput && newFilesInput.files ? Array.from(newFilesInput.files) : [];
+          if (newFiles.length) {
+            for (let i = 0; i < newFiles.length; i++) {
+              if (msgEl) msgEl.textContent = `正在上傳第 ${i + 1} / ${newFiles.length} 張新照片…`;
+              const path = `assets/images/uploads/${admin.sanitizeFilename(newFiles[i].name)}`;
+              await admin.uploadImageToGitHub(newFiles[i], path, `Upload food photo for ${item.name}`);
+              currentPhotos.push({ src: path, caption: item.name });
+            }
+          }
+          if (currentPhotos.length) {
+            item.photos = currentPhotos;
+            item.photo = currentPhotos[0].src;
+          }
+        } else if (kind === 'post') {
+          const coverInput = qs('#editPostCoverFile', form);
+          const coverFile = coverInput && coverInput.files && coverInput.files[0];
+          if (coverFile) {
+            if (msgEl) msgEl.textContent = '正在上傳新封面圖…';
+            const path = `assets/images/uploads/${admin.sanitizeFilename(coverFile.name)}`;
+            await admin.uploadImageToGitHub(coverFile, path, `Upload post cover: ${item.title}`);
+            item.cover = path;
+          }
+          item.title = qs('#editTitle', form).value.trim() || item.title;
+          item.category = qs('#editCategory', form).value.trim() || item.category;
+          item.excerpt = qs('#editExcerpt', form).value.trim();
+          const paras = qs('#editContent', form)
+            .value.split(/\n+/)
+            .map((s) => s.trim())
+            .filter(Boolean);
+          if (paras.length) item.content = paras;
+        }
+
+        if (msgEl) msgEl.textContent = '正在儲存資料並推送至 GitHub…';
         const label = item.title || item.name || item.id;
         await admin.saveDataToGitHub(data, `Admin edit ${kind}: ${label}`);
         closeAdminEditModal();
@@ -2252,14 +2366,19 @@
 
     // Tabs
     const tabBar = qs('#adminTabBar');
+    function switchAdminTab(target) {
+      if (!tabBar) return;
+      qsa('[data-tab]', tabBar).forEach((b) => b.classList.toggle('active', b.dataset.tab === target));
+      qsa('.admin-panel').forEach((p) => p.classList.toggle('hidden', p.id !== `panel-${target}`));
+    }
     if (tabBar) {
       qsa('[data-tab]', tabBar).forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const target = btn.dataset.tab;
-          qsa('[data-tab]', tabBar).forEach((b) => b.classList.toggle('active', b === btn));
-          qsa('.admin-panel').forEach((p) => p.classList.toggle('hidden', p.id !== `panel-${target}`));
-        });
+        btn.addEventListener('click', () => switchAdminTab(btn.dataset.tab));
       });
+      const initialHash = window.location.hash.replace('#', '');
+      if (['photos', 'videos', 'food', 'posts'].includes(initialHash)) {
+        switchAdminTab(initialHash);
+      }
     }
 
     // Form 1: Add Photo

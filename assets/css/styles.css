@@ -2710,3 +2710,57 @@ button {
     padding: 30px 24px 26px;
   }
 }
+
+
+/* Photo Management Strip inside Admin Edit Modal */
+.edit-photo-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.edit-photo-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+
+.edit-photo-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.edit-photo-remove {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(184, 68, 58, 0.9);
+  color: #ffffff;
+  font-size: 0.72rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edit-photo-card .admin-input {
+  padding: 6px 8px;
+  font-size: 0.76rem;
+}
+
+@media (max-width: 600px) {
+  .edit-photo-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
