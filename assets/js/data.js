@@ -26,8 +26,8 @@ window.CHRIS_DATA = {
    * 若想換成自己喜歡的 MP3，將檔案放到 assets/audio/ 並填入 audioUrl（例如 'assets/audio/bgm.mp3'）即可。
    */
   bgm: {
-    title: 'Nordic Morning',
-    subtitle: '輕柔北歐鋼琴氛圍',
+    title: 'Nordic Fjord',
+    subtitle: '北歐輕柔氛圍',
     audioUrl: '',
     defaultVolume: 0.35
   },

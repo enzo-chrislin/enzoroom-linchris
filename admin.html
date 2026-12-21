@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>站長管理後台｜Chris Lin</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('chris-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="admin">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" aria-label="Chris Lin 首頁">
+        <span class="brand-name">Chris Lin</span>
+        <span class="brand-tag">ADMIN CONSOLE</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="主導覽列">
+        <a href="index.html">首頁</a>
+        <a href="journal.html">生活隨筆</a>
+        <a href="photos.html">生活相簿</a>
+        <a href="videos.html">日常影音</a>
+        <a href="food-map.html">美食地圖</a>
+        <a href="about.html">關於我</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="切換深色模式" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-label">夜間</span>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div>
+          <span class="eyebrow">OWNER ACCESS ONLY</span>
+          <h1 class="page-title">站長管理後台</h1>
+          <p class="page-desc">
+            透過 GitHub 權限即時驗證管理者身分。登入後即可直接新增或刪除相簿照片、YouTube 影片、美食地圖店家與生活隨筆，並自動同步至 GitHub Pages（一般訪客完全無法進行任何修改）。
+          </p>
+        </div>
+        <div class="page-counter" id="adminStatusBadge">未登入（唯讀狀態）</div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:36px;">
+      <div class="container">
+        <!-- Login Card -->
+        <div class="admin-card" id="adminLoginCard">
+          <span class="eyebrow" style="margin-bottom:10px;">AUTHENTICATION</span>
+          <h2 class="section-title" style="font-size:1.6rem;margin-bottom:10px;">管理者身分驗證</h2>
+          <p class="page-desc" style="margin-bottom:22px;">
+            請輸入具備 <code>enzo-chrislin/enzoroom-linchris</code> 寫入權限的 <strong>GitHub Personal Access Token</strong>。Token 只會保存在你目前使用的瀏覽器，不會上傳或暴露給任何訪客。
+          </p>
+
+          <form id="adminLoginForm" class="admin-form">
+            <div class="form-row">
+              <label for="adminTokenInput">GitHub Personal Access Token</label>
+              <input type="password" id="adminTokenInput" class="admin-input" placeholder="github_pat_... 或 ghp_..." autocomplete="off" required />
+            </div>
+            <label class="admin-checkbox">
+              <input type="checkbox" id="adminRememberCheck" checked />
+              <span>在這台裝置上記住管理員登入狀態（開啟後前台各頁也會顯示刪除按鈕）</span>
+            </label>
+            <div class="modal-meta-actions" style="margin-top:8px;">
+              <button type="submit" class="btn btn-primary" id="adminLoginBtn">驗證並進入管理模式</button>
+              <a class="btn btn-ghost" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">前往 GitHub 建立專用 Token ↗</a>
+            </div>
+            <div class="admin-feedback" id="adminLoginMsg" role="status"></div>
+          </form>
+
+          <div class="admin-help-box">
+            <strong>如何建立最安全的專用 Token（只要 30 秒）：</strong>
+            <ol>
+              <li>點上方按鈕前往 GitHub → Token name 填 <code>enzoroom-admin</code>。</li>
+              <li>Repository access 選 <strong>Only select repositories</strong> → 只勾選 <code>enzo-chrislin/enzoroom-linchris</code>。</li>
+              <li>Permissions → Repository permissions → <strong>Contents</strong> 改為 <strong>Read and write</strong> → 產生並貼上即可。</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Logged-In Dashboard -->
+        <div id="adminDashboard" class="hidden">
+          <div class="admin-bar">
+            <div>
+              <strong id="adminWelcomeText">已驗證管理者身分</strong>
+              <div style="font-size:0.82rem;color:var(--ink-secondary);">
+                現在除了可在此頁新增／刪除，前往「生活相簿」、「日常影音」、「美食地圖」與「生活隨筆」時也會顯示管理者刪除按鈕。
+              </div>
+            </div>
+            <button type="button" class="btn btn-ghost" id="adminLogoutBtn">登出管理模式</button>
+          </div>
+
+          <div class="filter-bar" id="adminTabBar" style="margin-bottom:28px;">
+            <button type="button" class="filter-pill active" data-tab="photos">生活相簿管理</button>
+            <button type="button" class="filter-pill" data-tab="videos">日常影音管理</button>
+            <button type="button" class="filter-pill" data-tab="food">美食地圖管理</button>
+            <button type="button" class="filter-pill" data-tab="posts">生活隨筆管理</button>
+          </div>
+
+          <!-- Tab: Photos -->
+          <div class="admin-panel" id="panel-photos">
+            <div class="admin-card" style="margin-bottom:26px;">
+              <h3 class="admin-subtitle">＋ 新增照片至相簿</h3>
+              <form id="addPhotoForm" class="admin-form-grid">
+                <div class="form-row">
+                  <label for="photoFileInput">選擇照片檔案（JPG / PNG / WebP）*</label>
+                  <input type="file" id="photoFileInput" class="admin-input" accept="image/*" required />
+                </div>
+                <div class="form-row">
+                  <label for="photoTitleInput">照片標題 *</label>
+                  <input type="text" id="photoTitleInput" class="admin-input" placeholder="例如：午後咖啡光影" required />
+                </div>
+                <div class="form-row">
+                  <label for="photoAlbumSelect">歸屬相簿 *</label>
+                  <select id="photoAlbumSelect" class="admin-input"></select>
+                </div>
+                <div class="form-row">
+                  <label for="photoNewAlbumInput">或輸入全新相簿名稱（選填）</label>
+                  <input type="text" id="photoNewAlbumInput" class="admin-input" placeholder="留空則使用左側所選相簿" />
+                </div>
+                <div class="form-row">
+                  <label for="photoLocationInput">拍攝地點</label>
+                  <input type="text" id="photoLocationInput" class="admin-input" placeholder="例如：台北 · 民生社區" />
+                </div>
+                <div class="form-row">
+                  <label for="photoDateInput">日期</label>
+                  <input type="text" id="photoDateInput" class="admin-input" placeholder="例如：2026.12.21" />
+                </div>
+                <div class="form-row form-row-full">
+                  <label for="photoCaptionInput">照片說明</label>
+                  <textarea id="photoCaptionInput" class="admin-input" rows="2" placeholder="寫下這張照片當下的故事或心情…"></textarea>
+                </div>
+                <div class="form-row-full modal-meta-actions">
+                  <button type="submit" class="btn btn-primary" id="addPhotoBtn">上傳照片並同步至 GitHub</button>
+                  <span class="admin-feedback" id="addPhotoMsg"></span>
+                </div>
+              </form>
+            </div>
+            <div class="admin-list" id="adminPhotosList"></div>
+          </div>
+
+          <!-- Tab: Videos -->
+          <div class="admin-panel hidden" id="panel-videos">
+            <div class="admin-card" style="margin-bottom:26px;">
+              <h3 class="admin-subtitle">＋ 新增 YouTube 影片</h3>
+              <form id="addVideoForm" class="admin-form-grid">
+                <div class="form-row">
+                  <label for="videoUrlInput">YouTube 影片網址或 ID *</label>
+                  <input type="text" id="videoUrlInput" class="admin-input" placeholder="https://www.youtube.com/watch?v=..." required />
+                </div>
+                <div class="form-row">
+                  <label for="videoTitleInput">影片標題 *</label>
+                  <input type="text" id="videoTitleInput" class="admin-input" placeholder="例如：波豆兄弟的週末日常" required />
+                </div>
+                <div class="form-row">
+                  <label for="videoCatInput">分類</label>
+                  <input type="text" id="videoCatInput" class="admin-input" value="親子日常" />
+                </div>
+                <div class="form-row">
+                  <label for="videoLocInput">頻道 / 地點</label>
+                  <input type="text" id="videoLocInput" class="admin-input" value="微風中的麵波豆" />
+                </div>
+                <div class="form-row form-row-full">
+                  <label for="videoDescInput">影片簡介</label>
+                  <textarea id="videoDescInput" class="admin-input" rows="2" placeholder="簡短介紹這支影片的內容…"></textarea>
+                </div>
+                <div class="form-row-full modal-meta-actions">
+                  <button type="submit" class="btn btn-primary" id="addVideoBtn">新增影片並同步至 GitHub</button>
+                  <span class="admin-feedback" id="addVideoMsg"></span>
+                </div>
+              </form>
+            </div>
+            <div class="admin-list" id="adminVideosList"></div>
+          </div>
+
+          <!-- Tab: Food Map -->
+          <div class="admin-panel hidden" id="panel-food">
+            <div class="admin-card" style="margin-bottom:26px;">
+              <h3 class="admin-subtitle">＋ 新增美食地圖店家</h3>
+              <form id="addFoodForm" class="admin-form-grid">
+                <div class="form-row">
+                  <label for="foodNameInput">店家名稱 *</label>
+                  <input type="text" id="foodNameInput" class="admin-input" placeholder="例如：巷弄手沖咖啡" required />
+                </div>
+                <div class="form-row">
+                  <label for="foodCatInput">料理分類 *</label>
+                  <select id="foodCatInput" class="admin-input">
+                    <option value="在地小吃">在地小吃</option>
+                    <option value="聚餐正餐">聚餐正餐</option>
+                    <option value="咖啡甜點">咖啡甜點</option>
+                    <option value="深夜食堂">深夜食堂</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="foodCityInput">城市 *</label>
+                  <input type="text" id="foodCityInput" class="admin-input" placeholder="例如：台北、台中、東京" required />
+                </div>
+                <div class="form-row">
+                  <label for="foodAreaInput">區域</label>
+                  <input type="text" id="foodAreaInput" class="admin-input" placeholder="例如：內湖區、上野" />
+                </div>
+                <div class="form-row">
+                  <label for="foodCoordInput">座標（緯度, 經度）*</label>
+                  <input type="text" id="foodCoordInput" class="admin-input" placeholder="例如：25.07667, 121.57630（Google Maps 右鍵可複製）" required />
+                </div>
+                <div class="form-row">
+                  <label for="foodMapsUrlInput">Google Maps 分享連結</label>
+                  <input type="url" id="foodMapsUrlInput" class="admin-input" placeholder="https://maps.app.goo.gl/..." />
+                </div>
+                <div class="form-row">
+                  <label for="foodAddressInput">完整地址</label>
+                  <input type="text" id="foodAddressInput" class="admin-input" placeholder="例如：台北市內湖區..." />
+                </div>
+                <div class="form-row">
+                  <label for="foodHoursInput">營業時間</label>
+                  <input type="text" id="foodHoursInput" class="admin-input" placeholder="例如：11:30 – 21:00（週一公休）" />
+                </div>
+                <div class="form-row">
+                  <label for="foodMustOrderInput">必點推薦</label>
+                  <input type="text" id="foodMustOrderInput" class="admin-input" placeholder="例如：招牌拉麵、炒麵" />
+                </div>
+                <div class="form-row">
+                  <label for="foodPhotoInput">上傳店家／餐點照片（可多選最多 3 張）</label>
+                  <input type="file" id="foodPhotoInput" class="admin-input" accept="image/*" multiple />
+                </div>
+                <div class="form-row form-row-full">
+                  <label for="foodNoteInput">個人食記心得 *</label>
+                  <textarea id="foodNoteInput" class="admin-input" rows="2" placeholder="寫下推薦這間店的原因…" required></textarea>
+                </div>
+                <div class="form-row-full modal-meta-actions">
+                  <button type="submit" class="btn btn-primary" id="addFoodBtn">新增店家並同步至 GitHub</button>
+                  <span class="admin-feedback" id="addFoodMsg"></span>
+                </div>
+              </form>
+            </div>
+            <div class="admin-list" id="adminFoodList"></div>
+          </div>
+
+          <!-- Tab: Journal Posts -->
+          <div class="admin-panel hidden" id="panel-posts">
+            <div class="admin-card" style="margin-bottom:26px;">
+              <h3 class="admin-subtitle">＋ 新增生活隨筆</h3>
+              <form id="addPostForm" class="admin-form-grid">
+                <div class="form-row">
+                  <label for="postTitleInput">文章標題 *</label>
+                  <input type="text" id="postTitleInput" class="admin-input" placeholder="輸入隨筆標題" required />
+                </div>
+                <div class="form-row">
+                  <label for="postCatInput">文章分類</label>
+                  <input type="text" id="postCatInput" class="admin-input" value="生活節奏" />
+                </div>
+                <div class="form-row form-row-full">
+                  <label for="postExcerptInput">摘要</label>
+                  <input type="text" id="postExcerptInput" class="admin-input" placeholder="一句話介紹這篇文章…" required />
+                </div>
+                <div class="form-row form-row-full">
+                  <label for="postContentInput">文章內文（空行會自動分段）*</label>
+                  <textarea id="postContentInput" class="admin-input" rows="5" placeholder="寫下想分享的生活記錄…" required></textarea>
+                </div>
+                <div class="form-row-full modal-meta-actions">
+                  <button type="submit" class="btn btn-primary" id="addPostBtn">發布隨筆並同步至 GitHub</button>
+                  <span class="admin-feedback" id="addPostMsg"></span>
+                </div>
+              </form>
+            </div>
+            <div class="admin-list" id="adminPostsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Chris Lin · Admin Console</div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="index.html">返回首頁</a>
+        <a href="photos.html">生活相簿</a>
+        <a href="videos.html">日常影音</a>
+        <a href="food-map.html">美食地圖</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/admin.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

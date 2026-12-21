@@ -7,7 +7,74 @@
   const data = window.CHRIS_DATA;
   if (!data) return;
 
+  const admin = window.CHRIS_ADMIN || null;
   const page = document.body.dataset.page || 'home';
+
+  function isAdmin() {
+    return Boolean(admin && admin.isAdminLoggedIn());
+  }
+
+  async function adminDeleteItem(kind, id, title, onDone) {
+    if (!isAdmin()) {
+      showToast('僅限管理者登入後操作');
+      return;
+    }
+    if (!window.confirm(`確定要永久刪除「${title}」並同步至 GitHub 嗎？`)) return;
+
+    const mapKey = { photo: 'photos', video: 'videos', food: 'foodSpots', post: 'posts' }[kind];
+    if (!mapKey || !Array.isArray(data[mapKey])) return;
+
+    const prevList = data[mapKey].slice();
+    const idx = data[mapKey].findIndex((item) => item.id === id);
+    if (idx < 0) return;
+
+    data[mapKey].splice(idx, 1);
+    showToast('正在同步刪除至 GitHub…');
+
+    try {
+      await admin.saveDataToGitHub(data, `Admin delete ${kind}: ${title}`);
+      showToast('✓ 已永久刪除並推送至 GitHub（約 1 分鐘生效）');
+      if (typeof onDone === 'function') onDone();
+    } catch (err) {
+      data[mapKey] = prevList;
+      showToast(`刪除失敗：${err.message}`);
+    }
+  }
+
+  function bindAdminDeleteButtons(root, onDone) {
+    if (!isAdmin()) return;
+    qsa('[data-admin-del-id]', root).forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        adminDeleteItem(
+          btn.dataset.adminDelKind,
+          btn.dataset.adminDelId,
+          btn.dataset.adminDelTitle || btn.dataset.adminDelId,
+          onDone
+        );
+      });
+    });
+  }
+
+  function initAdminFloatingRibbon() {
+    if (page === 'admin' || !isAdmin()) return;
+    const ribbon = document.createElement('div');
+    ribbon.className = 'admin-floating-ribbon';
+    ribbon.innerHTML = `
+      <span class="admin-ribbon-dot" aria-hidden="true"></span>
+      <span>管理模式（${escapeHtml(admin.getSavedUser() || 'Admin')}）</span>
+      <a href="admin.html" class="read-link">後台新增</a>
+      <button type="button" class="btn-danger-sm" id="ribbonLogoutBtn" style="padding:3px 10px;">登出</button>
+    `;
+    document.body.appendChild(ribbon);
+    const logoutBtn = qs('#ribbonLogoutBtn', ribbon);
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', () => {
+        admin.clearSession();
+        window.location.reload();
+      });
+    }
+  }
 
   /* ---------- Utilities ---------- */
   function escapeHtml(str) {
@@ -488,7 +555,14 @@
           </div>
           <h3 class="post-title">${escapeHtml(post.title)}</h3>
           <p class="post-excerpt">${escapeHtml(post.excerpt)}</p>
-          <span class="read-link">閱讀全文 →</span>
+          <div class="card-share-row" style="margin-top:8px;padding-top:8px;">
+            <span class="read-link">閱讀全文 →</span>
+            ${
+              !linkToPage && isAdmin()
+                ? `<button type="button" class="btn-danger-sm" data-admin-del-kind="post" data-admin-del-id="${escapeHtml(post.id)}" data-admin-del-title="${escapeHtml(post.title)}">刪除</button>`
+                : ''
+            }
+          </div>
         </div>
       </article>
     `;
@@ -507,7 +581,14 @@
           </div>
           <div class="card-share-row">
             <span class="photo-loc">${escapeHtml(photo.location)}</span>
-            <button type="button" class="share-trigger" data-share-photo="${escapeHtml(photo.id)}" aria-label="分享 ${escapeHtml(photo.title)}">↗ 分享</button>
+            <div class="spot-action-group">
+              <button type="button" class="share-trigger" data-share-photo="${escapeHtml(photo.id)}" aria-label="分享 ${escapeHtml(photo.title)}">↗ 分享</button>
+              ${
+                isAdmin()
+                  ? `<button type="button" class="btn-danger-sm" data-admin-del-kind="photo" data-admin-del-id="${escapeHtml(photo.id)}" data-admin-del-title="${escapeHtml(photo.title)}">刪除</button>`
+                  : ''
+              }
+            </div>
           </div>
         </figcaption>
       </figure>
@@ -531,7 +612,14 @@
           <p class="video-desc">${escapeHtml(video.description)}</p>
           <div class="card-share-row">
             <span class="photo-loc">${escapeHtml(video.location)}</span>
-            <button type="button" class="share-trigger" data-share-video="${escapeHtml(video.id)}" aria-label="分享 ${escapeHtml(video.title)}">↗ 分享</button>
+            <div class="spot-action-group">
+              <button type="button" class="share-trigger" data-share-video="${escapeHtml(video.id)}" aria-label="分享 ${escapeHtml(video.title)}">↗ 分享</button>
+              ${
+                isAdmin()
+                  ? `<button type="button" class="btn-danger-sm" data-admin-del-kind="video" data-admin-del-id="${escapeHtml(video.id)}" data-admin-del-title="${escapeHtml(video.title)}">刪除</button>`
+                  : ''
+              }
+            </div>
           </div>
         </div>
       </article>
@@ -585,6 +673,7 @@
       const previewPhotos = data.photos.slice(0, 3);
       photoWrap.innerHTML = previewPhotos.map(photoCardHtml).join('');
       bindCardShareButtons(photoWrap);
+      bindAdminDeleteButtons(photoWrap, () => initHome());
       qsa('[data-photo-id]', photoWrap).forEach((card) => {
         const open = () => lightbox && lightbox.open(card.dataset.photoId, previewPhotos);
         card.addEventListener('click', open);
@@ -602,6 +691,7 @@
     if (videoWrap) {
       videoWrap.innerHTML = data.videos.slice(0, 3).map(videoCardHtml).join('');
       bindCardShareButtons(videoWrap);
+      bindAdminDeleteButtons(videoWrap, () => initHome());
       qsa('[data-video-id]', videoWrap).forEach((card) => {
         const open = () => videoPlayer && videoPlayer.openVideo(card.dataset.videoId);
         card.addEventListener('click', open);
@@ -697,6 +787,7 @@
       }
 
       grid.innerHTML = filtered.map((p) => postCardHtml(p, false)).join('');
+      bindAdminDeleteButtons(grid, () => render());
       qsa('[data-post-id]', grid).forEach((card) => {
         const open = () => reader && reader.openPost(card.dataset.postId);
         card.addEventListener('click', open);
@@ -804,6 +895,7 @@
       }
       grid.innerHTML = filtered.map(photoCardHtml).join('');
       bindCardShareButtons(grid);
+      bindAdminDeleteButtons(grid, () => render());
       qsa('[data-photo-id]', grid).forEach((card) => {
         const open = () => lightbox && lightbox.open(card.dataset.photoId, filtered);
         card.addEventListener('click', open);
@@ -901,6 +993,7 @@
       if (counter) counter.textContent = `共 ${filtered.length} 支影音紀錄`;
       grid.innerHTML = filtered.map(videoCardHtml).join('');
       bindCardShareButtons(grid);
+      bindAdminDeleteButtons(grid, () => render());
       qsa('[data-video-id]', grid).forEach((card) => {
         const open = () => player && player.openVideo(card.dataset.videoId);
         card.addEventListener('click', open);
@@ -1249,6 +1342,11 @@
                     <div class="spot-action-group">
                       <button type="button" class="spot-detail-btn" data-open-detail="${escapeHtml(spot.id)}" data-photo-idx="0">完整資訊與 ${photos.length} 張照</button>
                       <button type="button" class="share-trigger" data-share-food="${escapeHtml(spot.id)}">↗ 分享</button>
+                      ${
+                        isAdmin()
+                          ? `<button type="button" class="btn-danger-sm" data-admin-del-kind="food" data-admin-del-id="${escapeHtml(spot.id)}" data-admin-del-title="${escapeHtml(spot.name)}">刪除</button>`
+                          : ''
+                      }
                     </div>
                     <a class="spot-map-link" href="${escapeHtml(spot.googleMapsUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Maps ↗</a>
                   </div>
@@ -1274,6 +1372,7 @@
             shareFoodSpotById(btn.dataset.shareFood);
           });
         });
+        bindAdminDeleteButtons(listWrap, () => render(true));
       }
 
       const activeSpot = spots.find((s) => s.id === selectedId) || spots[0];
@@ -1387,69 +1486,136 @@
       audioEl.volume = volume;
     }
 
-    // Mode B: Built-in Warm Nordic Felt-Piano Ambient Synthesizer (Web Audio API)
+    // Mode B: Lush Icelandic / Scandinavian Felt-Piano + Warm Shimmer Reverb (Web Audio API)
     let ctx = null;
     let masterGain = null;
+    let wetBus = null;
     let stepTimer = null;
     let stepIdx = 0;
 
-    // Calm Scandinavian chord progression (Cmaj7 -> Am9 -> Fmaj7 -> G6)
+    // Serene Nordic chord voicings in D Major / B Minor (Dmaj9 -> Bm9 -> Gmaj9 -> Asus4/A6)
     const progressions = [
-      [261.63, 329.63, 392.0, 493.88, 659.25], // Cmaj7
-      [220.0, 261.63, 329.63, 392.0, 493.88],  // Am9
-      [174.61, 220.0, 261.63, 329.63, 440.0],  // Fmaj7
-      [196.0, 246.94, 293.66, 329.63, 392.0]   // G6
+      { bass: 146.83, pad: [220.0, 277.18, 329.63], melody: [369.99, 440.0, 554.37, 659.25] }, // Dmaj9
+      { bass: 123.47, pad: [185.0, 220.0, 293.66], melody: [329.63, 369.99, 440.0, 493.88] },  // Bm9
+      { bass: 98.0,   pad: [196.0, 246.94, 329.63], melody: [369.99, 440.0, 493.88, 587.33] }, // Gmaj9
+      { bass: 110.0,  pad: [220.0, 293.66, 329.63], melody: [369.99, 329.63, 440.0, 293.66] }  // A6sus4
     ];
 
-    function triggerFeltNote(freq, startTime, duration, level) {
-      if (!ctx || !masterGain) return;
-      const osc = ctx.createOscillator();
-      const harmonic = ctx.createOscillator();
+    function buildReverbBus(audioCtx, dest) {
+      const input = audioCtx.createGain();
+      const dry = audioCtx.createGain();
+      dry.gain.value = 0.72;
+
+      const delayL = audioCtx.createDelay(2.0);
+      const delayR = audioCtx.createDelay(2.0);
+      delayL.delayTime.value = 0.44;
+      delayR.delayTime.value = 0.67;
+
+      const dampL = audioCtx.createBiquadFilter();
+      const dampR = audioCtx.createBiquadFilter();
+      dampL.type = 'lowpass';
+      dampR.type = 'lowpass';
+      dampL.frequency.value = 1150;
+      dampR.frequency.value = 980;
+
+      const fbL = audioCtx.createGain();
+      const fbR = audioCtx.createGain();
+      fbL.gain.value = 0.44;
+      fbR.gain.value = 0.42;
+
+      const wetGain = audioCtx.createGain();
+      wetGain.gain.value = 0.46;
+
+      input.connect(dry);
+      dry.connect(dest);
+
+      input.connect(delayL);
+      delayL.connect(dampL);
+      dampL.connect(wetGain);
+      dampL.connect(fbL);
+      fbL.connect(delayR);
+
+      input.connect(delayR);
+      delayR.connect(dampR);
+      dampR.connect(wetGain);
+      dampR.connect(fbR);
+      fbR.connect(delayL);
+
+      wetGain.connect(dest);
+      return input;
+    }
+
+    function triggerNordicFeltNote(freq, startTime, duration, level) {
+      if (!ctx || !wetBus) return;
+      // Soft slightly-detuned sine pair for warm acoustic felt-piano bloom
+      const oscA = ctx.createOscillator();
+      const oscB = ctx.createOscillator();
       const filter = ctx.createBiquadFilter();
       const gain = ctx.createGain();
 
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, startTime);
-      harmonic.type = 'triangle';
-      harmonic.frequency.setValueAtTime(freq * 2, startTime);
+      oscA.type = 'sine';
+      oscB.type = 'sine';
+      oscA.frequency.setValueAtTime(freq, startTime);
+      oscB.frequency.setValueAtTime(freq * 1.0018, startTime);
 
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(920, startTime);
-      filter.frequency.exponentialRampToValueAtTime(340, startTime + duration);
-
-      const hGain = ctx.createGain();
-      hGain.gain.setValueAtTime(0.08, startTime);
+      filter.frequency.setValueAtTime(680, startTime);
+      filter.frequency.exponentialRampToValueAtTime(260, startTime + duration);
 
       gain.gain.setValueAtTime(0.0001, startTime);
-      gain.gain.linearRampToValueAtTime(level, startTime + 0.08);
+      gain.gain.linearRampToValueAtTime(level, startTime + 0.16);
       gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
 
-      osc.connect(filter);
-      harmonic.connect(hGain);
-      hGain.connect(filter);
+      oscA.connect(filter);
+      oscB.connect(filter);
       filter.connect(gain);
-      gain.connect(masterGain);
+      gain.connect(wetBus);
 
-      osc.start(startTime);
-      harmonic.start(startTime);
-      osc.stop(startTime + duration + 0.1);
-      harmonic.stop(startTime + duration + 0.1);
+      oscA.start(startTime);
+      oscB.start(startTime);
+      oscA.stop(startTime + duration + 0.15);
+      oscB.stop(startTime + duration + 0.15);
+    }
+
+    function triggerWarmPad(freqs, startTime, duration, level) {
+      if (!ctx || !wetBus) return;
+      freqs.forEach((f) => {
+        const osc = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, startTime);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(480, startTime);
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(level, startTime + 2.2);
+        gain.gain.linearRampToValueAtTime(level * 0.75, startTime + duration - 2.0);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(wetBus);
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.2);
+      });
     }
 
     function playAmbientBar() {
       if (!ctx || !isPlaying) return;
-      const now = ctx.currentTime + 0.05;
+      const now = ctx.currentTime + 0.08;
       const chord = progressions[stepIdx % progressions.length];
+      const barParity = stepIdx % 2;
       stepIdx += 1;
 
-      // Warm bass root pad
-      triggerFeltNote(chord[0] / 2, now, 5.2, 0.24);
-      // Gentle arpeggiated Nordic felt-piano notes
-      triggerFeltNote(chord[1], now + 0.25, 3.6, 0.16);
-      triggerFeltNote(chord[2], now + 1.15, 3.4, 0.15);
-      triggerFeltNote(chord[3], now + 2.15, 3.5, 0.14);
-      triggerFeltNote(chord[4], now + 3.2, 3.2, 0.11);
-      triggerFeltNote(chord[2], now + 4.1, 2.4, 0.1);
+      // Deep calm Nordic air pad & soft bass
+      triggerWarmPad([chord.bass, ...chord.pad], now, 7.6, 0.055);
+
+      // Sparse, unhurried felt-piano raindrops with generous breathing space
+      triggerNordicFeltNote(chord.melody[0], now + 0.4, 4.6, 0.12);
+      triggerNordicFeltNote(chord.melody[1], now + 1.9, 4.2, 0.105);
+      triggerNordicFeltNote(chord.melody[barParity === 0 ? 2 : 3], now + 3.6, 4.5, 0.095);
+      triggerNordicFeltNote(chord.melody[barParity === 0 ? 3 : 1], now + 5.4, 3.8, 0.08);
     }
 
     function updateUi(playing, customText) {
@@ -1488,6 +1654,7 @@
         masterGain = ctx.createGain();
         masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
         masterGain.connect(ctx.destination);
+        wetBus = buildReverbBus(ctx, masterGain);
       }
 
       ctx.resume().then(() => {
@@ -1497,10 +1664,10 @@
         }
         isPlaying = true;
         masterGain.gain.cancelScheduledValues(ctx.currentTime);
-        masterGain.gain.linearRampToValueAtTime(Math.max(0.0001, volume * 0.65), ctx.currentTime + 0.8);
+        masterGain.gain.linearRampToValueAtTime(Math.max(0.0001, volume * 0.72), ctx.currentTime + 1.1);
         playAmbientBar();
         clearInterval(stepTimer);
-        stepTimer = setInterval(playAmbientBar, 5200);
+        stepTimer = setInterval(playAmbientBar, 7200);
         updateUi(true);
         if (persist) {
           try {
@@ -1577,10 +1744,423 @@
     }
   }
 
+  /* ---------- Page: Admin Console (admin.html) ---------- */
+  function initAdminPage() {
+    if (!admin) return;
+
+    const loginCard = qs('#adminLoginCard');
+    const dashboard = qs('#adminDashboard');
+    const statusBadge = qs('#adminStatusBadge');
+    const welcomeText = qs('#adminWelcomeText');
+    const loginForm = qs('#adminLoginForm');
+    const tokenInput = qs('#adminTokenInput');
+    const rememberCheck = qs('#adminRememberCheck');
+    const loginBtn = qs('#adminLoginBtn');
+    const loginMsg = qs('#adminLoginMsg');
+    const logoutBtn = qs('#adminLogoutBtn');
+
+    function setMsg(el, text, isError = false) {
+      if (!el) return;
+      el.textContent = text;
+      el.classList.toggle('error', isError);
+    }
+
+    function refreshAlbumOptions() {
+      const select = qs('#photoAlbumSelect');
+      if (!select) return;
+      const albums = Array.isArray(data.albums) ? data.albums.filter((a) => a.category !== '全部') : [];
+      select.innerHTML = albums
+        .map((a) => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.title)}</option>`)
+        .join('');
+    }
+
+    function renderAdminLists() {
+      refreshAlbumOptions();
+
+      const photosList = qs('#adminPhotosList');
+      if (photosList) {
+        photosList.innerHTML = data.photos
+          .map(
+            (p) => `
+            <div class="admin-item-row">
+              <div class="admin-item-left">
+                <img class="admin-item-thumb" src="${escapeHtml(p.src)}" alt="${escapeHtml(p.title)}" />
+                <div>
+                  <div class="admin-item-title">${escapeHtml(p.title)}</div>
+                  <div class="admin-item-meta">${escapeHtml(p.category)} · ${escapeHtml(p.location)} · ${escapeHtml(p.date)}</div>
+                </div>
+              </div>
+              <button type="button" class="btn-danger-sm" data-admin-del-kind="photo" data-admin-del-id="${escapeHtml(p.id)}" data-admin-del-title="${escapeHtml(p.title)}">刪除照片</button>
+            </div>
+          `
+          )
+          .join('');
+        bindAdminDeleteButtons(photosList, renderAdminLists);
+      }
+
+      const videosList = qs('#adminVideosList');
+      if (videosList) {
+        videosList.innerHTML = data.videos
+          .map(
+            (v) => `
+            <div class="admin-item-row">
+              <div class="admin-item-left">
+                <img class="admin-item-thumb" src="${escapeHtml(v.thumbnail)}" alt="${escapeHtml(v.title)}" />
+                <div>
+                  <div class="admin-item-title">${escapeHtml(v.title)}</div>
+                  <div class="admin-item-meta">${escapeHtml(v.category)} · ${escapeHtml(v.location)} · ${escapeHtml(v.youtubeId || '範例')}</div>
+                </div>
+              </div>
+              <button type="button" class="btn-danger-sm" data-admin-del-kind="video" data-admin-del-id="${escapeHtml(v.id)}" data-admin-del-title="${escapeHtml(v.title)}">刪除影片</button>
+            </div>
+          `
+          )
+          .join('');
+        bindAdminDeleteButtons(videosList, renderAdminLists);
+      }
+
+      const foodList = qs('#adminFoodList');
+      if (foodList) {
+        foodList.innerHTML = data.foodSpots
+          .map(
+            (s) => `
+            <div class="admin-item-row">
+              <div class="admin-item-left">
+                <img class="admin-item-thumb" src="${escapeHtml(s.photo)}" alt="${escapeHtml(s.name)}" />
+                <div>
+                  <div class="admin-item-title">${escapeHtml(s.name)}</div>
+                  <div class="admin-item-meta">${escapeHtml(s.city)} ${escapeHtml(s.area)} · ${escapeHtml(s.category)} · ★ ${s.rating.toFixed(1)}</div>
+                </div>
+              </div>
+              <button type="button" class="btn-danger-sm" data-admin-del-kind="food" data-admin-del-id="${escapeHtml(s.id)}" data-admin-del-title="${escapeHtml(s.name)}">刪除店家</button>
+            </div>
+          `
+          )
+          .join('');
+        bindAdminDeleteButtons(foodList, renderAdminLists);
+      }
+
+      const postsList = qs('#adminPostsList');
+      if (postsList) {
+        postsList.innerHTML = data.posts
+          .map(
+            (p) => `
+            <div class="admin-item-row">
+              <div class="admin-item-left">
+                <img class="admin-item-thumb" src="${escapeHtml(p.cover)}" alt="${escapeHtml(p.title)}" />
+                <div>
+                  <div class="admin-item-title">${escapeHtml(p.title)}</div>
+                  <div class="admin-item-meta">${escapeHtml(p.category)} · ${escapeHtml(p.date)}</div>
+                </div>
+              </div>
+              <button type="button" class="btn-danger-sm" data-admin-del-kind="post" data-admin-del-id="${escapeHtml(p.id)}" data-admin-del-title="${escapeHtml(p.title)}">刪除隨筆</button>
+            </div>
+          `
+          )
+          .join('');
+        bindAdminDeleteButtons(postsList, renderAdminLists);
+      }
+    }
+
+    function updateAuthView() {
+      const loggedIn = isAdmin();
+      if (loginCard) loginCard.classList.toggle('hidden', loggedIn);
+      if (dashboard) dashboard.classList.toggle('hidden', !loggedIn);
+      if (statusBadge) {
+        statusBadge.textContent = loggedIn
+          ? `管理者已登入：${admin.getSavedUser() || 'Chris Lin'}`
+          : '未登入（唯讀狀態）';
+      }
+      if (loggedIn) {
+        if (welcomeText) welcomeText.textContent = `已驗證管理者：${admin.getSavedUser() || 'enzo-chrislin'}`;
+        renderAdminLists();
+      }
+    }
+
+    if (loginForm) {
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const rawToken = tokenInput ? tokenInput.value.trim() : '';
+        if (!rawToken) return;
+        loginBtn.disabled = true;
+        setMsg(loginMsg, '正在向 GitHub 驗證管理者權限…');
+        try {
+          const user = await admin.verifyAdminToken(rawToken);
+          admin.saveSession(rawToken, user.login, Boolean(rememberCheck && rememberCheck.checked));
+          if (tokenInput) tokenInput.value = '';
+          setMsg(loginMsg, '');
+          updateAuthView();
+          showToast(`✓ 歡迎回來，${user.login}`);
+        } catch (err) {
+          setMsg(loginMsg, `驗證失敗：${err.message}`, true);
+        } finally {
+          loginBtn.disabled = false;
+        }
+      });
+    }
+
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', () => {
+        admin.clearSession();
+        updateAuthView();
+        showToast('已登出管理模式');
+      });
+    }
+
+    // Tabs
+    const tabBar = qs('#adminTabBar');
+    if (tabBar) {
+      qsa('[data-tab]', tabBar).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          qsa('[data-tab]', tabBar).forEach((b) => b.classList.toggle('active', b === btn));
+          qsa('.admin-panel').forEach((p) => p.classList.toggle('hidden', p.id !== `panel-${target}`));
+        });
+      });
+    }
+
+    // Form 1: Add Photo
+    const addPhotoForm = qs('#addPhotoForm');
+    if (addPhotoForm) {
+      addPhotoForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const file = qs('#photoFileInput').files[0];
+        const title = qs('#photoTitleInput').value.trim();
+        const selectedAlbumId = qs('#photoAlbumSelect').value;
+        const newAlbumName = qs('#photoNewAlbumInput').value.trim();
+        const location = qs('#photoLocationInput').value.trim() || '日常紀錄';
+        const date = qs('#photoDateInput').value.trim() || new Date().toISOString().slice(0, 10).replace(/-/g, '.');
+        const caption = qs('#photoCaptionInput').value.trim() || title;
+        const msg = qs('#addPhotoMsg');
+        const btn = qs('#addPhotoBtn');
+        if (!file || !title) return;
+
+        btn.disabled = true;
+        setMsg(msg, '正在上傳照片至 GitHub…');
+        try {
+          const filename = admin.sanitizeFilename(file.name);
+          const targetPath = `assets/images/uploads/${filename}`;
+          await admin.uploadImageToGitHub(file, targetPath, `Upload photo: ${title}`);
+
+          let category = '生活光影';
+          let albumId = selectedAlbumId;
+
+          if (newAlbumName) {
+            albumId = `album-${Date.now().toString(36)}`;
+            category = newAlbumName;
+            data.albums.unshift({
+              id: albumId,
+              title: newAlbumName,
+              category: newAlbumName,
+              date: date.slice(0, 4),
+              location: location,
+              cover: targetPath,
+              description: caption
+            });
+          } else {
+            const matched = data.albums.find((a) => a.id === selectedAlbumId);
+            if (matched) category = matched.category;
+          }
+
+          data.photos.unshift({
+            id: `ph-${Date.now().toString(36)}`,
+            title,
+            category,
+            albumId,
+            src: targetPath,
+            location,
+            date,
+            camera: 'Chris Lin',
+            caption
+          });
+
+          setMsg(msg, '正在同步相簿資料…');
+          await admin.saveDataToGitHub(data, `Admin add photo: ${title}`);
+          addPhotoForm.reset();
+          renderAdminLists();
+          setMsg(msg, '✓ 照片已上傳並同步至 GitHub（約 1 分鐘生效）');
+        } catch (err) {
+          setMsg(msg, `新增失敗：${err.message}`, true);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    }
+
+    // Form 2: Add Video
+    const addVideoForm = qs('#addVideoForm');
+    if (addVideoForm) {
+      addVideoForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const ytId = admin.extractYouTubeId(qs('#videoUrlInput').value);
+        const title = qs('#videoTitleInput').value.trim();
+        const category = qs('#videoCatInput').value.trim() || '親子日常';
+        const location = qs('#videoLocInput').value.trim() || '微風中的麵波豆';
+        const description = qs('#videoDescInput').value.trim() || title;
+        const msg = qs('#addVideoMsg');
+        const btn = qs('#addVideoBtn');
+        if (!ytId) {
+          setMsg(msg, '無法辨識 YouTube 影片網址或 ID，請確認格式', true);
+          return;
+        }
+
+        btn.disabled = true;
+        setMsg(msg, '正在新增並推送至 GitHub…');
+        try {
+          data.videos.unshift({
+            id: `vid-${Date.now().toString(36)}`,
+            title,
+            category,
+            duration: 'YouTube',
+            date: new Date().toISOString().slice(0, 7).replace('-', '.'),
+            location,
+            thumbnail: `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`,
+            description,
+            youtubeId: ytId,
+            videoUrl: ''
+          });
+          await admin.saveDataToGitHub(data, `Admin add video: ${title}`);
+          addVideoForm.reset();
+          renderAdminLists();
+          setMsg(msg, '✓ 影片已新增並同步至 GitHub（約 1 分鐘生效）');
+        } catch (err) {
+          setMsg(msg, `新增失敗：${err.message}`, true);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    }
+
+    // Form 3: Add Food Spot
+    const addFoodForm = qs('#addFoodForm');
+    if (addFoodForm) {
+      addFoodForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = qs('#foodNameInput').value.trim();
+        const category = qs('#foodCatInput').value;
+        const city = qs('#foodCityInput').value.trim();
+        const area = qs('#foodAreaInput').value.trim() || city;
+        const coordParts = qs('#foodCoordInput').value.split(/[,，\s]+/).filter(Boolean);
+        const lat = parseFloat(coordParts[0]);
+        const lng = parseFloat(coordParts[1]);
+        const mapsUrl = qs('#foodMapsUrlInput').value.trim();
+        const address = qs('#foodAddressInput').value.trim() || `${city}${area}`;
+        const hours = qs('#foodHoursInput').value.trim() || '依現場公告為準';
+        const mustOrder = qs('#foodMustOrderInput').value.trim() || '招牌推薦餐點';
+        const note = qs('#foodNoteInput').value.trim();
+        const files = Array.from(qs('#foodPhotoInput').files || []).slice(0, 3);
+        const msg = qs('#addFoodMsg');
+        const btn = qs('#addFoodBtn');
+
+        if (Number.isNaN(lat) || Number.isNaN(lng)) {
+          setMsg(msg, '座標格式不正確，請輸入如：25.07667, 121.57630', true);
+          return;
+        }
+
+        btn.disabled = true;
+        setMsg(msg, files.length ? '正在上傳餐點照片…' : '正在新增店家…');
+        try {
+          const uploadedPhotos = [];
+          for (const f of files) {
+            const path = `assets/images/uploads/${admin.sanitizeFilename(f.name)}`;
+            await admin.uploadImageToGitHub(f, path, `Upload food photo for ${name}`);
+            uploadedPhotos.push({ src: path, caption: name });
+          }
+
+          const mainPhoto = uploadedPhotos[0] ? uploadedPhotos[0].src : 'assets/images/food-cozy-diner.jpg';
+          const photoList =
+            uploadedPhotos.length >= 3
+              ? uploadedPhotos
+              : [
+                  ...uploadedPhotos,
+                  { src: mainPhoto, caption: name },
+                  { src: 'assets/images/food-cozy-diner.jpg', caption: '用餐空間與日常氛圍' }
+                ].slice(0, 3);
+
+          data.foodSpots.unshift({
+            id: `spot-${Date.now().toString(36)}`,
+            name,
+            category,
+            city,
+            area,
+            rating: 4.8,
+            price: '$ · 推薦好店',
+            hours,
+            transport: `${city} · ${area}`,
+            highlights: [category, city, 'Chris 推薦'],
+            lat,
+            lng,
+            address,
+            mustOrder,
+            note,
+            visitedDate: new Date().toISOString().slice(0, 7).replace('-', '.'),
+            photo: mainPhoto,
+            photos: photoList,
+            googleMapsUrl: mapsUrl || `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`
+          });
+
+          setMsg(msg, '正在同步美食地圖至 GitHub…');
+          await admin.saveDataToGitHub(data, `Admin add food spot: ${name}`);
+          addFoodForm.reset();
+          renderAdminLists();
+          setMsg(msg, '✓ 店家已新增並同步至 GitHub（約 1 分鐘生效）');
+        } catch (err) {
+          setMsg(msg, `新增失敗：${err.message}`, true);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    }
+
+    // Form 4: Add Journal Post
+    const addPostForm = qs('#addPostForm');
+    if (addPostForm) {
+      addPostForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const title = qs('#postTitleInput').value.trim();
+        const category = qs('#postCatInput').value.trim() || '生活節奏';
+        const excerpt = qs('#postExcerptInput').value.trim();
+        const paragraphs = qs('#postContentInput')
+          .value.split(/\n+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const msg = qs('#addPostMsg');
+        const btn = qs('#addPostBtn');
+        if (!title || !paragraphs.length) return;
+
+        btn.disabled = true;
+        setMsg(msg, '正在發布隨筆至 GitHub…');
+        try {
+          data.posts.unshift({
+            id: `post-${Date.now().toString(36)}`,
+            title,
+            category,
+            date: new Date().toISOString().slice(0, 10).replace(/-/g, '.'),
+            readTime: `${Math.max(2, Math.ceil(paragraphs.join('').length / 220))} 分鐘閱讀`,
+            cover: 'assets/images/hero-lifestyle.jpg',
+            excerpt,
+            content: paragraphs
+          });
+          await admin.saveDataToGitHub(data, `Admin add post: ${title}`);
+          addPostForm.reset();
+          renderAdminLists();
+          setMsg(msg, '✓ 隨筆已發布並同步至 GitHub（約 1 分鐘生效）');
+        } catch (err) {
+          setMsg(msg, `發布失敗：${err.message}`, true);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    }
+
+    updateAuthView();
+  }
+
   /* ---------- Boot ---------- */
   initTheme();
   initMobileMenu();
   initBgmPlayer();
+  initAdminFloatingRibbon();
 
   if (page === 'home') initHome();
   if (page === 'journal') initJournal();
@@ -1588,6 +2168,7 @@
   if (page === 'videos') initVideos();
   if (page === 'food-map') initFoodMap();
   if (page === 'about') initAbout();
+  if (page === 'admin') initAdminPage();
 
   initReveal();
 })();
