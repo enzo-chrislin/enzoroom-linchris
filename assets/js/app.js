@@ -54,6 +54,286 @@
         );
       });
     });
+    qsa('[data-admin-edit-id]', root).forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openAdminEditModal(btn.dataset.adminEditKind, btn.dataset.adminEditId, onDone);
+      });
+    });
+  }
+
+  let adminEditModalEl = null;
+  function ensureAdminEditModal() {
+    if (adminEditModalEl) return adminEditModalEl;
+    adminEditModalEl = document.createElement('div');
+    adminEditModalEl.id = 'adminEditModal';
+    adminEditModalEl.className = 'modal-backdrop';
+    adminEditModalEl.setAttribute('aria-hidden', 'true');
+    adminEditModalEl.setAttribute('role', 'dialog');
+    adminEditModalEl.setAttribute('aria-modal', 'true');
+    adminEditModalEl.setAttribute('aria-label', '編輯內容');
+    adminEditModalEl.innerHTML = `
+      <div class="modal-dialog admin-edit-dialog">
+        <button type="button" class="modal-close" aria-label="關閉">✕</button>
+        <span class="eyebrow" style="margin-bottom:6px;">ADMIN EDIT</span>
+        <h3 id="adminEditHeading" style="margin:0 0 18px;font-family:var(--font-serif);font-size:1.5rem;">編輯內容</h3>
+        <form id="adminEditForm" class="admin-form-grid"></form>
+      </div>
+    `;
+    document.body.appendChild(adminEditModalEl);
+    bindModalClose(adminEditModalEl);
+    return adminEditModalEl;
+  }
+
+  function closeAdminEditModal() {
+    if (!adminEditModalEl) return;
+    adminEditModalEl.classList.remove('open');
+    adminEditModalEl.setAttribute('aria-hidden', 'true');
+    if (!qs('.modal-backdrop.open')) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  function openAdminEditModal(kind, id, onDone) {
+    if (!isAdmin()) {
+      showToast('僅限管理者登入後編輯');
+      return;
+    }
+    const mapKey = { photo: 'photos', video: 'videos', food: 'foodSpots', post: 'posts' }[kind];
+    if (!mapKey || !Array.isArray(data[mapKey])) return;
+    const item = data[mapKey].find((x) => x.id === id);
+    if (!item) return;
+
+    const modal = ensureAdminEditModal();
+    const heading = qs('#adminEditHeading', modal);
+    const form = qs('#adminEditForm', modal);
+
+    if (kind === 'photo') {
+      const albums = Array.isArray(data.albums) ? data.albums.filter((a) => a.category !== '全部') : [];
+      const albumOptions = albums
+        .map(
+          (a) =>
+            `<option value="${escapeHtml(a.category)}" ${a.category === item.category ? 'selected' : ''}>${escapeHtml(a.title)}</option>`
+        )
+        .join('');
+      const hasCustomCat = !albums.some((a) => a.category === item.category);
+      heading.textContent = '編輯照片資訊與內文';
+      form.innerHTML = `
+        <div class="form-row form-row-full">
+          <label for="editTitle">照片標題 *</label>
+          <input type="text" id="editTitle" class="admin-input" value="${escapeHtml(item.title)}" required />
+        </div>
+        <div class="form-row">
+          <label for="editCategory">相簿 / 分類</label>
+          <select id="editCategory" class="admin-input">
+            ${albumOptions}
+            ${hasCustomCat ? `<option value="${escapeHtml(item.category)}" selected>${escapeHtml(item.category)}</option>` : ''}
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="editDate">拍攝日期</label>
+          <input type="text" id="editDate" class="admin-input" value="${escapeHtml(item.date)}" />
+        </div>
+        <div class="form-row">
+          <label for="editLocation">拍攝地點</label>
+          <input type="text" id="editLocation" class="admin-input" value="${escapeHtml(item.location)}" />
+        </div>
+        <div class="form-row">
+          <label for="editCamera">相機 / 參數</label>
+          <input type="text" id="editCamera" class="admin-input" value="${escapeHtml(item.camera || '')}" />
+        </div>
+        <div class="form-row form-row-full">
+          <label for="editCaption">照片內文 / 說明 *</label>
+          <textarea id="editCaption" class="admin-input" rows="4" required>${escapeHtml(item.caption)}</textarea>
+        </div>
+        <div class="form-row-full modal-meta-actions">
+          <button type="submit" class="btn btn-primary" id="adminEditSaveBtn">儲存變更並同步至 GitHub</button>
+          <span class="admin-feedback" id="adminEditMsg"></span>
+        </div>
+      `;
+    } else if (kind === 'video') {
+      heading.textContent = '編輯影片資訊與內文';
+      form.innerHTML = `
+        <div class="form-row form-row-full">
+          <label for="editTitle">影片標題 *</label>
+          <input type="text" id="editTitle" class="admin-input" value="${escapeHtml(item.title)}" required />
+        </div>
+        <div class="form-row">
+          <label for="editCategory">分類</label>
+          <input type="text" id="editCategory" class="admin-input" value="${escapeHtml(item.category)}" />
+        </div>
+        <div class="form-row">
+          <label for="editLocation">頻道 / 地點</label>
+          <input type="text" id="editLocation" class="admin-input" value="${escapeHtml(item.location)}" />
+        </div>
+        <div class="form-row">
+          <label for="editDate">日期</label>
+          <input type="text" id="editDate" class="admin-input" value="${escapeHtml(item.date)}" />
+        </div>
+        <div class="form-row">
+          <label for="editYtUrl">YouTube 網址或 ID</label>
+          <input type="text" id="editYtUrl" class="admin-input" value="${escapeHtml(item.youtubeId || '')}" placeholder="貼上網址或 11 碼 ID" />
+        </div>
+        <div class="form-row form-row-full">
+          <label for="editDesc">影片內文 / 簡介 *</label>
+          <textarea id="editDesc" class="admin-input" rows="4" required>${escapeHtml(item.description)}</textarea>
+        </div>
+        <div class="form-row-full modal-meta-actions">
+          <button type="submit" class="btn btn-primary" id="adminEditSaveBtn">儲存變更並同步至 GitHub</button>
+          <span class="admin-feedback" id="adminEditMsg"></span>
+        </div>
+      `;
+    } else if (kind === 'food') {
+      heading.textContent = '編輯美食店家資訊';
+      form.innerHTML = `
+        <div class="form-row">
+          <label for="editName">店家名稱 *</label>
+          <input type="text" id="editName" class="admin-input" value="${escapeHtml(item.name)}" required />
+        </div>
+        <div class="form-row">
+          <label for="editCategory">料理分類</label>
+          <input type="text" id="editCategory" class="admin-input" value="${escapeHtml(item.category)}" />
+        </div>
+        <div class="form-row">
+          <label for="editCity">城市</label>
+          <input type="text" id="editCity" class="admin-input" value="${escapeHtml(item.city)}" />
+        </div>
+        <div class="form-row">
+          <label for="editArea">區域</label>
+          <input type="text" id="editArea" class="admin-input" value="${escapeHtml(item.area)}" />
+        </div>
+        <div class="form-row">
+          <label for="editPrice">價位</label>
+          <input type="text" id="editPrice" class="admin-input" value="${escapeHtml(item.price || '')}" />
+        </div>
+        <div class="form-row">
+          <label for="editHours">營業時間</label>
+          <input type="text" id="editHours" class="admin-input" value="${escapeHtml(item.hours || '')}" />
+        </div>
+        <div class="form-row form-row-full">
+          <label for="editAddress">完整地址</label>
+          <input type="text" id="editAddress" class="admin-input" value="${escapeHtml(item.address || '')}" />
+        </div>
+        <div class="form-row form-row-full">
+          <label for="editMustOrder">必點推薦</label>
+          <input type="text" id="editMustOrder" class="admin-input" value="${escapeHtml(item.mustOrder || '')}" />
+        </div>
+        <div class="form-row form-row-full">
+          <label for="editNote">個人食記心得 *</label>
+          <textarea id="editNote" class="admin-input" rows="3" required>${escapeHtml(item.note)}</textarea>
+        </div>
+        <div class="form-row form-row-full">
+          <label for="editTips">造訪小撇步</label>
+          <textarea id="editTips" class="admin-input" rows="2">${escapeHtml(item.tips || '')}</textarea>
+        </div>
+        <div class="form-row-full modal-meta-actions">
+          <button type="submit" class="btn btn-primary" id="adminEditSaveBtn">儲存變更並同步至 GitHub</button>
+          <span class="admin-feedback" id="adminEditMsg"></span>
+        </div>
+      `;
+    } else if (kind === 'post') {
+      heading.textContent = '編輯生活隨筆';
+      form.innerHTML = `
+        <div class="form-row">
+          <label for="editTitle">文章標題 *</label>
+          <input type="text" id="editTitle" class="admin-input" value="${escapeHtml(item.title)}" required />
+        </div>
+        <div class="form-row">
+          <label for="editCategory">文章分類</label>
+          <input type="text" id="editCategory" class="admin-input" value="${escapeHtml(item.category)}" />
+        </div>
+        <div class="form-row form-row-full">
+          <label for="editExcerpt">摘要 *</label>
+          <input type="text" id="editExcerpt" class="admin-input" value="${escapeHtml(item.excerpt)}" required />
+        </div>
+        <div class="form-row form-row-full">
+          <label for="editContent">文章內文（換行分段）*</label>
+          <textarea id="editContent" class="admin-input" rows="6" required>${escapeHtml((item.content || []).join('\n\n'))}</textarea>
+        </div>
+        <div class="form-row-full modal-meta-actions">
+          <button type="submit" class="btn btn-primary" id="adminEditSaveBtn">儲存變更並同步至 GitHub</button>
+          <span class="admin-feedback" id="adminEditMsg"></span>
+        </div>
+      `;
+    }
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const saveBtn = qs('#adminEditSaveBtn', form);
+      const msgEl = qs('#adminEditMsg', form);
+      const snapshot = JSON.parse(JSON.stringify(item));
+
+      if (kind === 'photo') {
+        item.title = qs('#editTitle', form).value.trim() || item.title;
+        item.category = qs('#editCategory', form).value.trim() || item.category;
+        const matchedAlbum = (data.albums || []).find((a) => a.category === item.category);
+        if (matchedAlbum) item.albumId = matchedAlbum.id;
+        item.date = qs('#editDate', form).value.trim() || item.date;
+        item.location = qs('#editLocation', form).value.trim() || item.location;
+        item.camera = qs('#editCamera', form).value.trim();
+        item.caption = qs('#editCaption', form).value.trim();
+      } else if (kind === 'video') {
+        item.title = qs('#editTitle', form).value.trim() || item.title;
+        item.category = qs('#editCategory', form).value.trim() || item.category;
+        item.location = qs('#editLocation', form).value.trim() || item.location;
+        item.date = qs('#editDate', form).value.trim() || item.date;
+        const rawYt = qs('#editYtUrl', form).value.trim();
+        if (rawYt) {
+          const parsedId = admin.extractYouTubeId(rawYt);
+          if (parsedId) {
+            item.youtubeId = parsedId;
+            item.thumbnail = `https://i.ytimg.com/vi/${parsedId}/hqdefault.jpg`;
+          }
+        }
+        item.description = qs('#editDesc', form).value.trim();
+      } else if (kind === 'food') {
+        item.name = qs('#editName', form).value.trim() || item.name;
+        item.category = qs('#editCategory', form).value.trim() || item.category;
+        item.city = qs('#editCity', form).value.trim() || item.city;
+        item.area = qs('#editArea', form).value.trim() || item.area;
+        item.price = qs('#editPrice', form).value.trim();
+        item.hours = qs('#editHours', form).value.trim();
+        item.address = qs('#editAddress', form).value.trim();
+        item.mustOrder = qs('#editMustOrder', form).value.trim();
+        item.note = qs('#editNote', form).value.trim();
+        item.tips = qs('#editTips', form).value.trim();
+      } else if (kind === 'post') {
+        item.title = qs('#editTitle', form).value.trim() || item.title;
+        item.category = qs('#editCategory', form).value.trim() || item.category;
+        item.excerpt = qs('#editExcerpt', form).value.trim();
+        const paras = qs('#editContent', form)
+          .value.split(/\n+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        if (paras.length) item.content = paras;
+      }
+
+      saveBtn.disabled = true;
+      if (msgEl) {
+        msgEl.classList.remove('error');
+        msgEl.textContent = '正在儲存並同步至 GitHub…';
+      }
+
+      try {
+        const label = item.title || item.name || item.id;
+        await admin.saveDataToGitHub(data, `Admin edit ${kind}: ${label}`);
+        closeAdminEditModal();
+        showToast('✓ 已儲存並同步至 GitHub（約 1 分鐘全站生效）');
+        if (typeof onDone === 'function') onDone();
+      } catch (err) {
+        Object.assign(item, snapshot);
+        if (msgEl) {
+          msgEl.classList.add('error');
+          msgEl.textContent = `儲存失敗：${err.message}`;
+        }
+      } finally {
+        saveBtn.disabled = false;
+      }
+    };
+
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
   }
 
   function initAdminFloatingRibbon() {
@@ -559,7 +839,10 @@
             <span class="read-link">閱讀全文 →</span>
             ${
               !linkToPage && isAdmin()
-                ? `<button type="button" class="btn-danger-sm" data-admin-del-kind="post" data-admin-del-id="${escapeHtml(post.id)}" data-admin-del-title="${escapeHtml(post.title)}">刪除</button>`
+                ? `<div class="spot-action-group">
+                    <button type="button" class="btn-edit-sm" data-admin-edit-kind="post" data-admin-edit-id="${escapeHtml(post.id)}">編輯</button>
+                    <button type="button" class="btn-danger-sm" data-admin-del-kind="post" data-admin-del-id="${escapeHtml(post.id)}" data-admin-del-title="${escapeHtml(post.title)}">刪除</button>
+                  </div>`
                 : ''
             }
           </div>
@@ -585,7 +868,8 @@
               <button type="button" class="share-trigger" data-share-photo="${escapeHtml(photo.id)}" aria-label="分享 ${escapeHtml(photo.title)}">↗ 分享</button>
               ${
                 isAdmin()
-                  ? `<button type="button" class="btn-danger-sm" data-admin-del-kind="photo" data-admin-del-id="${escapeHtml(photo.id)}" data-admin-del-title="${escapeHtml(photo.title)}">刪除</button>`
+                  ? `<button type="button" class="btn-edit-sm" data-admin-edit-kind="photo" data-admin-edit-id="${escapeHtml(photo.id)}">編輯</button>
+                     <button type="button" class="btn-danger-sm" data-admin-del-kind="photo" data-admin-del-id="${escapeHtml(photo.id)}" data-admin-del-title="${escapeHtml(photo.title)}">刪除</button>`
                   : ''
               }
             </div>
@@ -616,7 +900,8 @@
               <button type="button" class="share-trigger" data-share-video="${escapeHtml(video.id)}" aria-label="分享 ${escapeHtml(video.title)}">↗ 分享</button>
               ${
                 isAdmin()
-                  ? `<button type="button" class="btn-danger-sm" data-admin-del-kind="video" data-admin-del-id="${escapeHtml(video.id)}" data-admin-del-title="${escapeHtml(video.title)}">刪除</button>`
+                  ? `<button type="button" class="btn-edit-sm" data-admin-edit-kind="video" data-admin-edit-id="${escapeHtml(video.id)}">編輯</button>
+                     <button type="button" class="btn-danger-sm" data-admin-del-kind="video" data-admin-del-id="${escapeHtml(video.id)}" data-admin-del-title="${escapeHtml(video.title)}">刪除</button>`
                   : ''
               }
             </div>
@@ -1344,7 +1629,8 @@
                       <button type="button" class="share-trigger" data-share-food="${escapeHtml(spot.id)}">↗ 分享</button>
                       ${
                         isAdmin()
-                          ? `<button type="button" class="btn-danger-sm" data-admin-del-kind="food" data-admin-del-id="${escapeHtml(spot.id)}" data-admin-del-title="${escapeHtml(spot.name)}">刪除</button>`
+                          ? `<button type="button" class="btn-edit-sm" data-admin-edit-kind="food" data-admin-edit-id="${escapeHtml(spot.id)}">編輯</button>
+                             <button type="button" class="btn-danger-sm" data-admin-del-kind="food" data-admin-del-id="${escapeHtml(spot.id)}" data-admin-del-title="${escapeHtml(spot.name)}">刪除</button>`
                           : ''
                       }
                     </div>
@@ -1790,7 +2076,10 @@
                   <div class="admin-item-meta">${escapeHtml(p.category)} · ${escapeHtml(p.location)} · ${escapeHtml(p.date)}</div>
                 </div>
               </div>
-              <button type="button" class="btn-danger-sm" data-admin-del-kind="photo" data-admin-del-id="${escapeHtml(p.id)}" data-admin-del-title="${escapeHtml(p.title)}">刪除照片</button>
+              <div class="spot-action-group">
+                <button type="button" class="btn-edit-sm" data-admin-edit-kind="photo" data-admin-edit-id="${escapeHtml(p.id)}">編輯內文</button>
+                <button type="button" class="btn-danger-sm" data-admin-del-kind="photo" data-admin-del-id="${escapeHtml(p.id)}" data-admin-del-title="${escapeHtml(p.title)}">刪除照片</button>
+              </div>
             </div>
           `
           )
@@ -1811,7 +2100,10 @@
                   <div class="admin-item-meta">${escapeHtml(v.category)} · ${escapeHtml(v.location)} · ${escapeHtml(v.youtubeId || '範例')}</div>
                 </div>
               </div>
-              <button type="button" class="btn-danger-sm" data-admin-del-kind="video" data-admin-del-id="${escapeHtml(v.id)}" data-admin-del-title="${escapeHtml(v.title)}">刪除影片</button>
+              <div class="spot-action-group">
+                <button type="button" class="btn-edit-sm" data-admin-edit-kind="video" data-admin-edit-id="${escapeHtml(v.id)}">編輯內文</button>
+                <button type="button" class="btn-danger-sm" data-admin-del-kind="video" data-admin-del-id="${escapeHtml(v.id)}" data-admin-del-title="${escapeHtml(v.title)}">刪除影片</button>
+              </div>
             </div>
           `
           )
@@ -1832,7 +2124,10 @@
                   <div class="admin-item-meta">${escapeHtml(s.city)} ${escapeHtml(s.area)} · ${escapeHtml(s.category)} · ★ ${s.rating.toFixed(1)}</div>
                 </div>
               </div>
-              <button type="button" class="btn-danger-sm" data-admin-del-kind="food" data-admin-del-id="${escapeHtml(s.id)}" data-admin-del-title="${escapeHtml(s.name)}">刪除店家</button>
+              <div class="spot-action-group">
+                <button type="button" class="btn-edit-sm" data-admin-edit-kind="food" data-admin-edit-id="${escapeHtml(s.id)}">編輯資訊</button>
+                <button type="button" class="btn-danger-sm" data-admin-del-kind="food" data-admin-del-id="${escapeHtml(s.id)}" data-admin-del-title="${escapeHtml(s.name)}">刪除店家</button>
+              </div>
             </div>
           `
           )
@@ -1853,7 +2148,10 @@
                   <div class="admin-item-meta">${escapeHtml(p.category)} · ${escapeHtml(p.date)}</div>
                 </div>
               </div>
-              <button type="button" class="btn-danger-sm" data-admin-del-kind="post" data-admin-del-id="${escapeHtml(p.id)}" data-admin-del-title="${escapeHtml(p.title)}">刪除隨筆</button>
+              <div class="spot-action-group">
+                <button type="button" class="btn-edit-sm" data-admin-edit-kind="post" data-admin-edit-id="${escapeHtml(p.id)}">編輯隨筆</button>
+                <button type="button" class="btn-danger-sm" data-admin-del-kind="post" data-admin-del-id="${escapeHtml(p.id)}" data-admin-del-title="${escapeHtml(p.title)}">刪除隨筆</button>
+              </div>
             </div>
           `
           )
