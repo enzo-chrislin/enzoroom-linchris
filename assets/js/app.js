@@ -331,6 +331,18 @@
     });
   }
 
+  function shareFoodSpotById(spotId) {
+    const spot = data.foodSpots.find((s) => s.id === spotId);
+    if (!spot) return;
+    openShareSheet({
+      typeLabel: `FOOD MAP · ${spot.city} ${spot.area}`,
+      title: spot.name,
+      description: `${spot.mustOrder}｜${spot.note}`,
+      thumb: spot.photo,
+      url: buildShareUrl(`food-map.html#${spot.id}`)
+    });
+  }
+
   /* ---------- Photo Lightbox ---------- */
   function createPhotoLightbox() {
     const modal = qs('#lightboxModal');
@@ -1058,6 +1070,130 @@
       if (shouldFit) fitAllMarkers(spots);
     }
 
+    function getSpotPhotos(spot) {
+      if (Array.isArray(spot.photos) && spot.photos.length) {
+        return spot.photos.map((item) =>
+          typeof item === 'string' ? { src: item, caption: spot.name } : item
+        );
+      }
+      return [{ src: spot.photo, caption: spot.name }];
+    }
+
+    // Rich Food Detail Modal Controller
+    const detailModal = qs('#foodDetailModal');
+    let detailSpot = null;
+    let detailPhotoIdx = 0;
+
+    if (detailModal) {
+      bindModalClose(detailModal);
+      const prevBtn = qs('#foodGalleryPrev', detailModal);
+      const nextBtn = qs('#foodGalleryNext', detailModal);
+      if (prevBtn) prevBtn.addEventListener('click', () => stepDetailPhoto(-1));
+      if (nextBtn) nextBtn.addEventListener('click', () => stepDetailPhoto(1));
+      document.addEventListener('keydown', (e) => {
+        if (!detailModal.classList.contains('open')) return;
+        if (e.key === 'ArrowLeft') stepDetailPhoto(-1);
+        if (e.key === 'ArrowRight') stepDetailPhoto(1);
+      });
+    }
+
+    function renderDetailGallery() {
+      if (!detailModal || !detailSpot) return;
+      const photos = getSpotPhotos(detailSpot);
+      const current = photos[detailPhotoIdx] || photos[0];
+      const mainImg = qs('#foodDetailMainImg', detailModal);
+      const captionEl = qs('#foodDetailCaption', detailModal);
+      const thumbsEl = qs('#foodDetailThumbs', detailModal);
+
+      if (mainImg) {
+        mainImg.src = current.src;
+        mainImg.alt = current.caption || detailSpot.name;
+      }
+      if (captionEl) {
+        captionEl.textContent = `${detailPhotoIdx + 1} / ${photos.length} · ${current.caption || detailSpot.name}`;
+      }
+      if (thumbsEl) {
+        thumbsEl.innerHTML = photos
+          .map(
+            (p, idx) => `
+            <button type="button" class="food-detail-thumb ${idx === detailPhotoIdx ? 'active' : ''}" data-thumb-idx="${idx}" aria-label="切換第 ${idx + 1} 張照片">
+              <img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.caption || detailSpot.name)}" />
+            </button>
+          `
+          )
+          .join('');
+        qsa('[data-thumb-idx]', thumbsEl).forEach((btn) => {
+          btn.addEventListener('click', () => {
+            detailPhotoIdx = Number(btn.dataset.thumbIdx);
+            renderDetailGallery();
+          });
+        });
+      }
+    }
+
+    function stepDetailPhoto(delta) {
+      if (!detailSpot) return;
+      const photos = getSpotPhotos(detailSpot);
+      detailPhotoIdx = (detailPhotoIdx + delta + photos.length) % photos.length;
+      renderDetailGallery();
+    }
+
+    function openFoodDetail(spotId, startIdx = 0) {
+      const spot = data.foodSpots.find((s) => s.id === spotId);
+      if (!spot || !detailModal) return;
+      detailSpot = spot;
+      detailPhotoIdx = startIdx;
+      renderDetailGallery();
+
+      const body = qs('#foodDetailBody', detailModal);
+      const highlightsHtml = Array.isArray(spot.highlights)
+        ? `<div class="spot-highlights">${spot.highlights
+            .map((h) => `<span class="spot-highlight-chip">✦ ${escapeHtml(h)}</span>`)
+            .join('')}</div>`
+        : '';
+
+      body.innerHTML = `
+        <div class="spot-header" style="margin-bottom:8px;">
+          <div>
+            <span class="eyebrow" style="margin-bottom:6px;">${escapeHtml(spot.city)} · ${escapeHtml(spot.area)}</span>
+            <h3 style="margin:0;font-family:var(--font-serif);font-size:1.65rem;">${escapeHtml(spot.name)}</h3>
+          </div>
+          <span class="spot-rating" style="font-size:1rem;">★ ${spot.rating.toFixed(1)}</span>
+        </div>
+        <div class="spot-tags" style="margin-bottom:14px;">
+          <span class="spot-tag spot-tag-accent">${escapeHtml(spot.category)}</span>
+          <span class="spot-tag">${escapeHtml(spot.price)}</span>
+          <span class="spot-tag">造訪：${escapeHtml(spot.visitedDate)}</span>
+        </div>
+        ${highlightsHtml}
+        <p style="margin:0 0 12px;color:var(--ink-secondary);font-size:0.95rem;line-height:1.85;">${escapeHtml(spot.note)}</p>
+        ${
+          spot.tips
+            ? `<div class="food-tip-box"><strong>小撇步：</strong>${escapeHtml(spot.tips)}</div>`
+            : ''
+        }
+        <div class="food-detail-info-grid">
+          <div class="food-info-box"><span>地址 Address</span><strong>${escapeHtml(spot.address || '詳見 Google Maps')}</strong></div>
+          <div class="food-info-box"><span>營業時間 Hours</span><strong>${escapeHtml(spot.hours || '依現場公告為準')}</strong></div>
+          <div class="food-info-box"><span>必點推薦 Must Order</span><strong>${escapeHtml(spot.mustOrder)}</strong></div>
+          <div class="food-info-box"><span>交通與停車 Access</span><strong>${escapeHtml(spot.transport || '點擊下方導航查看路線')}</strong></div>
+        </div>
+        <div class="modal-meta-actions">
+          <a class="btn btn-primary" href="${escapeHtml(spot.googleMapsUrl)}" target="_blank" rel="noopener">開啟 Google Maps 導航 ↗</a>
+          <button type="button" class="btn btn-ghost" id="foodDetailShareBtn">↗ 分享這家店</button>
+        </div>
+      `;
+
+      const shareBtn = qs('#foodDetailShareBtn', body);
+      if (shareBtn) {
+        shareBtn.addEventListener('click', () => shareFoodSpotById(spot.id));
+      }
+
+      detailModal.classList.add('open');
+      detailModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
     function render(shouldFit = true) {
       const spots = getFiltered();
       if (counter) counter.textContent = `收錄 ${spots.length} 間私藏好店`;
@@ -1070,35 +1206,73 @@
         listWrap.innerHTML = `<div class="empty-state">這個分類目前還沒有收錄店家。</div>`;
       } else {
         listWrap.innerHTML = spots
-          .map(
-            (spot) => `
-            <article class="spot-card ${spot.id === selectedId ? 'active' : ''}" data-spot-id="${escapeHtml(spot.id)}">
-              <div class="spot-thumb">
-                <img src="${escapeHtml(spot.photo)}" alt="${escapeHtml(spot.name)}" loading="lazy" />
-              </div>
-              <div>
-                <div class="spot-header">
-                  <h3 class="spot-name">${escapeHtml(spot.name)}</h3>
-                  <span class="spot-rating">★ ${spot.rating.toFixed(1)}</span>
+          .map((spot) => {
+            const photos = getSpotPhotos(spot).slice(0, 3);
+            const stripHtml = photos
+              .map(
+                (p, idx) => `
+                <div class="spot-photo-item" data-open-detail="${escapeHtml(spot.id)}" data-photo-idx="${idx}" title="${escapeHtml(p.caption || spot.name)}">
+                  <img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.caption || spot.name)}" loading="lazy" />
                 </div>
-                <div class="spot-tags">
-                  <span class="spot-tag spot-tag-accent">${escapeHtml(spot.category)}</span>
-                  <span class="spot-tag">${escapeHtml(spot.city)} · ${escapeHtml(spot.area)}</span>
-                  <span class="spot-tag">${escapeHtml(spot.price)}</span>
+              `
+              )
+              .join('');
+
+            const highlightsHtml = Array.isArray(spot.highlights)
+              ? `<div class="spot-highlights">${spot.highlights
+                  .map((h) => `<span class="spot-highlight-chip">✦ ${escapeHtml(h)}</span>`)
+                  .join('')}</div>`
+              : '';
+
+            return `
+              <article class="spot-card ${spot.id === selectedId ? 'active' : ''}" data-spot-id="${escapeHtml(spot.id)}">
+                <div class="spot-photo-strip">${stripHtml}</div>
+                <div>
+                  <div class="spot-header">
+                    <h3 class="spot-name">${escapeHtml(spot.name)}</h3>
+                    <span class="spot-rating">★ ${spot.rating.toFixed(1)}</span>
+                  </div>
+                  <div class="spot-tags">
+                    <span class="spot-tag spot-tag-accent">${escapeHtml(spot.category)}</span>
+                    <span class="spot-tag">${escapeHtml(spot.city)} · ${escapeHtml(spot.area)}</span>
+                    <span class="spot-tag">${escapeHtml(spot.price)}</span>
+                  </div>
+                  ${highlightsHtml}
+                  <p class="spot-note">${escapeHtml(spot.note)}</p>
+                  <div class="spot-details-meta">
+                    <div class="spot-meta-line"><span class="spot-meta-key">必點</span><span>${escapeHtml(spot.mustOrder)}</span></div>
+                    ${spot.address ? `<div class="spot-meta-line"><span class="spot-meta-key">地址</span><span>${escapeHtml(spot.address)}</span></div>` : ''}
+                    ${spot.hours ? `<div class="spot-meta-line"><span class="spot-meta-key">時間</span><span>${escapeHtml(spot.hours)}</span></div>` : ''}
+                    ${spot.transport ? `<div class="spot-meta-line"><span class="spot-meta-key">交通</span><span>${escapeHtml(spot.transport)}</span></div>` : ''}
+                  </div>
+                  <div class="spot-actions-bar">
+                    <div class="spot-action-group">
+                      <button type="button" class="spot-detail-btn" data-open-detail="${escapeHtml(spot.id)}" data-photo-idx="0">完整資訊與 ${photos.length} 張照</button>
+                      <button type="button" class="share-trigger" data-share-food="${escapeHtml(spot.id)}">↗ 分享</button>
+                    </div>
+                    <a class="spot-map-link" href="${escapeHtml(spot.googleMapsUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Maps ↗</a>
+                  </div>
                 </div>
-                <p class="spot-note">${escapeHtml(spot.note)}</p>
-                <div class="spot-footer">
-                  <span>必點：${escapeHtml(spot.mustOrder)}</span>
-                  <a class="spot-map-link" href="${escapeHtml(spot.googleMapsUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Maps ↗</a>
-                </div>
-              </div>
-            </article>
-          `
-          )
+              </article>
+            `;
+          })
           .join('');
 
         qsa('.spot-card', listWrap).forEach((card) => {
           card.addEventListener('click', () => selectSpot(card.dataset.spotId, true));
+        });
+        qsa('[data-open-detail]', listWrap).forEach((el) => {
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectSpot(el.dataset.openDetail, true);
+            openFoodDetail(el.dataset.openDetail, Number(el.dataset.photoIdx || 0));
+          });
+        });
+        qsa('[data-share-food]', listWrap).forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            shareFoodSpotById(btn.dataset.shareFood);
+          });
         });
       }
 

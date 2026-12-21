@@ -107,6 +107,23 @@
     </div>
   </footer>
 
+  <!-- Food Spot Rich Detail Modal -->
+  <div class="modal-backdrop" id="foodDetailModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="美食店家詳細介紹">
+    <div class="modal-dialog food-detail-dialog">
+      <button type="button" class="modal-close" aria-label="關閉">✕</button>
+      <div class="food-detail-gallery">
+        <div class="food-detail-stage">
+          <button type="button" class="lightbox-nav lightbox-prev" id="foodGalleryPrev" aria-label="上一張照片">‹</button>
+          <img id="foodDetailMainImg" src="" alt="" />
+          <button type="button" class="lightbox-nav lightbox-next" id="foodGalleryNext" aria-label="下一張照片">›</button>
+          <div class="food-detail-caption" id="foodDetailCaption"></div>
+        </div>
+        <div class="food-detail-thumbs" id="foodDetailThumbs"></div>
+      </div>
+      <div class="food-detail-body" id="foodDetailBody"></div>
+    </div>
+  </div>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/app.js"></script>

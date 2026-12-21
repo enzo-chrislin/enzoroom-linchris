@@ -522,14 +522,23 @@ window.CHRIS_DATA = {
       city: '彰化',
       area: '芬園（鄰近草屯）',
       rating: 4.8,
-      price: '$ · 銅板價',
+      price: '$ · 銅板價（約 NT$50–100）',
+      hours: '14:30 – 18:00（賣完為止・週一公休）',
+      transport: '近草屯交流道・芬園農會斜對面路邊好停',
+      highlights: ['現點現炸外脆內軟', '獨家刨絲大黃瓜', '大腸豬血湯必配'],
       lat: 24.0105759,
       lng: 120.6458008,
       address: '彰化縣芬園鄉芬草路一段210號',
       mustOrder: '現炸臭豆腐（配刨絲大黃瓜）、大腸豬血湯',
       note: '家鄉路邊的好滋味！現炸外脆內軟又多汁的臭豆腐，配上清爽脆口的刨絲大黃瓜與特調醬汁，再來一碗大腸豬血湯，是每次回去都想念的在地小確幸。',
+      tips: '下午剛開攤人潮就很多，建議提早到或外帶；可提前告知店家做素食版本。',
       visitedDate: '2026.12',
       photo: 'assets/images/food-jialao-tofu.jpg',
+      photos: [
+        { src: 'assets/images/food-jialao-tofu.jpg', caption: '金黃酥脆、咬下多汁的現炸臭豆腐' },
+        { src: 'assets/images/food-kangkang-soup.jpg', caption: '在地老饕每桌必配的大腸豬血湯與台式早午茶' },
+        { src: 'assets/images/photo-street.jpg', caption: '午後悠閒散步與家鄉街邊氣息' }
+      ],
       googleMapsUrl: 'https://maps.app.goo.gl/Xhzpd6eaQgV7DRmBA'
     },
     {
@@ -540,13 +549,22 @@ window.CHRIS_DATA = {
       area: '上野・御徒町',
       rating: 4.9,
       price: '$$ · ¥1,080–1,600',
+      hours: '24 小時營業（全年無休・湯頭售完暫歇）',
+      transport: 'JR 御徒町站北口步行 1 分鐘・鄰近阿美橫町',
+      highlights: ['鴨・蔥・水無添加湯頭', '24小時營業', '可任選兩款季節青蔥'],
       lat: 35.7083768,
       lng: 139.7752537,
       address: '東京都台東区上野6-4-15',
       mustOrder: '鴨肉拉麵（鴨コンフィ麺）、鴨肉親子丼、炙燒大蔥',
       note: '10 月東京出差時造訪的上野御徒町 24 小時排隊名店！湯頭只用「鴨、蔥、水」慢火熬煮，清甜濃醇毫無腥味，粉嫩鴨肉叉燒配上滑蛋鴨肉親子丼讓人一吃難忘。',
+      tips: '門口採現金食券機點餐，離峰時段或宵夜去較不用排隊；加一點桌上的無添加柚子胡椒超提鮮！',
       visitedDate: '2026.10',
       photo: 'assets/images/food-kamo-to-negi.jpg',
+      photos: [
+        { src: 'assets/images/food-kamo-to-negi.jpg', caption: '琥珀清湯鴨肉拉麵與炙燒粗蔥段' },
+        { src: 'assets/images/food-kamo-don.jpg', caption: '入口即化的滑蛋鴨肉親子丼' },
+        { src: 'assets/images/food-cozy-diner.jpg', caption: '溫潤木質拉麵吧檯用餐氛圍' }
+      ],
       googleMapsUrl: 'https://maps.app.goo.gl/KBJ5zeh1bRxeoJwz5'
     },
     {
@@ -557,13 +575,22 @@ window.CHRIS_DATA = {
       area: '台東區・仲御徒町',
       rating: 4.8,
       price: '$$ · ¥1,500–3,000',
+      hours: '11:30 – 14:00 / 17:00 – 21:00（週日公休）',
+      transport: '東京地鐵仲御徒町站 1 號出口步行 3 分鐘',
+      highlights: ['東京老字號台灣味', '道地客家熱炒', '充滿人情味家常菜'],
       lat: 35.7044496,
       lng: 139.7765516,
       address: '東京都台東区台東3-14-9 水野ビル 1F',
       mustOrder: '客家小炒、梅菜扣肉、新竹炒米粉、魯肉飯',
       note: '10 月到東京出差時偶然路過發現的寶藏好店！隱身在仲御徒町巷弄裡的老字號台灣客家菜，客家小炒鑊氣十足、梅菜扣肉與炒米粉超道地，出差在外吃到這口溫暖家鄉味特別療癒。',
+      tips: '午間套餐份量十足、晚上非常適合約同事朋友點滿一桌熱炒小酌；週末晚餐建議提前確認座位。',
       visitedDate: '2026.10',
       photo: 'assets/images/food-shinchiku-tokyo.jpg',
+      photos: [
+        { src: 'assets/images/food-shinchiku-tokyo.jpg', caption: '鑊氣十足的道地客家小炒與炒米粉' },
+        { src: 'assets/images/food-shinchiku-meicai.jpg', caption: '肥瘦相間、鹹香下飯的梅菜扣肉' },
+        { src: 'assets/images/food-cozy-diner.jpg', caption: '溫暖懷舊的巷弄餐館空間' }
+      ],
       googleMapsUrl: 'https://maps.app.goo.gl/2KbJ32WBg2ecj7AA9'
     },
     {
@@ -574,13 +601,22 @@ window.CHRIS_DATA = {
       area: '內湖區江南街',
       rating: 4.8,
       price: '$$ · NT$200–350',
+      hours: '11:30 – 21:00（建議以現場公告為準）',
+      transport: '捷運港墘站步行約 7 分鐘・內湖江南街商圈',
+      highlights: ['一人就能開吃酸菜魚', '白飯與飲料無限續', '附贈鹽滷豆花與魚酥'],
       lat: 25.0766782,
       lng: 121.576309,
       address: '台北市內湖區江南街112巷2號',
       mustOrder: '金湯酸菜魚、檸檬青花椒魚、鹽滷豆花與魚酥',
       note: '內湖江南街主打個人也能輕鬆開吃的酸菜魚！酸香濃郁超級下飯，還附鹽滷豆花與魚酥、內用白飯與飲料無限供應，日常正餐超滿足。',
+      tips: '點中盛以上就會附滑嫩鹽滷豆花與香脆魚酥；不吃辣的朋友也有番茄酸湯或壽喜燒可選。',
       visitedDate: '2026.12',
       photo: 'assets/images/food-xiyu.jpg',
+      photos: [
+        { src: 'assets/images/food-xiyu.jpg', caption: '酸香濃郁、魚片滑嫩的金湯酸菜魚' },
+        { src: 'assets/images/food-xiyu-douhua.jpg', caption: '人氣必配鹽滷豆花、香酥魚酥與冰烏梅汁' },
+        { src: 'assets/images/food-cozy-diner.jpg', caption: '乾淨明亮的木質簡約用餐空間' }
+      ],
       googleMapsUrl: 'https://maps.app.goo.gl/T2uz3ou6YjhAZtWN7'
     },
     {
@@ -591,13 +627,22 @@ window.CHRIS_DATA = {
       area: '仁愛區孝三路',
       rating: 4.8,
       price: '$ · NT$80–130',
+      hours: '06:00 – 20:00（每週日公休）',
+      transport: '基隆火車站步行約 4 分鐘・孝三路美食街',
+      highlights: ['蔬菜清甜鮮美湯頭', '純手工現捏麵疙瘩', '自製香辣椒醬超加分'],
       lat: 25.130969,
       lng: 121.7397479,
       address: '基隆市仁愛區孝三路101號',
       mustOrder: '手工蔬菜麵疙瘩、芋頭麵疙瘩、自製辣椒醬',
       note: '基隆孝三路很推薦的素食餐廳，湯頭非常鮮美清甜、完全不油膩！搭配手工現捏Ｑ彈有嚼勁的麵疙瘩，就算平常不吃素也會一喝就愛上。',
+      tips: '愛吃芋頭必點芋頭口味，燉得鬆軟綿密；喜歡微辣一定要加一小匙店家自製辣椒醬！',
       visitedDate: '2026.12',
       photo: 'assets/images/food-pinchen.jpg',
+      photos: [
+        { src: 'assets/images/food-pinchen.jpg', caption: '湯頭清甜鮮美、滿滿配料的手工素食麵疙瘩' },
+        { src: 'assets/images/food-cozy-diner.jpg', caption: '乾淨清爽的在地麵食空間' },
+        { src: 'assets/images/photo-street.jpg', caption: '基隆車站孝三路周邊散步街景' }
+      ],
       googleMapsUrl: 'https://maps.app.goo.gl/haXi2bJjC4A5NwQ2A'
     },
     {
@@ -608,13 +653,22 @@ window.CHRIS_DATA = {
       area: '豐原區',
       rating: 4.8,
       price: '$ · NT$80–150',
+      hours: '06:00 – 13:30（每週一公休）',
+      transport: '店家備有 3 座專屬免費停車場・開車超方便',
+      highlights: ['靈魂自製蔥辣醬', '料多新鮮綜合湯', '附設專屬免費停車場'],
       lat: 24.243591,
       lng: 120.706005,
       address: '台中市豐原區西勢二街21號',
       mustOrder: '炒麵（必加蔥辣醬）、綜合湯、豬血湯、爌肉飯',
       note: '台中豐原超人氣台式早午餐！炒麵淋上肉燥再配靈魂蔥辣醬與東泉辣椒醬超級過癮，豬血與綜合湯料多新鮮又沒腥味，還有專屬停車場。',
+      tips: '桌上的「蔥辣醬（韭菜辣椒醬）」是最大精髓，炒麵一定要拌滿滿一匙再搭綜合湯！',
       visitedDate: '2026.12',
       photo: 'assets/images/food-kangkangzhu.png',
+      photos: [
+        { src: 'assets/images/food-kangkangzhu.png', caption: '淋滿靈魂蔥辣醬與肉燥的招牌台式炒麵' },
+        { src: 'assets/images/food-kangkang-soup.jpg', caption: '經典台中早午餐：綜合豬血湯配爌肉飯' },
+        { src: 'assets/images/food-cozy-diner.jpg', caption: '清爽明亮的在地用餐空間與早晨氛圍' }
+      ],
       googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%BA%B7%E5%BA%B7%E8%B1%AC%E8%B1%AC%E8%A1%80%E6%B9%AF'
     },
     {
@@ -624,14 +678,23 @@ window.CHRIS_DATA = {
       city: '台北',
       area: '內湖區',
       rating: 4.8,
-      price: '$ · 平價家常',
+      price: '$ · 平價家常（約 NT$150–250）',
+      hours: '午晚餐時段（建議點 Google Maps 確認即時營業狀態）',
+      transport: '台北內湖區巷弄・鄰近內湖科技園區周邊',
+      highlights: ['溫馨家常味道', '餐點實在順口', '內湖上班族口袋食堂'],
       lat: 25.0820247,
       lng: 121.5789029,
       address: '台北市內湖區',
       mustOrder: '牛肉麵、家常中式料理',
       note: '親自造訪後覺得很順口耐吃的內湖口袋食堂，餐點實在美味，是日常想好好吃一頓飯會想再訪的好店。',
+      tips: '平日午間人潮較多，建議避開 12:00–12:40 尖峰時段用餐更從容。',
       visitedDate: '2026.12',
       photo: 'assets/images/food-noodles.jpg',
+      photos: [
+        { src: 'assets/images/food-noodles.jpg', caption: '溫潤醇香、份量實在的家常牛肉麵' },
+        { src: 'assets/images/food-cozy-diner.jpg', caption: '輕鬆自在的日常食堂氛圍' },
+        { src: 'assets/images/photo-street.jpg', caption: '台北內湖巷弄散步街景' }
+      ],
       googleMapsUrl: 'https://maps.app.goo.gl/SbZxPtHa438yFeq77'
     },
     {
@@ -642,13 +705,22 @@ window.CHRIS_DATA = {
       area: '民生社區',
       rating: 4.9,
       price: '$$ · NT$200–350',
+      hours: '10:00 – 18:30（週二公休）',
+      transport: '民生社區富錦街周邊・適合散步騎車前往',
+      highlights: ['大面積自然採光', '職人手沖淺焙豆', '半熟流心巴斯克'],
       lat: 25.0596,
       lng: 121.5633,
       address: '台北市松山區富錦街巷弄內',
       mustOrder: '淺焙衣索比亞冰手沖、焦糖巴斯克乳酪',
       note: '大面積自然採光配上淺色樺木桌，空間非常安靜。巴斯克外層焦香、中心綿密，是週末想帶書坐整個下午的首選。',
+      tips: '窗邊座位採光最美，推薦上午 11 點前抵達，點一杯冰手沖配巴斯克最愜意。',
       visitedDate: '2026.12',
       photo: 'assets/images/food-coffee.jpg',
+      photos: [
+        { src: 'assets/images/food-coffee.jpg', caption: '淺焙冰手沖與焦糖巴斯克乳酪' },
+        { src: 'assets/images/hero-lifestyle.jpg', caption: '窗邊自然晨光與手沖慢節奏' },
+        { src: 'assets/images/food-cozy-diner.jpg', caption: '極簡樺木桌椅與靜謐空間' }
+      ],
       googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=25.0596,121.5633'
     },
     {
@@ -659,13 +731,22 @@ window.CHRIS_DATA = {
       area: '中山區',
       rating: 4.8,
       price: '$$$ · NT$700–1,000',
+      hours: '18:00 – 00:30（週日公休）',
+      transport: '捷運中山站步行約 5 分鐘・赤峰街巷弄',
+      highlights: ['十二席溫馨木質吧檯', '精準炭火直烤', '微醺小酌推薦'],
       lat: 25.0528,
       lng: 121.5229,
       address: '台北市中山區赤峰街附近',
       mustOrder: '鹽烤雞腿蔥串、明太子山藥、柚子沙瓦',
       note: '只有十二個吧檯座位的溫暖小店，炭火控溫非常精準，雞皮烤得微酥多汁。適合週五下班約一兩位好友慢慢聊。',
+      tips: '吧檯座位有限，週五與週末晚上建議提前訂位，坐在師傅面前看炭火料理更有氣氛。',
       visitedDate: '2026.11',
       photo: 'assets/images/food-bistro.jpg',
+      photos: [
+        { src: 'assets/images/food-bistro.jpg', caption: '微醺暖光吧檯與現烤炭火串燒' },
+        { src: 'assets/images/food-cozy-diner.jpg', caption: '沈穩溫暖的木質用餐空間' },
+        { src: 'assets/images/photo-street.jpg', caption: '中山赤峰街散步氛圍' }
+      ],
       googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=25.0528,121.5229'
     },
     {
@@ -676,13 +757,22 @@ window.CHRIS_DATA = {
       area: '西區',
       rating: 4.7,
       price: '$$ · NT$220–380',
+      hours: '11:00 – 19:00（週三公休）',
+      transport: '台中西區美村路巷內・鄰近勤美綠園道',
+      highlights: ['老宅磨石子空間', '庭院樹影綠意', '手作焙茶布丁'],
       lat: 24.1477,
       lng: 120.6632,
       address: '台中市西區美村路一段巷內',
       mustOrder: '西西里檸檬氣泡咖啡、焙茶布丁',
       note: '老宅改造的北歐風簡約空間，保留了磨石子地板與庭院綠意。布丁口感偏紮實帶淡淡茶韻，拍照跟味覺都在線。',
+      tips: '午後陽光斜射進庭院窗邊最有味道，甜點每日限量，想吃焙茶布丁建議早點來。',
       visitedDate: '2026.10',
       photo: 'assets/images/photo-street.jpg',
+      photos: [
+        { src: 'assets/images/photo-street.jpg', caption: '老宅庭院綠意與午後巷弄光影' },
+        { src: 'assets/images/food-coffee.jpg', caption: '清爽手沖咖啡與手作甜點' },
+        { src: 'assets/images/food-cozy-diner.jpg', caption: '北歐極簡木質室內座位' }
+      ],
       googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=24.1477,120.6632'
     },
     {
@@ -693,13 +783,22 @@ window.CHRIS_DATA = {
       area: '壽豐海線',
       rating: 4.9,
       price: '$$ · NT$450–650',
+      hours: '11:30 – 17:30（週二、三公休）',
+      transport: '花蓮台 11 線海線公路旁・附設戶外停車空間',
+      highlights: ['無敵太平洋海景', '當日現撈鮮魚料理', '公路旅行必停車站'],
       lat: 23.8624,
       lng: 121.6012,
       address: '花蓮縣壽豐鄉台 11 線旁',
       mustOrder: '香煎鬼頭刀定食、季節野菜湯',
       note: '看得到海的木造餐廳，選用當天現撈漁獲與在地小農蔬菜，調味乾淨簡單卻很吃得出食材鮮甜，公路旅行必停的一站。',
+      tips: '推薦預約午餐靠窗位，飯後可以沿著海岸步道吹風散步看海。',
       visitedDate: '2026.11',
       photo: 'assets/images/photo-travel.jpg',
+      photos: [
+        { src: 'assets/images/photo-travel.jpg', caption: '台 11 線湛藍太平洋與日落海景' },
+        { src: 'assets/images/food-cozy-diner.jpg', caption: '溫潤木造海景餐桌空間' },
+        { src: 'assets/images/food-coffee.jpg', caption: '餐後慢步調甜點與咖啡時光' }
+      ],
       googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=23.8624,121.6012'
     }
   ]
