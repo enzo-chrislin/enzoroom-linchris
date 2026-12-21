@@ -108,7 +108,9 @@
     function close() {
       backdrop.classList.remove('open');
       backdrop.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
+      if (!qs('.modal-backdrop.open')) {
+        document.body.style.overflow = '';
+      }
       if (typeof onClose === 'function') onClose();
     }
     if (closeBtn) closeBtn.addEventListener('click', close);
@@ -151,6 +153,184 @@
     return { openPost };
   }
 
+  /* ---------- Toast & Nordic Share Sheet ---------- */
+  let toastTimer = null;
+  function showToast(message) {
+    let toast = qs('#nordicToast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'nordicToast';
+      toast.className = 'nordic-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+  }
+
+  function buildShareUrl(pathWithHash) {
+    const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+    if (isHttp) {
+      return new URL(pathWithHash, window.location.href).href;
+    }
+    return `https://enzoroom.com/${pathWithHash}`;
+  }
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+    } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  let shareModalEl = null;
+  let currentSharePayload = null;
+
+  function ensureShareModal() {
+    if (shareModalEl) return shareModalEl;
+    shareModalEl = document.createElement('div');
+    shareModalEl.id = 'shareModal';
+    shareModalEl.className = 'modal-backdrop';
+    shareModalEl.setAttribute('aria-hidden', 'true');
+    shareModalEl.setAttribute('role', 'dialog');
+    shareModalEl.setAttribute('aria-modal', 'true');
+    shareModalEl.setAttribute('aria-label', '分享內容選項');
+    shareModalEl.innerHTML = `
+      <div class="modal-dialog share-dialog">
+        <button type="button" class="modal-close" aria-label="關閉">✕</button>
+        <span class="eyebrow" style="margin-bottom:6px;">SHARE</span>
+        <h3 style="margin:0;font-family:var(--font-serif);font-size:1.45rem;">分享這段生活紀錄</h3>
+        <div class="share-preview">
+          <img id="sharePreviewThumb" class="share-preview-thumb" src="" alt="" />
+          <div>
+            <div id="sharePreviewType" class="share-preview-type"></div>
+            <div id="sharePreviewTitle" class="share-preview-title"></div>
+          </div>
+        </div>
+        <div class="share-url-box">
+          <input type="text" id="shareUrlInput" class="share-url-input" readonly aria-label="分享網址" />
+          <button type="button" id="shareCopyBtn" class="share-copy-btn">複製連結</button>
+        </div>
+        <div class="share-options-grid" id="shareOptionsGrid"></div>
+      </div>
+    `;
+    document.body.appendChild(shareModalEl);
+    bindModalClose(shareModalEl);
+
+    const copyBtn = qs('#shareCopyBtn', shareModalEl);
+    const urlInput = qs('#shareUrlInput', shareModalEl);
+    if (copyBtn && urlInput) {
+      copyBtn.addEventListener('click', () => {
+        copyToClipboard(urlInput.value).then(() => {
+          showToast('✓ 已複製分享連結');
+        });
+      });
+    }
+    return shareModalEl;
+  }
+
+  function openShareSheet(payload) {
+    const modal = ensureShareModal();
+    currentSharePayload = payload;
+
+    const thumbEl = qs('#sharePreviewThumb', modal);
+    const typeEl = qs('#sharePreviewType', modal);
+    const titleEl = qs('#sharePreviewTitle', modal);
+    const urlInput = qs('#shareUrlInput', modal);
+    const grid = qs('#shareOptionsGrid', modal);
+
+    thumbEl.src = payload.thumb || 'assets/images/hero-lifestyle.jpg';
+    thumbEl.alt = payload.title;
+    typeEl.textContent = payload.typeLabel || 'CHRIS LIN';
+    titleEl.textContent = payload.title;
+    urlInput.value = payload.url;
+
+    const shareText = `${payload.title}｜Chris Lin`;
+    const encUrl = encodeURIComponent(payload.url);
+    const encText = encodeURIComponent(shareText);
+    const encThreads = encodeURIComponent(`${shareText}\n${payload.url}`);
+
+    const options = [];
+    if (typeof navigator.share === 'function') {
+      options.push(
+        `<button type="button" class="share-option-btn share-option-wide" id="shareNativeBtn">↗ 透過手機 / 系統原生分享</button>`
+      );
+    }
+
+    options.push(
+      `<a class="share-option-btn" href="https://social-plugins.line.me/lineit/share?url=${encUrl}&text=${encText}" target="_blank" rel="noopener">LINE 分享</a>`,
+      `<a class="share-option-btn" href="https://www.facebook.com/sharer/sharer.php?u=${encUrl}" target="_blank" rel="noopener">Facebook</a>`,
+      `<a class="share-option-btn" href="https://www.threads.net/intent/post?text=${encThreads}" target="_blank" rel="noopener">Threads</a>`,
+      `<a class="share-option-btn" href="mailto:?subject=${encText}&body=${encThreads}">Email 寄送</a>`
+    );
+
+    if (payload.youtubeUrl) {
+      options.push(
+        `<a class="share-option-btn share-option-wide" href="${escapeHtml(payload.youtubeUrl)}" target="_blank" rel="noopener">▶ 前往 YouTube 原片</a>`
+      );
+    }
+
+    grid.innerHTML = options.join('');
+
+    const nativeBtn = qs('#shareNativeBtn', grid);
+    if (nativeBtn) {
+      nativeBtn.addEventListener('click', () => {
+        navigator
+          .share({
+            title: shareText,
+            text: payload.description || shareText,
+            url: payload.url
+          })
+          .catch(() => {});
+      });
+    }
+
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function sharePhotoById(photoId) {
+    const item = data.photos.find((p) => p.id === photoId);
+    if (!item) return;
+    openShareSheet({
+      typeLabel: `PHOTO · ${item.category}`,
+      title: item.title,
+      description: item.caption,
+      thumb: item.src,
+      url: buildShareUrl(`photos.html#photo-${item.id}`)
+    });
+  }
+
+  function shareVideoById(videoId) {
+    const item = data.videos.find((v) => v.id === videoId);
+    if (!item) return;
+    openShareSheet({
+      typeLabel: `VIDEO · ${item.category}`,
+      title: item.title,
+      description: item.description,
+      thumb: item.thumbnail,
+      url: buildShareUrl(`videos.html#video-${item.id}`),
+      youtubeUrl: item.youtubeId ? `https://www.youtube.com/watch?v=${encodeURIComponent(item.youtubeId)}` : ''
+    });
+  }
+
   /* ---------- Photo Lightbox ---------- */
   function createPhotoLightbox() {
     const modal = qs('#lightboxModal');
@@ -171,7 +351,17 @@
       qs('#lightboxExif', modal).innerHTML = `
         <div>${escapeHtml(item.location)} · ${escapeHtml(item.date)}</div>
         <div>${escapeHtml(item.camera)}</div>
+        <div style="margin-top:10px;">
+          <button type="button" class="share-trigger" id="lightboxShareBtn">↗ 分享這張照片</button>
+        </div>
       `;
+      const shareBtn = qs('#lightboxShareBtn', modal);
+      if (shareBtn) {
+        shareBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          sharePhotoById(item.id);
+        });
+      }
     }
 
     function open(photoId, currentList) {
@@ -241,8 +431,23 @@
         `;
       }
 
-      qs('#videoModalTitle', modal).textContent = item.title;
-      qs('#videoModalDesc', modal).textContent = `${item.location} · ${item.date} · ${item.description}`;
+      const infoBox = qs('.video-modal-info', modal);
+      if (infoBox) {
+        infoBox.innerHTML = `
+          <div class="video-modal-head">
+            <h3 id="videoModalTitle">${escapeHtml(item.title)}</h3>
+            <button type="button" class="share-trigger" id="videoModalShareBtn">↗ 分享影片</button>
+          </div>
+          <p id="videoModalDesc">${escapeHtml(`${item.location} · ${item.date} · ${item.description}`)}</p>
+        `;
+        const shareBtn = qs('#videoModalShareBtn', infoBox);
+        if (shareBtn) {
+          shareBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            shareVideoById(item.id);
+          });
+        }
+      }
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
@@ -288,7 +493,10 @@
             <h3 class="photo-title">${escapeHtml(photo.title)}</h3>
             <span class="photo-date">${escapeHtml(photo.date)}</span>
           </div>
-          <div class="photo-loc">${escapeHtml(photo.location)} · ${escapeHtml(photo.category)}</div>
+          <div class="card-share-row">
+            <span class="photo-loc">${escapeHtml(photo.location)}</span>
+            <button type="button" class="share-trigger" data-share-photo="${escapeHtml(photo.id)}" aria-label="分享 ${escapeHtml(photo.title)}">↗ 分享</button>
+          </div>
         </figcaption>
       </figure>
     `;
@@ -309,9 +517,28 @@
           </div>
           <h3 class="video-title">${escapeHtml(video.title)}</h3>
           <p class="video-desc">${escapeHtml(video.description)}</p>
+          <div class="card-share-row">
+            <span class="photo-loc">${escapeHtml(video.location)}</span>
+            <button type="button" class="share-trigger" data-share-video="${escapeHtml(video.id)}" aria-label="分享 ${escapeHtml(video.title)}">↗ 分享</button>
+          </div>
         </div>
       </article>
     `;
+  }
+
+  function bindCardShareButtons(root = document) {
+    qsa('[data-share-photo]', root).forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sharePhotoById(btn.dataset.sharePhoto);
+      });
+    });
+    qsa('[data-share-video]', root).forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        shareVideoById(btn.dataset.shareVideo);
+      });
+    });
   }
 
   /* ---------- Page: Home ---------- */
@@ -345,6 +572,7 @@
     if (photoWrap) {
       const previewPhotos = data.photos.slice(0, 3);
       photoWrap.innerHTML = previewPhotos.map(photoCardHtml).join('');
+      bindCardShareButtons(photoWrap);
       qsa('[data-photo-id]', photoWrap).forEach((card) => {
         const open = () => lightbox && lightbox.open(card.dataset.photoId, previewPhotos);
         card.addEventListener('click', open);
@@ -361,6 +589,7 @@
     const videoWrap = qs('#homeVideoGrid');
     if (videoWrap) {
       videoWrap.innerHTML = data.videos.slice(0, 3).map(videoCardHtml).join('');
+      bindCardShareButtons(videoWrap);
       qsa('[data-video-id]', videoWrap).forEach((card) => {
         const open = () => videoPlayer && videoPlayer.openVideo(card.dataset.videoId);
         card.addEventListener('click', open);
@@ -562,6 +791,7 @@
             : `${activeCat} · ${filtered.length} 張相片`;
       }
       grid.innerHTML = filtered.map(photoCardHtml).join('');
+      bindCardShareButtons(grid);
       qsa('[data-photo-id]', grid).forEach((card) => {
         const open = () => lightbox && lightbox.open(card.dataset.photoId, filtered);
         card.addEventListener('click', open);
@@ -575,12 +805,25 @@
     }
 
     const hashId = window.location.hash.replace('#', '');
-    if (hashId && Array.isArray(data.albums)) {
+    let openPhotoId = null;
+    if (hashId.startsWith('photo-')) {
+      const pid = hashId.slice('photo-'.length);
+      const targetPhoto = data.photos.find((p) => p.id === pid);
+      if (targetPhoto) {
+        activeCat = targetPhoto.category;
+        openPhotoId = targetPhoto.id;
+      }
+    } else if (hashId && Array.isArray(data.albums)) {
       const targetAlbum = data.albums.find((a) => a.id === hashId);
       if (targetAlbum) activeCat = targetAlbum.category;
     }
 
     setCategory(activeCat);
+
+    if (openPhotoId && lightbox) {
+      const filtered = activeCat === '全部' ? data.photos : data.photos.filter((p) => p.category === activeCat);
+      lightbox.open(openPhotoId, filtered);
+    }
   }
 
   /* ---------- Page: Videos ---------- */
@@ -611,9 +854,13 @@
             <span>·</span>
             <span>${escapeHtml(top.date)}</span>
           </div>
-          <span class="btn btn-primary">播放這支影片 ▶</span>
+          <div class="modal-meta-actions">
+            <span class="btn btn-primary">播放這支影片 ▶</span>
+            <button type="button" class="btn btn-ghost" data-share-video="${escapeHtml(top.id)}">↗ 分享影片</button>
+          </div>
         </div>
       `;
+      bindCardShareButtons(featuredWrap);
       featuredWrap.addEventListener('click', () => player && player.openVideo(top.id));
     }
 
@@ -641,6 +888,7 @@
         activeCat === '全部' ? data.videos : data.videos.filter((v) => v.category === activeCat);
       if (counter) counter.textContent = `共 ${filtered.length} 支影音紀錄`;
       grid.innerHTML = filtered.map(videoCardHtml).join('');
+      bindCardShareButtons(grid);
       qsa('[data-video-id]', grid).forEach((card) => {
         const open = () => player && player.openVideo(card.dataset.videoId);
         card.addEventListener('click', open);
@@ -654,6 +902,14 @@
     }
 
     render();
+
+    const hashId = window.location.hash.replace('#', '');
+    if (hashId.startsWith('video-') && player) {
+      const vid = hashId.slice('video-'.length);
+      if (data.videos.some((v) => v.id === vid)) {
+        player.openVideo(vid);
+      }
+    }
   }
 
   /* ---------- Page: Food Map ---------- */
