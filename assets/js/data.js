@@ -146,6 +146,17 @@ window.CHRIS_DATA = {
       featured: true
     },
     {
+      id: 'ph-mbd-02',
+      title: '草坡逆光下的並肩小騎士',
+      category: '麵波豆三兄弟',
+      albumId: 'album-mian-bo-dou',
+      src: 'assets/images/mian-bo-dou/brothers-02.jpg',
+      location: '微風河濱草地 · 親子日常',
+      date: '2026',
+      camera: 'Golden Hour · Telephoto',
+      caption: '斜陽拉長了草坡上的光影，兄弟倆各自跨上紅色單車並肩望向遠方，滿滿都是自由奔跑的童年氣息。'
+    },
+    {
       id: 'ph-eu-01',
       title: '哈爾施塔特的盛夏湖光與笑容',
       category: '2026 歐洲蜜月之旅',
