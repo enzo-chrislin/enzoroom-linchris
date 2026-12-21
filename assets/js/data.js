@@ -157,6 +157,17 @@ window.CHRIS_DATA = {
       caption: '斜陽拉長了草坡上的光影，兄弟倆各自跨上紅色單車並肩望向遠方，滿滿都是自由奔跑的童年氣息。'
     },
     {
+      id: 'ph-mbd-03',
+      title: '低頭探險的三個小腦袋',
+      category: '麵波豆三兄弟',
+      albumId: 'album-mian-bo-dou',
+      src: 'assets/images/mian-bo-dou/brothers-03.jpg',
+      location: '山景步道 · 親子日常',
+      date: '2026',
+      camera: 'Outdoor · Natural Light',
+      caption: '遠方是淡淡的山嵐與綠草地，三兄弟湊在一起蹲在步道上專注研究地上的小發現，像一場專屬於他們的微型探險。'
+    },
+    {
       id: 'ph-eu-01',
       title: '哈爾施塔特的盛夏湖光與笑容',
       category: '2026 歐洲蜜月之旅',
