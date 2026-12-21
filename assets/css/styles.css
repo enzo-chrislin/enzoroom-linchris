@@ -2611,3 +2611,102 @@ button {
     padding: 22px 18px 24px;
   }
 }
+
+
+/* Minimal Centered Admin Login Screen (Matches enzo.com.tw style) */
+.admin-login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+  background: var(--bg);
+}
+
+.admin-login-box {
+  width: min(468px, 100%);
+  padding: 40px 38px 32px;
+  border-radius: 26px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+
+.admin-login-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.admin-console-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--accent-warm);
+}
+
+.admin-login-title {
+  margin: 0 0 10px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+.admin-login-desc {
+  margin: 0 0 26px;
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.admin-input-lg {
+  padding: 13px 16px;
+  border-radius: 12px;
+  font-size: 0.94rem;
+}
+
+.admin-submit-pill {
+  width: 100%;
+  padding: 14px 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.admin-login-footer {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.admin-login-footer a:hover {
+  color: var(--ink);
+}
+
+.admin-link-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 0.82rem;
+  color: var(--accent-warm);
+  font-weight: 500;
+}
+
+.admin-link-btn:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 520px) {
+  .admin-login-box {
+    padding: 30px 24px 26px;
+  }
+}

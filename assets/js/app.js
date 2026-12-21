@@ -2058,6 +2058,15 @@
     const loginBtn = qs('#adminLoginBtn');
     const loginMsg = qs('#adminLoginMsg');
     const logoutBtn = qs('#adminLogoutBtn');
+    const toggleTokenBtn = qs('#toggleTokenFallbackBtn');
+    const tokenFallbackBox = qs('#tokenFallbackBox');
+
+    if (toggleTokenBtn && tokenFallbackBox) {
+      toggleTokenBtn.addEventListener('click', () => {
+        const isHidden = tokenFallbackBox.classList.toggle('hidden');
+        toggleTokenBtn.textContent = isHidden ? 'Token 備援登入' : '收起 Token 登入';
+      });
+    }
 
     function setMsg(el, text, isError = false) {
       if (!el) return;

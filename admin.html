@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>站長管理後台｜Chris Lin</title>
+  <title>個人網站管理後台｜Chris Lin</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>
     (function () {
       try {
@@ -19,107 +19,100 @@
   </script>
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
-<body data-page="admin">
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a href="index.html" class="brand" aria-label="Chris Lin 首頁">
-        <span class="brand-name">Chris Lin</span>
-        <span class="brand-tag">ADMIN CONSOLE</span>
-      </a>
-      <nav class="nav-links" id="navLinks" aria-label="主導覽列">
-        <a href="index.html">首頁</a>
-        <a href="journal.html">生活隨筆</a>
-        <a href="photos.html">生活相簿</a>
-        <a href="videos.html">日常影音</a>
-        <a href="food-map.html">美食地圖</a>
-        <a href="about.html">關於我</a>
-      </nav>
-      <div class="header-actions">
-        <button type="button" class="icon-btn" id="themeToggle" aria-label="切換深色模式" aria-pressed="false">
-          <span class="theme-icon" aria-hidden="true">☾</span>
-          <span class="theme-label">夜間</span>
-        </button>
-        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false">☰</button>
+<body data-page="admin" class="admin-body">
+  <!-- Full-screen Clean Login View (Matches enzo.com.tw minimal centered card) -->
+  <section id="adminLoginCard" class="admin-login-screen">
+    <div class="admin-login-box">
+      <div class="admin-login-top">
+        <a href="index.html" class="brand" aria-label="Chris Lin 首頁">
+          <span class="brand-name" style="font-size:1.55rem;">Chris Lin</span>
+        </a>
+        <span class="admin-console-label">ADMIN CONSOLE</span>
+      </div>
+
+      <h1 class="admin-login-title">個人網站管理後台</h1>
+      <p class="admin-login-desc">
+        登入後即可針對全站生活相簿、日常影音、美食地圖與生活隨筆進行新增、修改、刪除與圖片上傳，儲存後自動同步至網站上線。
+      </p>
+
+      <div class="admin-help-box hidden" id="workerStatusNotice" style="margin-top:0;margin-bottom:18px;"></div>
+
+      <form id="adminPasswordForm" class="admin-form">
+        <div class="form-row">
+          <label for="adminPasswordInput" style="color:var(--ink);font-weight:600;">管理員密碼</label>
+          <input type="password" id="adminPasswordInput" class="admin-input admin-input-lg" placeholder="請輸入後台管理密碼" autocomplete="current-password" required />
+        </div>
+        <div class="admin-feedback" id="adminPasswordMsg" role="status"></div>
+        <button type="submit" class="btn btn-primary admin-submit-pill" id="adminPasswordBtn">登入管理後台</button>
+      </form>
+
+      <!-- Hidden by default; toggles only if clicking Token 備援登入 -->
+      <div id="tokenFallbackBox" class="hidden" style="margin-top:20px;padding-top:18px;border-top:1px solid var(--border);">
+        <form id="adminLoginForm" class="admin-form">
+          <div class="form-row">
+            <label for="adminTokenInput">GitHub Personal Access Token（備援登入）</label>
+            <input type="password" id="adminTokenInput" class="admin-input" placeholder="github_pat_... 或 ghp_..." autocomplete="off" required />
+          </div>
+          <label class="admin-checkbox">
+            <input type="checkbox" id="adminRememberCheck" checked />
+            <span>在這台裝置上記住管理員登入狀態</span>
+          </label>
+          <div class="admin-feedback" id="adminLoginMsg" role="status"></div>
+          <button type="submit" class="btn btn-ghost" id="adminLoginBtn" style="width:100%;">以 Token 驗證登入</button>
+        </form>
+      </div>
+
+      <div class="admin-login-footer">
+        <a href="index.html">← 返回網站首頁</a>
+        <button type="button" class="admin-link-btn" id="toggleTokenFallbackBtn">Token 備援登入</button>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main>
-    <section class="page-hero">
-      <div class="container page-hero-inner">
-        <div>
-          <span class="eyebrow">OWNER ACCESS ONLY</span>
-          <h1 class="page-title">站長管理後台</h1>
-          <p class="page-desc">
-            透過 GitHub 權限即時驗證管理者身分。登入後即可直接新增或刪除相簿照片、YouTube 影片、美食地圖店家與生活隨筆，並自動同步至 GitHub Pages（一般訪客完全無法進行任何修改）。
-          </p>
+  <!-- Logged-In Dashboard Shell -->
+  <div id="adminDashboard" class="hidden">
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="index.html" class="brand" aria-label="Chris Lin 首頁">
+          <span class="brand-name">Chris Lin</span>
+          <span class="brand-tag">ADMIN CONSOLE</span>
+        </a>
+        <nav class="nav-links" id="navLinks" aria-label="主導覽列">
+          <a href="index.html">首頁</a>
+          <a href="journal.html">生活隨筆</a>
+          <a href="photos.html">生活相簿</a>
+          <a href="videos.html">日常影音</a>
+          <a href="food-map.html">美食地圖</a>
+          <a href="about.html">關於我</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="themeToggle" aria-label="切換深色模式" aria-pressed="false">
+            <span class="theme-icon" aria-hidden="true">☾</span>
+            <span class="theme-label">夜間</span>
+          </button>
+          <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false">☰</button>
         </div>
-        <div class="page-counter" id="adminStatusBadge">未登入（唯讀狀態）</div>
       </div>
-    </section>
+    </header>
 
-    <section class="section" style="padding-top:36px;">
-      <div class="container">
-        <!-- Login Card (Same Password Flow as enzo.com.tw) -->
-        <div class="admin-card" id="adminLoginCard" style="max-width:560px;margin-inline:auto;">
-          <span class="eyebrow" style="margin-bottom:10px;">ADMIN LOGIN</span>
-          <h2 class="section-title" style="font-size:1.65rem;margin-bottom:10px;">登入管理後台</h2>
-          <p class="page-desc" style="margin-bottom:20px;">
-            輸入後台管理員密碼即可針對相簿照片、日常影音、美食地圖與生活隨筆進行新增、編輯與刪除，儲存後自動同步上線。
-          </p>
-
-          <div class="admin-help-box hidden" id="workerStatusNotice" style="margin-top:0;margin-bottom:18px;"></div>
-
-          <form id="adminPasswordForm" class="admin-form">
-            <div class="form-row">
-              <label for="adminPasswordInput">管理員密碼</label>
-              <input type="password" id="adminPasswordInput" class="admin-input" placeholder="請輸入後台管理密碼" autocomplete="current-password" required />
-            </div>
-            <div class="modal-meta-actions" style="margin-top:4px;">
-              <button type="submit" class="btn btn-primary" id="adminPasswordBtn" style="width:100%;">登入管理後台</button>
-            </div>
-            <div class="admin-feedback" id="adminPasswordMsg" role="status"></div>
-          </form>
-
-          <details style="margin-top:22px;padding-top:16px;border-top:1px solid var(--border);">
-            <summary style="cursor:pointer;font-size:0.84rem;color:var(--ink-secondary);font-weight:500;">
-              尚未部署 Cloudflare Workers？點此使用 GitHub Token 備援登入或查看設定步驟
-            </summary>
-            <div style="margin-top:16px;">
-              <form id="adminLoginForm" class="admin-form">
-                <div class="form-row">
-                  <label for="adminTokenInput">GitHub Personal Access Token（備援登入）</label>
-                  <input type="password" id="adminTokenInput" class="admin-input" placeholder="github_pat_... 或 ghp_..." autocomplete="off" required />
-                </div>
-                <label class="admin-checkbox">
-                  <input type="checkbox" id="adminRememberCheck" checked />
-                  <span>在這台裝置上記住管理員登入狀態</span>
-                </label>
-                <div class="modal-meta-actions">
-                  <button type="submit" class="btn btn-ghost" id="adminLoginBtn">以 Token 驗證登入</button>
-                </div>
-                <div class="admin-feedback" id="adminLoginMsg" role="status"></div>
-              </form>
-
-              <div class="admin-help-box">
-                <strong>如何開啟「純密碼登入」（與 enzo.com.tw 相同步驟）：</strong>
-                <ol>
-                  <li>在 Cloudflare Workers 連結 GitHub 儲存庫 <code>enzo-chrislin/enzoroom-linchris</code>（已內建 <code>worker.js</code> 與 <code>wrangler.jsonc</code>）。</li>
-                  <li>到該 Worker 的「<strong>設定 → 變數和機密</strong>」新增兩組變數：<code>ADMIN_PASSWORD</code>（你自訂的登入密碼）與 <code>GITHUB_TOKEN</code>（具 Contents 讀寫權限的 Token）。</li>
-                  <li>儲存後即可直接用上方「管理員密碼」登入，不需再貼 Token！</li>
-                </ol>
-              </div>
-            </div>
-          </details>
+    <main>
+      <section class="page-hero" style="padding-bottom:28px;">
+        <div class="container page-hero-inner">
+          <div>
+            <span class="eyebrow">ADMIN CONSOLE</span>
+            <h1 class="page-title">個人網站管理後台</h1>
+          </div>
+          <div class="page-counter" id="adminStatusBadge">管理者已登入</div>
         </div>
+      </section>
 
-        <!-- Logged-In Dashboard -->
-        <div id="adminDashboard" class="hidden">
+      <section class="section" style="padding-top:28px;">
+        <div class="container">
           <div class="admin-bar">
             <div>
               <strong id="adminWelcomeText">已驗證管理者身分</strong>
               <div style="font-size:0.82rem;color:var(--ink-secondary);">
-                現在除了可在此頁新增／刪除，前往「生活相簿」、「日常影音」、「美食地圖」與「生活隨筆」時也會顯示管理者刪除按鈕。
+                可在此頁新增、編輯或刪除內容，回到前台各頁也會同步顯示編輯與刪除按鈕。
               </div>
             </div>
             <button type="button" class="btn btn-ghost" id="adminLogoutBtn">登出管理模式</button>
@@ -159,7 +152,7 @@
                 </div>
                 <div class="form-row">
                   <label for="photoDateInput">日期</label>
-                  <input type="text" id="photoDateInput" class="admin-input" placeholder="例如：2026.12.21" />
+                  <input type="text" id="photoDateInput" class="admin-input" placeholder="例如：2026.12.22" />
                 </div>
                 <div class="form-row form-row-full">
                   <label for="photoCaptionInput">照片說明</label>
@@ -301,21 +294,21 @@
             <div class="admin-list" id="adminPostsList"></div>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>© 2026 Chris Lin · Admin Console</div>
-      <div style="display:flex;gap:18px;flex-wrap:wrap;">
-        <a href="index.html">返回首頁</a>
-        <a href="photos.html">生活相簿</a>
-        <a href="videos.html">日常影音</a>
-        <a href="food-map.html">美食地圖</a>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 Chris Lin · Admin Console</div>
+        <div style="display:flex;gap:18px;flex-wrap:wrap;">
+          <a href="index.html">返回首頁</a>
+          <a href="photos.html">生活相簿</a>
+          <a href="videos.html">日常影音</a>
+          <a href="food-map.html">美食地圖</a>
+        </div>
       </div>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
   <script src="assets/js/data.js"></script>
   <script src="assets/js/admin.js"></script>
