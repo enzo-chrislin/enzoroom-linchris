@@ -200,6 +200,17 @@ window.CHRIS_DATA = {
       "caption": "遠方是淡淡的山嵐與綠草地，三兄弟湊在一起蹲在步道上專注研究地上的小發現，像一場專屬於他們的微型探險。"
     },
     {
+      "id": "ph-mbd-04",
+      "title": "展示瑪利歐小收藏的兄弟倆",
+      "category": "麵波豆三兄弟",
+      "albumId": "album-mian-bo-dou",
+      "src": "assets/images/mian-bo-dou/brothers-04.jpg",
+      "location": "家中客廳 · 親子日常",
+      "date": "2026.12.22",
+      "camera": "Indoor · Daily Life",
+      "caption": "在客廳裡開心地對著鏡頭展示心愛的瑪利歐角色小公仔——汪汪與金色砲彈、紅色小公仔，臉上滿滿都是孩子專屬的純真喜悅。"
+    },
+    {
       "id": "ph-eu-01",
       "title": "哈爾施塔特的盛夏湖光與笑容",
       "category": "2026 歐洲蜜月之旅",
