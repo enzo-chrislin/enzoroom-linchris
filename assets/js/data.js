@@ -480,6 +480,39 @@ window.CHRIS_DATA = {
       "caption": "走進百年裝飾藝術名店帝國咖啡館，在華麗磁磚穹頂與銀盤奶油咖啡香氣裡，留下最燦爛迷人的微笑。"
     },
     {
+      "id": "ph-eu-21",
+      "title": "哈爾施塔特湖畔的微笑留影",
+      "category": "2026 歐洲蜜月之旅",
+      "albumId": "album-2026-europe-honeymoon",
+      "src": "assets/images/2026-europe-honeymoon/hallstatt-04.jpg",
+      "location": "奧地利 · 哈爾施塔特 Hallstatt",
+      "date": "2026.08.15",
+      "camera": "Hallstatt Viewpoint · Portrait",
+      "caption": "手提草帽倚著觀景台欄杆，身後是清澈如鏡的哈爾施塔特湖與尖塔教堂，把盛夏最溫柔的笑容留在阿爾卑斯山腳下。"
+    },
+    {
+      "id": "ph-eu-22",
+      "title": "哈爾施塔特湖光與閃耀婚戒",
+      "category": "2026 歐洲蜜月之旅",
+      "albumId": "album-2026-europe-honeymoon",
+      "src": "assets/images/2026-europe-honeymoon/hallstatt-05.jpg",
+      "location": "奧地利 · 哈爾施塔特 Hallstatt",
+      "date": "2026.08.15",
+      "camera": "Hallstatt Viewpoint · Detail",
+      "caption": "在童話般的湖畔尖塔與阿爾卑斯群山前舉起戴著婚戒的手，為這趟奧捷蜜月旅程留下最浪漫的紀念。"
+    },
+    {
+      "id": "ph-eu-23",
+      "title": "維也納聖斯德望主教座堂的浪漫夜色",
+      "category": "2026 歐洲蜜月之旅",
+      "albumId": "album-2026-europe-honeymoon",
+      "src": "assets/images/2026-europe-honeymoon/vienna-stephansdom.jpg",
+      "location": "奧地利 · 維也納聖斯德望主教座堂 Stephansdom",
+      "date": "2026.08",
+      "camera": "Vienna · Night Portrait",
+      "caption": "夏夜漫步維也納舊城廣場，手裡拿著義式冰淇淋，在燈火輝映的哥德式大教堂前留下兩人甜蜜的蜜月合照。"
+    },
+    {
       "id": "ph-01",
       "title": "晨光與手沖桌角",
       "category": "生活光影",
