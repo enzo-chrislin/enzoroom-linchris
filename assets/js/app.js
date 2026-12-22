@@ -1835,14 +1835,109 @@
     }
   }
 
-  /* ---------- Global Floating Background Music Player ---------- */
-  function initBgmPlayer() {
-    const cfg = data.bgm || {
-      title: 'Nordic Morning',
-      subtitle: '輕柔北歐鋼琴氛圍',
+  /* ---------- Global Floating Background Music Player (Multi-Track) ---------- */
+  const DEFAULT_BGM_TRACKS = [
+    {
+      id: 'nordic-breeze',
+      title: 'Nordic Breeze',
+      subtitle: '北歐微風吉他',
+      icon: '🌿',
+      preset: 'nordic-breeze',
       audioUrl: '',
-      defaultVolume: 0.35
-    };
+      enabled: true
+    },
+    {
+      id: 'soft-piano',
+      title: 'Soft Piano',
+      subtitle: '靜謐北歐鋼琴',
+      icon: '🎹',
+      preset: 'soft-piano',
+      audioUrl: '',
+      enabled: true
+    },
+    {
+      id: 'lofi-cafe',
+      title: 'Lo-Fi Café',
+      subtitle: '微醺咖啡館',
+      icon: '☕',
+      preset: 'lofi-cafe',
+      audioUrl: '',
+      enabled: true
+    },
+    {
+      id: 'rain-window',
+      title: 'Rain & Window',
+      subtitle: '窗邊細雨氛圍',
+      icon: '🌧️',
+      preset: 'rain-window',
+      audioUrl: '',
+      enabled: true
+    },
+    {
+      id: 'music-box',
+      title: 'Music Box',
+      subtitle: '溫柔八音盒',
+      icon: '✨',
+      preset: 'music-box',
+      audioUrl: '',
+      enabled: true
+    }
+  ];
+
+  function ensureBgmConfig() {
+    if (!data.bgm || typeof data.bgm !== 'object') {
+      data.bgm = {
+        title: 'Nordic Breeze',
+        subtitle: '北歐微風吉他',
+        audioUrl: '',
+        defaultVolume: 0.35,
+        defaultTrackId: 'nordic-breeze',
+        tracks: DEFAULT_BGM_TRACKS.map((t) => ({ ...t }))
+      };
+    }
+    if (!Array.isArray(data.bgm.tracks) || !data.bgm.tracks.length) {
+      data.bgm.tracks = DEFAULT_BGM_TRACKS.map((t) => ({ ...t }));
+      if (data.bgm.audioUrl) {
+        data.bgm.tracks.unshift({
+          id: 'custom-legacy',
+          title: data.bgm.title || 'Custom Music',
+          subtitle: data.bgm.subtitle || '自訂背景音樂',
+          icon: '🎵',
+          preset: 'custom',
+          audioUrl: data.bgm.audioUrl,
+          enabled: true
+        });
+        data.bgm.defaultTrackId = 'custom-legacy';
+      }
+    }
+    if (!data.bgm.defaultTrackId) {
+      const firstEnabled = data.bgm.tracks.find((t) => t.enabled !== false) || data.bgm.tracks[0];
+      data.bgm.defaultTrackId = firstEnabled ? firstEnabled.id : 'nordic-breeze';
+    }
+    if (typeof data.bgm.defaultVolume !== 'number' || Number.isNaN(data.bgm.defaultVolume)) {
+      data.bgm.defaultVolume = 0.35;
+    }
+    return data.bgm;
+  }
+
+  function initBgmPlayer() {
+    const cfg = ensureBgmConfig();
+
+    function getEnabledTracks() {
+      const list = (cfg.tracks || []).filter((t) => t.enabled !== false);
+      return list.length ? list : DEFAULT_BGM_TRACKS;
+    }
+
+    function resolveInitialTrackId() {
+      const enabled = getEnabledTracks();
+      let savedId = '';
+      try {
+        savedId = localStorage.getItem('chris-bgm-track') || '';
+      } catch (e) {}
+      if (savedId && enabled.some((t) => t.id === savedId)) return savedId;
+      if (cfg.defaultTrackId && enabled.some((t) => t.id === cfg.defaultTrackId)) return cfg.defaultTrackId;
+      return enabled[0].id;
+    }
 
     let savedEnabled = false;
     let savedVolume = typeof cfg.defaultVolume === 'number' ? cfg.defaultVolume : 0.35;
@@ -1852,54 +1947,77 @@
       if (!Number.isNaN(v) && v >= 0 && v <= 1) savedVolume = v;
     } catch (e) {}
 
-    const wrap = document.createElement('div');
-    wrap.className = 'bgm-player';
-    wrap.setAttribute('role', 'region');
-    wrap.setAttribute('aria-label', '背景音樂播放器');
-    wrap.innerHTML = `
-      <button type="button" class="bgm-toggle" id="bgmToggleBtn" aria-label="播放背景音樂" aria-pressed="false">▶</button>
-      <div class="bgm-info" id="bgmInfoBtn">
-        <span class="bgm-title">${escapeHtml(cfg.title)}</span>
-        <span class="bgm-status" id="bgmStatus">${escapeHtml(cfg.subtitle)}</span>
+    let currentTrackId = resolveInitialTrackId();
+    function getCurrentTrack() {
+      const all = cfg.tracks || DEFAULT_BGM_TRACKS;
+      return all.find((t) => t.id === currentTrackId) || getEnabledTracks()[0];
+    }
+
+    const dock = document.createElement('div');
+    dock.className = 'bgm-dock';
+    dock.setAttribute('role', 'region');
+    dock.setAttribute('aria-label', '背景音樂播放器');
+
+    const initialTrack = getCurrentTrack();
+    dock.innerHTML = `
+      <div class="bgm-popover" id="bgmPopover" aria-hidden="true">
+        <div class="bgm-popover-head">
+          <span class="bgm-popover-title">背景音樂 · 挑選氛圍</span>
+          <button type="button" class="bgm-popover-close" id="bgmPopoverClose" aria-label="關閉選曲選單">×</button>
+        </div>
+        <div class="bgm-track-list" id="bgmTrackList" role="listbox" aria-label="背景音樂曲風列表"></div>
+        <div class="bgm-popover-foot">
+          <span class="bgm-vol-icon" aria-hidden="true">🔊</span>
+          <input type="range" class="bgm-popover-vol" id="bgmPopoverVolRange" min="0" max="1" step="0.05" value="${savedVolume}" aria-label="背景音樂音量" />
+          <span class="bgm-vol-pct" id="bgmVolPct">${Math.round(savedVolume * 100)}%</span>
+        </div>
       </div>
-      <div class="bgm-bars" aria-hidden="true"><span></span><span></span><span></span></div>
-      <div class="bgm-vol-wrap">
-        <input type="range" class="bgm-vol" id="bgmVolRange" min="0" max="1" step="0.05" value="${savedVolume}" aria-label="背景音樂音量" />
+      <div class="bgm-player" id="bgmPlayerPill">
+        <button type="button" class="bgm-toggle" id="bgmToggleBtn" aria-label="播放背景音樂" aria-pressed="false">▶</button>
+        <div class="bgm-info" id="bgmInfoBtn" title="點擊展開曲目選單">
+          <span class="bgm-title" id="bgmTitle">${escapeHtml(initialTrack.title)}</span>
+          <span class="bgm-status" id="bgmStatus">${escapeHtml(initialTrack.subtitle)}</span>
+        </div>
+        <div class="bgm-bars" aria-hidden="true"><span></span><span></span><span></span></div>
+        <button type="button" class="bgm-menu-btn" id="bgmMenuBtn" aria-label="切換背景音樂曲風" aria-expanded="false">
+          <span>曲風</span><span class="bgm-menu-chevron" aria-hidden="true">▴</span>
+        </button>
+        <div class="bgm-vol-wrap">
+          <input type="range" class="bgm-vol" id="bgmVolRange" min="0" max="1" step="0.05" value="${savedVolume}" aria-label="背景音樂音量" />
+        </div>
       </div>
     `;
-    document.body.appendChild(wrap);
+    document.body.appendChild(dock);
 
-    const toggleBtn = qs('#bgmToggleBtn', wrap);
-    const infoBtn = qs('#bgmInfoBtn', wrap);
-    const statusEl = qs('#bgmStatus', wrap);
-    const volRange = qs('#bgmVolRange', wrap);
+    const wrap = qs('#bgmPlayerPill', dock);
+    const popover = qs('#bgmPopover', dock);
+    const popoverClose = qs('#bgmPopoverClose', dock);
+    const trackListEl = qs('#bgmTrackList', dock);
+    const toggleBtn = qs('#bgmToggleBtn', dock);
+    const infoBtn = qs('#bgmInfoBtn', dock);
+    const menuBtn = qs('#bgmMenuBtn', dock);
+    const titleEl = qs('#bgmTitle', dock);
+    const statusEl = qs('#bgmStatus', dock);
+    const volRange = qs('#bgmVolRange', dock);
+    const popoverVolRange = qs('#bgmPopoverVolRange', dock);
+    const volPctEl = qs('#bgmVolPct', dock);
 
     let isPlaying = false;
+    let isPopoverOpen = false;
     let pausedByVideo = false;
     let volume = savedVolume;
 
-    // Mode A: Custom MP3 / Audio URL
+    // Mode A: Custom MP3 / Audio URL player
     let audioEl = null;
-    if (cfg.audioUrl) {
-      audioEl = new Audio(cfg.audioUrl);
-      audioEl.loop = true;
-      audioEl.volume = volume;
-    }
 
-    // Mode B: Light, Breezy & Relaxed Scandinavian Morning Acoustic-Café (Web Audio API)
+    // Mode B: Multi-Style Web Audio API Synthesizer
     let ctx = null;
     let masterGain = null;
     let wetBus = null;
     let stepTimer = null;
     let stepIdx = 0;
-
-    // Warm sunlit Copenhagen café chord progression (Cadd9 -> Gmaj7 -> Am7 -> Fmaj7)
-    const progressions = [
-      { bass: 130.81, arp: [261.63, 329.63, 392.0, 587.33, 523.25, 392.0], chime: 659.25 }, // Cadd9
-      { bass: 98.0,   arp: [246.94, 293.66, 369.99, 493.88, 392.0, 293.66], chime: 587.33 }, // Gmaj7
-      { bass: 110.0,  arp: [261.63, 329.63, 392.0, 523.25, 440.0, 329.63], chime: 659.25 }, // Am7
-      { bass: 174.61, arp: [220.0, 261.63, 329.63, 440.0, 392.0, 329.63], chime: 523.25 }   // Fmaj7
-    ];
+    let ambientNodes = [];
+    let pinkNoiseBuffer = null;
 
     function buildReverbBus(audioCtx, dest) {
       const input = audioCtx.createGain();
@@ -1945,6 +2063,98 @@
       return input;
     }
 
+    function getPinkNoiseBuffer(audioCtx) {
+      if (pinkNoiseBuffer && pinkNoiseBuffer.sampleRate === audioCtx.sampleRate) return pinkNoiseBuffer;
+      const len = audioCtx.sampleRate * 4;
+      const buffer = audioCtx.createBuffer(2, len, audioCtx.sampleRate);
+      for (let ch = 0; ch < 2; ch += 1) {
+        const out = buffer.getChannelData(ch);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < len; i += 1) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.045;
+          b6 = white * 0.115926;
+        }
+      }
+      pinkNoiseBuffer = buffer;
+      return buffer;
+    }
+
+    function stopAmbientNodes() {
+      ambientNodes.forEach((n) => {
+        try {
+          if (typeof n.stop === 'function') n.stop();
+        } catch (e) {}
+        try {
+          n.disconnect();
+        } catch (e) {}
+      });
+      ambientNodes = [];
+    }
+
+    function startRainBed(audioCtx, dest, gainLevel) {
+      const src = audioCtx.createBufferSource();
+      src.buffer = getPinkNoiseBuffer(audioCtx);
+      src.loop = true;
+
+      const hp = audioCtx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = 320;
+
+      const lp = audioCtx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 1850;
+
+      const lfo = audioCtx.createOscillator();
+      const lfoGain = audioCtx.createGain();
+      lfo.type = 'sine';
+      lfo.frequency.value = 0.11;
+      lfoGain.gain.value = 360;
+      lfo.connect(lfoGain);
+      lfoGain.connect(lp.frequency);
+
+      const bedGain = audioCtx.createGain();
+      bedGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      bedGain.gain.linearRampToValueAtTime(gainLevel, audioCtx.currentTime + 1.4);
+
+      src.connect(hp);
+      hp.connect(lp);
+      lp.connect(bedGain);
+      bedGain.connect(dest);
+
+      src.start();
+      lfo.start();
+      ambientNodes.push(src, lfo, hp, lp, lfoGain, bedGain);
+    }
+
+    function startVinylWarmth(audioCtx, dest) {
+      const src = audioCtx.createBufferSource();
+      src.buffer = getPinkNoiseBuffer(audioCtx);
+      src.loop = true;
+
+      const bp = audioCtx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = 1900;
+      bp.Q.value = 0.7;
+
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      g.gain.linearRampToValueAtTime(0.06, audioCtx.currentTime + 1.0);
+
+      src.connect(bp);
+      bp.connect(g);
+      g.connect(dest);
+
+      src.start();
+      ambientNodes.push(src, bp, g);
+    }
+
     function triggerAcousticPluck(freq, startTime, duration, level) {
       if (!ctx || !wetBus) return;
       const osc = ctx.createOscillator();
@@ -1979,7 +2189,7 @@
       body.stop(startTime + duration + 0.08);
     }
 
-    function triggerSoftWarmth(freq, startTime, duration, level) {
+    function triggerSoftWarmth(freq, startTime, duration, level, cutoff = 520) {
       if (!ctx || !wetBus) return;
       const osc = ctx.createOscillator();
       const filter = ctx.createBiquadFilter();
@@ -1987,7 +2197,7 @@
       osc.type = 'sine';
       osc.frequency.setValueAtTime(freq, startTime);
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(520, startTime);
+      filter.frequency.setValueAtTime(cutoff, startTime);
 
       gain.gain.setValueAtTime(0.0001, startTime);
       gain.gain.linearRampToValueAtTime(level, startTime + 0.35);
@@ -2000,44 +2210,319 @@
       osc.stop(startTime + duration + 0.1);
     }
 
-    function playAmbientBar() {
-      if (!ctx || !isPlaying) return;
-      const now = ctx.currentTime + 0.05;
-      const chord = progressions[stepIdx % progressions.length];
-      const barParity = stepIdx % 2;
-      stepIdx += 1;
+    function triggerFeltPiano(freq, startTime, duration, level) {
+      if (!ctx || !wetBus) return;
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const overtone = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+      const o2Gain = ctx.createGain();
+      const ovGain = ctx.createGain();
 
-      // Gentle breezy bass & sunlit warm chord bed
-      triggerSoftWarmth(chord.bass, now, 3.8, 0.14);
-      triggerSoftWarmth(chord.arp[0], now + 0.08, 3.6, 0.055);
-      triggerSoftWarmth(chord.arp[1], now + 0.08, 3.6, 0.05);
+      osc1.type = 'sine';
+      osc1.frequency.setValueAtTime(freq, startTime);
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(freq * 1.0012, startTime);
+      o2Gain.gain.setValueAtTime(0.28, startTime);
+      overtone.type = 'sine';
+      overtone.frequency.setValueAtTime(freq * 2, startTime);
+      ovGain.gain.setValueAtTime(0.09, startTime);
 
-      // Light, relaxed fingerpicked acoustic rhythm (~84 BPM, 6 gentle eighth-note sway)
-      const beat = 0.62;
-      chord.arp.forEach((note, idx) => {
-        const swing = idx % 2 === 1 ? 0.03 : 0;
-        triggerAcousticPluck(note, now + idx * beat + swing, 1.85, idx === 0 ? 0.11 : 0.085);
-      });
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1100, startTime);
+      filter.frequency.exponentialRampToValueAtTime(340, startTime + duration);
 
-      // Occasional sparkling Nordic celesta/bell accent on off-beat
-      if (barParity === 0) {
-        triggerSoftWarmth(chord.chime, now + beat * 3.5, 2.2, 0.055);
-      } else {
-        triggerSoftWarmth(chord.chime * 1.5, now + beat * 4.5, 1.9, 0.038);
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.linearRampToValueAtTime(level, startTime + 0.045);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+      osc1.connect(filter);
+      osc2.connect(o2Gain);
+      o2Gain.connect(filter);
+      overtone.connect(ovGain);
+      ovGain.connect(filter);
+      filter.connect(gain);
+      gain.connect(wetBus);
+
+      osc1.start(startTime);
+      osc2.start(startTime);
+      overtone.start(startTime);
+      osc1.stop(startTime + duration + 0.1);
+      osc2.stop(startTime + duration + 0.1);
+      overtone.stop(startTime + duration + 0.1);
+    }
+
+    function triggerRhodes(freq, startTime, duration, level) {
+      if (!ctx || !wetBus) return;
+      const carrier = ctx.createOscillator();
+      const tine = ctx.createOscillator();
+      const tineGain = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+
+      carrier.type = 'sine';
+      carrier.frequency.setValueAtTime(freq, startTime);
+      tine.type = 'sine';
+      tine.frequency.setValueAtTime(freq * 3, startTime);
+      tineGain.gain.setValueAtTime(0.11, startTime);
+      tineGain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.35);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1350, startTime);
+      filter.frequency.exponentialRampToValueAtTime(480, startTime + duration);
+
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.linearRampToValueAtTime(level, startTime + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+      carrier.connect(filter);
+      tine.connect(tineGain);
+      tineGain.connect(filter);
+      filter.connect(gain);
+      gain.connect(wetBus);
+
+      carrier.start(startTime);
+      tine.start(startTime);
+      carrier.stop(startTime + duration + 0.08);
+      tine.stop(startTime + duration + 0.08);
+    }
+
+    function triggerMusicBoxBell(freq, startTime, duration, level) {
+      if (!ctx || !wetBus) return;
+      const fund = ctx.createOscillator();
+      const shimmer = ctx.createOscillator();
+      const shGain = ctx.createGain();
+      const gain = ctx.createGain();
+
+      fund.type = 'sine';
+      fund.frequency.setValueAtTime(freq, startTime);
+      shimmer.type = 'sine';
+      shimmer.frequency.setValueAtTime(freq * 2.0, startTime);
+      shGain.gain.setValueAtTime(0.14, startTime);
+      shGain.gain.exponentialRampToValueAtTime(0.0008, startTime + Math.min(0.65, duration));
+
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.linearRampToValueAtTime(level, startTime + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+      fund.connect(gain);
+      shimmer.connect(shGain);
+      shGain.connect(gain);
+      gain.connect(wetBus);
+
+      fund.start(startTime);
+      shimmer.start(startTime);
+      fund.stop(startTime + duration + 0.08);
+      shimmer.stop(startTime + duration + 0.08);
+    }
+
+    // 5 Distinct Musical Preset Engines
+    const PRESET_ENGINES = {
+      'nordic-breeze': {
+        interval: 3720,
+        playBar(idx) {
+          const chords = [
+            { bass: 130.81, arp: [261.63, 329.63, 392.0, 587.33, 523.25, 392.0], chime: 659.25 },
+            { bass: 98.0,   arp: [246.94, 293.66, 369.99, 493.88, 392.0, 293.66], chime: 587.33 },
+            { bass: 110.0,  arp: [261.63, 329.63, 392.0, 523.25, 440.0, 329.63], chime: 659.25 },
+            { bass: 174.61, arp: [220.0, 261.63, 329.63, 440.0, 392.0, 329.63], chime: 523.25 }
+          ];
+          const now = ctx.currentTime + 0.05;
+          const chord = chords[idx % chords.length];
+          triggerSoftWarmth(chord.bass, now, 3.8, 0.14);
+          triggerSoftWarmth(chord.arp[0], now + 0.08, 3.6, 0.055);
+          triggerSoftWarmth(chord.arp[1], now + 0.08, 3.6, 0.05);
+          const beat = 0.62;
+          chord.arp.forEach((note, i) => {
+            const swing = i % 2 === 1 ? 0.03 : 0;
+            triggerAcousticPluck(note, now + i * beat + swing, 1.85, i === 0 ? 0.11 : 0.085);
+          });
+          if (idx % 2 === 0) {
+            triggerSoftWarmth(chord.chime, now + beat * 3.5, 2.2, 0.055);
+          } else {
+            triggerSoftWarmth(chord.chime * 1.5, now + beat * 4.5, 1.9, 0.038);
+          }
+        }
+      },
+      'soft-piano': {
+        interval: 4400,
+        playBar(idx) {
+          // Contemplative Nordic felt piano (Fmaj7 -> Em7 -> Dm9 -> Cmaj9)
+          const chords = [
+            { bass: 87.31, pad: [220.0, 261.63, 329.63], melody: [523.25, 659.25, 587.33] },
+            { bass: 82.41, pad: [196.0, 246.94, 293.66], melody: [493.88, 587.33, 440.0] },
+            { bass: 73.42, pad: [220.0, 261.63, 329.63], melody: [440.0, 523.25, 493.88] },
+            { bass: 130.81, pad: [196.0, 246.94, 293.66], melody: [392.0, 493.88, 523.25] }
+          ];
+          const now = ctx.currentTime + 0.05;
+          const c = chords[idx % chords.length];
+          triggerFeltPiano(c.bass, now, 4.3, 0.16);
+          c.pad.forEach((n, i) => {
+            triggerFeltPiano(n, now + 0.18 + i * 0.16, 3.8, 0.085);
+          });
+          // Delicate sparse right-hand notes
+          triggerFeltPiano(c.melody[0], now + 1.15, 2.9, 0.1);
+          triggerFeltPiano(c.melody[1], now + 2.35, 2.5, 0.085);
+          if (idx % 2 === 1) {
+            triggerFeltPiano(c.melody[2], now + 3.4, 2.2, 0.075);
+          }
+        }
+      },
+      'lofi-cafe': {
+        interval: 3600,
+        onStart() {
+          startVinylWarmth(ctx, masterGain);
+        },
+        playBar(idx) {
+          // Jazzy Rhodes café progression (Dm9 -> G13 -> Cmaj9 -> A7alt)
+          const chords = [
+            { bass: 146.83, notes: [261.63, 329.63, 349.23, 440.0], lick: [523.25, 587.33] },
+            { bass: 98.0,   notes: [246.94, 329.63, 349.23, 440.0], lick: [493.88, 440.0] },
+            { bass: 130.81, notes: [246.94, 293.66, 329.63, 392.0], lick: [493.88, 523.25] },
+            { bass: 110.0,  notes: [261.63, 311.13, 392.0, 466.16], lick: [523.25, 440.0] }
+          ];
+          const now = ctx.currentTime + 0.05;
+          const c = chords[idx % chords.length];
+          // Warm bass pulse on beats 1 and 3
+          triggerSoftWarmth(c.bass, now, 1.75, 0.15, 380);
+          triggerSoftWarmth(c.bass * 1.0, now + 1.8, 1.65, 0.12, 360);
+          // Swung Rhodes chord stabs
+          c.notes.forEach((n, i) => {
+            triggerRhodes(n, now + 0.06 + i * 0.025, 1.6, 0.068);
+            triggerRhodes(n, now + 1.92 + i * 0.02, 1.5, 0.055);
+          });
+          // Gentle coffeehouse electric piano accent
+          triggerRhodes(c.lick[0], now + 0.95, 1.2, 0.065);
+          triggerRhodes(c.lick[1], now + 2.75, 1.3, 0.06);
+        }
+      },
+      'rain-window': {
+        interval: 5600,
+        onStart() {
+          startRainBed(ctx, masterGain, 0.42);
+        },
+        playBar(idx) {
+          // Distant misty ambient chords floating gently behind window rain
+          const chords = [
+            [130.81, 196.0, 246.94, 329.63],
+            [110.0, 164.81, 246.94, 329.63],
+            [174.61, 220.0, 261.63, 392.0],
+            [146.83, 220.0, 261.63, 329.63]
+          ];
+          const now = ctx.currentTime + 0.08;
+          const c = chords[idx % chords.length];
+          c.forEach((n, i) => {
+            triggerSoftWarmth(n, now + i * 0.45, 5.4, i === 0 ? 0.095 : 0.05, 620);
+          });
+          if (idx % 2 === 0) {
+            triggerFeltPiano(c[3] * 2, now + 2.6, 3.2, 0.035);
+          }
+        }
+      },
+      'music-box': {
+        interval: 3200,
+        playBar(idx) {
+          // Sweet lullaby music box (Gmaj7 -> D/F# -> Em7 -> Cadd9)
+          const bars = [
+            { bass: 196.0, notes: [392.0, 493.88, 587.33, 739.99, 587.33, 493.88] },
+            { bass: 185.0, notes: [369.99, 440.0, 587.33, 659.25, 587.33, 440.0] },
+            { bass: 164.81, notes: [392.0, 493.88, 587.33, 659.25, 587.33, 493.88] },
+            { bass: 130.81, notes: [392.0, 440.0, 523.25, 587.33, 523.25, 392.0] }
+          ];
+          const now = ctx.currentTime + 0.05;
+          const bar = bars[idx % bars.length];
+          triggerSoftWarmth(bar.bass, now, 3.1, 0.08, 480);
+          const step = 0.52;
+          bar.notes.forEach((n, i) => {
+            triggerMusicBoxBell(n, now + i * step, 1.9, i === 0 || i === 3 ? 0.082 : 0.062);
+          });
+        }
       }
+    };
+
+    function syncVolumeInputs() {
+      volRange.value = String(volume);
+      popoverVolRange.value = String(volume);
+      if (volPctEl) volPctEl.textContent = `${Math.round(volume * 100)}%`;
+    }
+
+    function renderTrackList() {
+      const enabled = getEnabledTracks();
+      if (!trackListEl) return;
+      trackListEl.innerHTML = enabled
+        .map((t) => {
+          const active = t.id === currentTrackId;
+          const badge = active ? (isPlaying ? '播放中' : '目前曲目') : '';
+          return `
+            <button type="button" class="bgm-track-item${active ? ' active' : ''}" data-track-id="${escapeHtml(t.id)}" role="option" aria-selected="${active ? 'true' : 'false'}">
+              <span class="bgm-track-icon" aria-hidden="true">${escapeHtml(t.icon || '🎵')}</span>
+              <span class="bgm-track-meta">
+                <span class="bgm-track-name">${escapeHtml(t.title)}</span>
+                <span class="bgm-track-sub">${escapeHtml(t.subtitle || '')}</span>
+              </span>
+              ${badge ? `<span class="bgm-track-badge">${badge}</span>` : ''}
+            </button>
+          `;
+        })
+        .join('');
+
+      qsa('.bgm-track-item', trackListEl).forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const nextId = btn.dataset.trackId;
+          if (!nextId) return;
+          selectTrack(nextId, true, true);
+        });
+      });
+    }
+
+    function setPopoverOpen(open) {
+      isPopoverOpen = Boolean(open);
+      dock.classList.toggle('open', isPopoverOpen);
+      popover.setAttribute('aria-hidden', String(!isPopoverOpen));
+      menuBtn.setAttribute('aria-expanded', String(isPopoverOpen));
+      if (isPopoverOpen) renderTrackList();
     }
 
     function updateUi(playing, customText) {
+      const track = getCurrentTrack();
       wrap.classList.toggle('playing', playing);
       toggleBtn.textContent = playing ? '❚❚' : '▶';
       toggleBtn.setAttribute('aria-pressed', String(playing));
       toggleBtn.setAttribute('aria-label', playing ? '暫停背景音樂' : '播放背景音樂');
-      statusEl.textContent = customText || (playing ? '播放中 · ' + cfg.subtitle : cfg.subtitle);
+      titleEl.textContent = track.title;
+      statusEl.textContent = customText || (playing ? '播放中 · ' + track.subtitle : track.subtitle);
+      renderTrackList();
+    }
+
+    function teardownPlayback() {
+      clearInterval(stepTimer);
+      stepTimer = null;
+      stopAmbientNodes();
+      if (audioEl) {
+        try {
+          audioEl.pause();
+        } catch (e) {}
+        audioEl = null;
+      }
+      if (ctx && masterGain) {
+        const now = ctx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.32);
+      }
     }
 
     function startMusic(persist = true) {
+      const track = getCurrentTrack();
       if (isPlaying) return;
-      if (audioEl) {
+
+      // Mode A: Custom MP3 / Audio URL
+      if (track.audioUrl) {
+        teardownPlayback();
+        audioEl = new Audio(track.audioUrl);
+        audioEl.loop = true;
         audioEl.volume = volume;
         audioEl
           .play()
@@ -2051,11 +2536,12 @@
             }
           })
           .catch(() => {
-            updateUi(false, '點擊播放背景音樂');
+            updateUi(false, '無法載入音訊或需點擊播放');
           });
         return;
       }
 
+      // Mode B: Web Audio Preset Engine
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
       if (!ctx) {
@@ -2066,17 +2552,32 @@
         wetBus = buildReverbBus(ctx, masterGain);
       }
 
+      const presetKey = PRESET_ENGINES[track.preset] ? track.preset : 'nordic-breeze';
+      const engine = PRESET_ENGINES[presetKey];
+
       ctx.resume().then(() => {
         if (ctx.state !== 'running') {
           updateUi(false, '點擊任意處繼續播放');
           return;
         }
-        isPlaying = true;
-        masterGain.gain.cancelScheduledValues(ctx.currentTime);
-        masterGain.gain.linearRampToValueAtTime(Math.max(0.0001, volume * 0.72), ctx.currentTime + 0.8);
-        playAmbientBar();
         clearInterval(stepTimer);
-        stepTimer = setInterval(playAmbientBar, 3720);
+        stopAmbientNodes();
+        isPlaying = true;
+        stepIdx = 0;
+
+        const now = ctx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        masterGain.gain.linearRampToValueAtTime(Math.max(0.0001, volume * 0.72), now + 0.7);
+
+        if (typeof engine.onStart === 'function') engine.onStart();
+        const runBar = () => {
+          if (!ctx || !isPlaying) return;
+          engine.playBar(stepIdx);
+          stepIdx += 1;
+        };
+        runBar();
+        stepTimer = setInterval(runBar, engine.interval);
         updateUi(true);
         if (persist) {
           try {
@@ -2088,21 +2589,43 @@
 
     function stopMusic(persist = true) {
       isPlaying = false;
-      clearInterval(stepTimer);
-      stepTimer = null;
-
-      if (audioEl) {
-        audioEl.pause();
-      } else if (ctx && masterGain) {
-        masterGain.gain.cancelScheduledValues(ctx.currentTime);
-        masterGain.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.45);
-      }
-
+      teardownPlayback();
       updateUi(false);
       if (persist) {
         try {
           localStorage.setItem('chris-bgm-enabled', 'false');
         } catch (e) {}
+      }
+    }
+
+    function selectTrack(nextId, autoPlay = true, persistChoice = true) {
+      const wasPlaying = isPlaying;
+      currentTrackId = nextId;
+      if (persistChoice) {
+        try {
+          localStorage.setItem('chris-bgm-track', nextId);
+        } catch (e) {}
+      }
+      if (wasPlaying || autoPlay) {
+        isPlaying = false;
+        teardownPlayback();
+        pausedByVideo = false;
+        startMusic(persistChoice);
+      } else {
+        updateUi(false);
+      }
+    }
+
+    function applyVolume(nextVol) {
+      volume = Math.max(0, Math.min(1, nextVol));
+      syncVolumeInputs();
+      try {
+        localStorage.setItem('chris-bgm-volume', String(volume));
+      } catch (err) {}
+      if (audioEl) {
+        audioEl.volume = volume;
+      } else if (ctx && masterGain && isPlaying) {
+        masterGain.gain.setTargetAtTime(Math.max(0.0001, volume * 0.72), ctx.currentTime, 0.08);
       }
     }
 
@@ -2113,19 +2636,24 @@
     }
 
     toggleBtn.addEventListener('click', handleToggle);
-    infoBtn.addEventListener('click', handleToggle);
+    infoBtn.addEventListener('click', () => setPopoverOpen(!isPopoverOpen));
+    menuBtn.addEventListener('click', () => setPopoverOpen(!isPopoverOpen));
+    popoverClose.addEventListener('click', () => setPopoverOpen(false));
 
-    volRange.addEventListener('input', (e) => {
-      volume = parseFloat(e.target.value);
-      try {
-        localStorage.setItem('chris-bgm-volume', String(volume));
-      } catch (err) {}
-      if (audioEl) {
-        audioEl.volume = volume;
-      } else if (ctx && masterGain && isPlaying) {
-        masterGain.gain.setTargetAtTime(Math.max(0.0001, volume * 0.65), ctx.currentTime, 0.08);
+    document.addEventListener('click', (e) => {
+      if (isPopoverOpen && !dock.contains(e.target)) {
+        setPopoverOpen(false);
       }
     });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isPopoverOpen) {
+        setPopoverOpen(false);
+      }
+    });
+
+    volRange.addEventListener('input', (e) => applyVolume(parseFloat(e.target.value)));
+    popoverVolRange.addEventListener('input', (e) => applyVolume(parseFloat(e.target.value)));
 
     // Auto-pause BGM while watching Vlog videos, then resume cleanly
     window.addEventListener('chris-video-state', (e) => {
@@ -2139,6 +2667,39 @@
         startMusic(false);
       }
     });
+
+    // Expose live BGM controller for Admin Console preview & config sync
+    window.CHRIS_BGM = {
+      refresh() {
+        const enabled = getEnabledTracks();
+        if (!enabled.some((t) => t.id === currentTrackId)) {
+          const fallbackId =
+            cfg.defaultTrackId && enabled.some((t) => t.id === cfg.defaultTrackId)
+              ? cfg.defaultTrackId
+              : enabled[0].id;
+          selectTrack(fallbackId, isPlaying, false);
+        } else {
+          updateUi(isPlaying);
+        }
+      },
+      previewTrack(trackId) {
+        if (isPlaying && currentTrackId === trackId) {
+          stopMusic(false);
+          return false;
+        }
+        selectTrack(trackId, true, false);
+        return true;
+      },
+      stop() {
+        stopMusic(false);
+      },
+      getState() {
+        return { isPlaying, currentTrackId, volume };
+      }
+    };
+
+    renderTrackList();
+    syncVolumeInputs();
 
     // Resume seamlessly across pages if user previously enabled BGM
     if (savedEnabled) {
@@ -2295,6 +2856,174 @@
           .join('');
         bindAdminDeleteButtons(postsList, renderAdminLists);
       }
+
+      renderAdminBgm();
+    }
+
+    function syncLegacyBgmFields(bgmCfg) {
+      const def =
+        (bgmCfg.tracks || []).find((t) => t.id === bgmCfg.defaultTrackId) ||
+        (bgmCfg.tracks || []).find((t) => t.enabled !== false) ||
+        (bgmCfg.tracks || [])[0];
+      if (def) {
+        bgmCfg.title = def.title;
+        bgmCfg.subtitle = def.subtitle;
+        bgmCfg.audioUrl = def.audioUrl || '';
+      }
+    }
+
+    function renderAdminBgm() {
+      const bgmCfg = ensureBgmConfig();
+      const tracks = bgmCfg.tracks || [];
+      const defaultSelect = qs('#bgmDefaultTrackSelect');
+      const volInput = qs('#bgmDefaultVolumeInput');
+      const volLabel = qs('#bgmDefaultVolumeLabel');
+      const bgmList = qs('#adminBgmList');
+
+      if (defaultSelect) {
+        const enabledTracks = tracks.filter((t) => t.enabled !== false);
+        const listForSelect = enabledTracks.length ? enabledTracks : tracks;
+        defaultSelect.innerHTML = listForSelect
+          .map(
+            (t) =>
+              `<option value="${escapeHtml(t.id)}"${t.id === bgmCfg.defaultTrackId ? ' selected' : ''}>${escapeHtml(t.icon || '🎵')} ${escapeHtml(t.title)} — ${escapeHtml(t.subtitle || '')}</option>`
+          )
+          .join('');
+      }
+
+      if (volInput && volLabel) {
+        volInput.value = String(bgmCfg.defaultVolume);
+        volLabel.textContent = `${Math.round(bgmCfg.defaultVolume * 100)}%`;
+      }
+
+      if (!bgmList) return;
+      const bgmState = window.CHRIS_BGM ? window.CHRIS_BGM.getState() : { isPlaying: false, currentTrackId: '' };
+      const builtInIds = new Set(DEFAULT_BGM_TRACKS.map((t) => t.id));
+
+      bgmList.innerHTML = tracks
+        .map((t) => {
+          const isDefault = t.id === bgmCfg.defaultTrackId;
+          const isEnabled = t.enabled !== false;
+          const isBuiltIn = builtInIds.has(t.id);
+          const isPreviewing = bgmState.isPlaying && bgmState.currentTrackId === t.id;
+          const sourceText = t.audioUrl ? `自訂音訊：${t.audioUrl}` : `內建曲風引擎（${t.preset || 'nordic-breeze'}）`;
+          return `
+            <div class="admin-item-row">
+              <div class="admin-item-left">
+                <div class="bgm-track-icon" style="width:42px;height:42px;font-size:1.15rem;">${escapeHtml(t.icon || '🎵')}</div>
+                <div>
+                  <div class="admin-item-title">
+                    ${escapeHtml(t.title)}
+                    ${isDefault ? '<span class="admin-bgm-badge">全站預設</span>' : ''}
+                    ${!isEnabled ? '<span class="admin-bgm-badge muted">已隱藏</span>' : ''}
+                  </div>
+                  <div class="admin-item-meta">${escapeHtml(t.subtitle || '')} · ${escapeHtml(sourceText)}</div>
+                </div>
+              </div>
+              <div class="spot-action-group">
+                <button type="button" class="btn-edit-sm" data-bgm-action="preview" data-bgm-id="${escapeHtml(t.id)}">${isPreviewing ? '❚❚ 停止試聽' : '▶ 試聽'}</button>
+                ${
+                  !isDefault && isEnabled
+                    ? `<button type="button" class="btn-edit-sm" data-bgm-action="default" data-bgm-id="${escapeHtml(t.id)}">設為預設</button>`
+                    : ''
+                }
+                <button type="button" class="btn-edit-sm" data-bgm-action="toggle" data-bgm-id="${escapeHtml(t.id)}">${isEnabled ? '隱藏' : '啟用'}</button>
+                ${
+                  !isBuiltIn
+                    ? `<button type="button" class="btn-danger-sm" data-bgm-action="delete" data-bgm-id="${escapeHtml(t.id)}">刪除</button>`
+                    : ''
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      qsa('[data-bgm-action]', bgmList).forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const action = btn.dataset.bgmAction;
+          const id = btn.dataset.bgmId;
+          const track = tracks.find((item) => item.id === id);
+          if (!track) return;
+
+          if (action === 'preview') {
+            if (window.CHRIS_BGM) {
+              window.CHRIS_BGM.previewTrack(id);
+              renderAdminBgm();
+            }
+            return;
+          }
+
+          if (action === 'default') {
+            bgmCfg.defaultTrackId = id;
+            syncLegacyBgmFields(bgmCfg);
+            btn.disabled = true;
+            try {
+              await admin.saveDataToGitHub(data, `Admin set default BGM: ${track.title}`);
+              if (window.CHRIS_BGM) window.CHRIS_BGM.refresh();
+              renderAdminBgm();
+              showToast(`✓ 已將「${track.title}」設為全站預設背景音樂`);
+            } catch (err) {
+              showToast(`更新失敗：${err.message}`);
+            } finally {
+              btn.disabled = false;
+            }
+            return;
+          }
+
+          if (action === 'toggle') {
+            const currentlyEnabled = track.enabled !== false;
+            const enabledCount = tracks.filter((item) => item.enabled !== false).length;
+            if (currentlyEnabled && enabledCount <= 1) {
+              showToast('至少需保留 1 首啟用中的背景音樂曲目');
+              return;
+            }
+            track.enabled = !currentlyEnabled;
+            if (!track.enabled && bgmCfg.defaultTrackId === id) {
+              const fallback = tracks.find((item) => item.enabled !== false);
+              if (fallback) bgmCfg.defaultTrackId = fallback.id;
+            }
+            syncLegacyBgmFields(bgmCfg);
+            btn.disabled = true;
+            try {
+              await admin.saveDataToGitHub(data, `Admin ${track.enabled ? 'enable' : 'hide'} BGM track: ${track.title}`);
+              if (window.CHRIS_BGM) window.CHRIS_BGM.refresh();
+              renderAdminBgm();
+              showToast(track.enabled ? `✓ 已啟用「${track.title}」` : `✓ 已隱藏「${track.title}」`);
+            } catch (err) {
+              track.enabled = currentlyEnabled;
+              showToast(`更新失敗：${err.message}`);
+            } finally {
+              btn.disabled = false;
+            }
+            return;
+          }
+
+          if (action === 'delete') {
+            if (!window.confirm(`確定要刪除自訂背景音樂「${track.title}」嗎？`)) return;
+            const idx = tracks.findIndex((item) => item.id === id);
+            if (idx === -1) return;
+            const removed = tracks.splice(idx, 1)[0];
+            if (bgmCfg.defaultTrackId === id) {
+              const fallback = tracks.find((item) => item.enabled !== false) || tracks[0];
+              if (fallback) bgmCfg.defaultTrackId = fallback.id;
+            }
+            syncLegacyBgmFields(bgmCfg);
+            btn.disabled = true;
+            try {
+              await admin.saveDataToGitHub(data, `Admin delete BGM track: ${removed.title}`);
+              if (window.CHRIS_BGM) window.CHRIS_BGM.refresh();
+              renderAdminBgm();
+              showToast(`✓ 已刪除「${removed.title}」`);
+            } catch (err) {
+              tracks.splice(idx, 0, removed);
+              showToast(`刪除失敗：${err.message}`);
+            } finally {
+              btn.disabled = false;
+            }
+          }
+        });
+      });
     }
 
     function updateAuthView() {
@@ -2376,7 +3105,7 @@
         btn.addEventListener('click', () => switchAdminTab(btn.dataset.tab));
       });
       const initialHash = window.location.hash.replace('#', '');
-      if (['photos', 'videos', 'food', 'posts'].includes(initialHash)) {
+      if (['photos', 'videos', 'food', 'posts', 'bgm'].includes(initialHash)) {
         switchAdminTab(initialHash);
       }
     }
@@ -2609,6 +3338,106 @@
           setMsg(msg, '✓ 隨筆已發布並同步至 GitHub（約 1 分鐘生效）');
         } catch (err) {
           setMsg(msg, `發布失敗：${err.message}`, true);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    }
+
+    // Form 5: Save Site-Wide Default BGM Settings
+    const bgmDefaultForm = qs('#bgmDefaultForm');
+    const bgmDefaultVolInput = qs('#bgmDefaultVolumeInput');
+    const bgmDefaultVolLabel = qs('#bgmDefaultVolumeLabel');
+    if (bgmDefaultVolInput && bgmDefaultVolLabel) {
+      bgmDefaultVolInput.addEventListener('input', () => {
+        bgmDefaultVolLabel.textContent = `${Math.round(parseFloat(bgmDefaultVolInput.value || '0.35') * 100)}%`;
+      });
+    }
+    if (bgmDefaultForm) {
+      bgmDefaultForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const bgmCfg = ensureBgmConfig();
+        const nextDefaultId = qs('#bgmDefaultTrackSelect').value;
+        const nextVol = parseFloat(qs('#bgmDefaultVolumeInput').value);
+        const msg = qs('#bgmDefaultMsg');
+        const btn = qs('#saveBgmDefaultBtn');
+
+        bgmCfg.defaultTrackId = nextDefaultId;
+        if (!Number.isNaN(nextVol) && nextVol >= 0 && nextVol <= 1) {
+          bgmCfg.defaultVolume = Math.round(nextVol * 100) / 100;
+        }
+        syncLegacyBgmFields(bgmCfg);
+
+        btn.disabled = true;
+        setMsg(msg, '正在同步預設音樂設定至 GitHub…');
+        try {
+          await admin.saveDataToGitHub(data, `Admin update default BGM: ${bgmCfg.title}`);
+          if (window.CHRIS_BGM) window.CHRIS_BGM.refresh();
+          renderAdminBgm();
+          setMsg(msg, '✓ 全站預設背景音樂已更新並同步至 GitHub（約 1 分鐘生效）');
+        } catch (err) {
+          setMsg(msg, `儲存失敗：${err.message}`, true);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    }
+
+    // Form 6: Add Custom BGM Track
+    const addBgmTrackForm = qs('#addBgmTrackForm');
+    const bgmTrackSourceSelect = qs('#bgmTrackSourceSelect');
+    const bgmTrackUrlRow = qs('#bgmTrackUrlRow');
+    if (bgmTrackSourceSelect && bgmTrackUrlRow) {
+      const syncUrlVisibility = () => {
+        bgmTrackUrlRow.classList.toggle('hidden', bgmTrackSourceSelect.value !== 'custom');
+      };
+      bgmTrackSourceSelect.addEventListener('change', syncUrlVisibility);
+      syncUrlVisibility();
+    }
+    if (addBgmTrackForm) {
+      addBgmTrackForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const bgmCfg = ensureBgmConfig();
+        const title = qs('#bgmTrackTitleInput').value.trim();
+        const subtitle = qs('#bgmTrackSubtitleInput').value.trim();
+        const source = qs('#bgmTrackSourceSelect').value;
+        const icon = qs('#bgmTrackIconInput').value.trim() || '🎵';
+        const audioUrl = source === 'custom' ? qs('#bgmTrackUrlInput').value.trim() : '';
+        const msg = qs('#addBgmTrackMsg');
+        const btn = qs('#addBgmTrackBtn');
+
+        if (!title || !subtitle) return;
+        if (source === 'custom' && !audioUrl) {
+          setMsg(msg, '選擇自訂音訊時，請填寫 MP3 / 音訊連結或站內路徑', true);
+          return;
+        }
+
+        const newTrack = {
+          id: `bgm-${Date.now().toString(36)}`,
+          title,
+          subtitle,
+          icon,
+          preset: source === 'custom' ? 'custom' : source,
+          audioUrl,
+          enabled: true
+        };
+
+        bgmCfg.tracks.push(newTrack);
+        btn.disabled = true;
+        setMsg(msg, '正在新增曲目並同步至 GitHub…');
+        try {
+          await admin.saveDataToGitHub(data, `Admin add BGM track: ${title}`);
+          addBgmTrackForm.reset();
+          if (bgmTrackSourceSelect && bgmTrackUrlRow) {
+            bgmTrackUrlRow.classList.toggle('hidden', bgmTrackSourceSelect.value !== 'custom');
+          }
+          if (window.CHRIS_BGM) window.CHRIS_BGM.refresh();
+          renderAdminBgm();
+          setMsg(msg, '✓ 曲目已新增並同步至 GitHub（約 1 分鐘生效）');
+        } catch (err) {
+          const idx = bgmCfg.tracks.indexOf(newTrack);
+          if (idx >= 0) bgmCfg.tracks.splice(idx, 1);
+          setMsg(msg, `新增失敗：${err.message}`, true);
         } finally {
           btn.disabled = false;
         }

@@ -31,9 +31,57 @@ window.CHRIS_DATA = {
   },
   "bgm": {
     "title": "Nordic Breeze",
-    "subtitle": "北歐輕鬆輕柔",
+    "subtitle": "北歐微風吉他",
     "audioUrl": "",
-    "defaultVolume": 0.35
+    "defaultVolume": 0.35,
+    "defaultTrackId": "nordic-breeze",
+    "tracks": [
+      {
+        "id": "nordic-breeze",
+        "title": "Nordic Breeze",
+        "subtitle": "北歐微風吉他",
+        "icon": "🌿",
+        "preset": "nordic-breeze",
+        "audioUrl": "",
+        "enabled": true
+      },
+      {
+        "id": "soft-piano",
+        "title": "Soft Piano",
+        "subtitle": "靜謐北歐鋼琴",
+        "icon": "🎹",
+        "preset": "soft-piano",
+        "audioUrl": "",
+        "enabled": true
+      },
+      {
+        "id": "lofi-cafe",
+        "title": "Lo-Fi Café",
+        "subtitle": "微醺咖啡館",
+        "icon": "☕",
+        "preset": "lofi-cafe",
+        "audioUrl": "",
+        "enabled": true
+      },
+      {
+        "id": "rain-window",
+        "title": "Rain & Window",
+        "subtitle": "窗邊細雨氛圍",
+        "icon": "🌧️",
+        "preset": "rain-window",
+        "audioUrl": "",
+        "enabled": true
+      },
+      {
+        "id": "music-box",
+        "title": "Music Box",
+        "subtitle": "溫柔八音盒",
+        "icon": "✨",
+        "preset": "music-box",
+        "audioUrl": "",
+        "enabled": true
+      }
+    ]
   },
   "posts": [
     {

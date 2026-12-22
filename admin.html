@@ -123,6 +123,7 @@
             <button type="button" class="filter-pill" data-tab="videos">日常影音管理</button>
             <button type="button" class="filter-pill" data-tab="food">美食地圖管理</button>
             <button type="button" class="filter-pill" data-tab="posts">生活隨筆管理</button>
+            <button type="button" class="filter-pill" data-tab="bgm">背景音樂設定</button>
           </div>
 
           <!-- Tab: Photos -->
@@ -292,6 +293,66 @@
               </form>
             </div>
             <div class="admin-list" id="adminPostsList"></div>
+          </div>
+
+          <!-- Tab: Background Music Settings -->
+          <div class="admin-panel hidden" id="panel-bgm">
+            <div class="admin-card" style="margin-bottom:26px;">
+              <h3 class="admin-subtitle">🎵 全站預設背景音樂設定</h3>
+              <form id="bgmDefaultForm" class="admin-form-grid">
+                <div class="form-row">
+                  <label for="bgmDefaultTrackSelect">訪客初次進站預設曲風 *</label>
+                  <select id="bgmDefaultTrackSelect" class="admin-input"></select>
+                </div>
+                <div class="form-row">
+                  <label for="bgmDefaultVolumeInput">預設音量（<span id="bgmDefaultVolumeLabel">35%</span>）</label>
+                  <input type="range" id="bgmDefaultVolumeInput" class="admin-input" min="0" max="1" step="0.05" value="0.35" style="padding:8px 0;" />
+                </div>
+                <div class="form-row-full modal-meta-actions">
+                  <button type="submit" class="btn btn-primary" id="saveBgmDefaultBtn">儲存預設設定並同步至 GitHub</button>
+                  <span class="admin-feedback" id="bgmDefaultMsg"></span>
+                </div>
+              </form>
+            </div>
+
+            <div class="admin-card" style="margin-bottom:26px;">
+              <h3 class="admin-subtitle">＋ 新增自訂背景音樂曲目</h3>
+              <form id="addBgmTrackForm" class="admin-form-grid">
+                <div class="form-row">
+                  <label for="bgmTrackTitleInput">曲目名稱 *</label>
+                  <input type="text" id="bgmTrackTitleInput" class="admin-input" placeholder="例如：Sunday Vinyl" required />
+                </div>
+                <div class="form-row">
+                  <label for="bgmTrackSubtitleInput">簡短氛圍說明 *</label>
+                  <input type="text" id="bgmTrackSubtitleInput" class="admin-input" placeholder="例如：週日午後黑膠輕音樂" required />
+                </div>
+                <div class="form-row">
+                  <label for="bgmTrackSourceSelect">音樂來源類型</label>
+                  <select id="bgmTrackSourceSelect" class="admin-input">
+                    <option value="custom">自訂 MP3 / 音訊網址</option>
+                    <option value="nordic-breeze">內建引擎：北歐微風吉他</option>
+                    <option value="soft-piano">內建引擎：靜謐北歐鋼琴</option>
+                    <option value="lofi-cafe">內建引擎：微醺咖啡館</option>
+                    <option value="rain-window">內建引擎：窗邊細雨氛圍</option>
+                    <option value="music-box">內建引擎：溫柔八音盒</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="bgmTrackIconInput">圖示（Emoji）</label>
+                  <input type="text" id="bgmTrackIconInput" class="admin-input" value="🎵" maxlength="4" />
+                </div>
+                <div class="form-row form-row-full" id="bgmTrackUrlRow">
+                  <label for="bgmTrackUrlInput">音訊連結或站內路徑（MP3 / M4A / OGG）</label>
+                  <input type="text" id="bgmTrackUrlInput" class="admin-input" placeholder="例如：assets/audio/sunday.mp3 或 https://.../music.mp3" />
+                </div>
+                <div class="form-row-full modal-meta-actions">
+                  <button type="submit" class="btn btn-primary" id="addBgmTrackBtn">新增曲目並同步至 GitHub</button>
+                  <span class="admin-feedback" id="addBgmTrackMsg"></span>
+                </div>
+              </form>
+            </div>
+
+            <div class="admin-list" id="adminBgmList"></div>
           </div>
         </div>
       </section>

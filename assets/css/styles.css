@@ -1775,18 +1775,197 @@ button {
 
 
 /* ==========================================================================
-   Floating Nordic Background Music Player
+   Floating Nordic Background Music Player & Track Picker Popover
    ========================================================================== */
 
-.bgm-player {
+.bgm-dock {
   position: fixed;
   right: 22px;
   bottom: 22px;
   z-index: 85;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.bgm-popover {
+  width: 288px;
+  max-width: calc(100vw - 28px);
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--header-bg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  transform-origin: bottom right;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.24s var(--ease), transform 0.28s var(--ease), visibility 0.24s var(--ease);
+}
+
+.bgm-dock.open .bgm-popover {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.bgm-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 4px 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.bgm-popover-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+}
+
+.bgm-popover-close {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  line-height: 1;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.bgm-popover-close:hover {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.bgm-track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 330px;
+  overflow-y: auto;
+  padding-right: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.bgm-track-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.18s var(--ease);
+}
+
+.bgm-track-item:hover {
+  background: var(--accent-soft);
+}
+
+.bgm-track-item.active {
+  background: var(--accent-soft);
+  border-color: var(--border-strong);
+}
+
+.bgm-track-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+  flex-shrink: 0;
+}
+
+.bgm-track-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  line-height: 1.3;
+}
+
+.bgm-track-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bgm-track-sub {
+  font-size: 0.71rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bgm-track-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.bgm-popover-foot {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.bgm-vol-icon {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  flex-shrink: 0;
+}
+
+.bgm-popover-vol {
+  flex: 1;
+  height: 4px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.bgm-vol-pct {
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+  min-width: 32px;
+  text-align: right;
+}
+
+.bgm-player {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 14px 8px 10px;
+  padding: 8px 12px 8px 10px;
   border-radius: 999px;
   background: var(--header-bg);
   backdrop-filter: blur(18px);
@@ -1831,19 +2010,26 @@ button {
   display: flex;
   flex-direction: column;
   line-height: 1.25;
-  padding-right: 4px;
+  padding-right: 2px;
   cursor: pointer;
+  max-width: 150px;
 }
 
 .bgm-title {
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .bgm-status {
   font-size: 0.7rem;
   color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .bgm-bars {
@@ -1885,6 +2071,38 @@ button {
   }
 }
 
+.bgm-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.bgm-menu-btn:hover,
+.bgm-dock.open .bgm-menu-btn {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--border-strong);
+}
+
+.bgm-menu-chevron {
+  display: inline-block;
+  font-size: 0.65rem;
+  transition: transform 0.25s var(--ease);
+}
+
+.bgm-dock.open .bgm-menu-chevron {
+  transform: rotate(180deg);
+}
+
 .bgm-vol-wrap {
   display: inline-flex;
   align-items: center;
@@ -1893,17 +2111,42 @@ button {
 }
 
 .bgm-vol {
-  width: 62px;
+  width: 58px;
   height: 4px;
   accent-color: var(--accent);
   cursor: pointer;
 }
 
+.admin-bgm-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--accent);
+  vertical-align: middle;
+}
+
+.admin-bgm-badge.muted {
+  background: var(--bg-soft);
+  color: var(--ink-muted);
+}
+
 @media (max-width: 600px) {
-  .bgm-player {
+  .bgm-dock {
     right: 14px;
     bottom: 14px;
-    padding: 7px 12px 7px 8px;
+  }
+
+  .bgm-player {
+    padding: 7px 10px 7px 8px;
+    gap: 8px;
+  }
+
+  .bgm-info {
+    max-width: 118px;
   }
 
   .bgm-vol-wrap {
