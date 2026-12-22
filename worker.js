@@ -93,12 +93,19 @@ async function isAuthenticated(request, env) {
   return verifySessionToken(getSigningSecret(env), cookies[COOKIE_NAME]);
 }
 
+function getGithubToken(env) {
+  return String(env.GITHUB_TOKEN || '')
+    .trim()
+    .replace(/^(?:Bearer|token)\s+/i, '');
+}
+
 async function ghFetch(env, path, options = {}) {
+  const token = getGithubToken(env);
   const res = await fetch(`https://api.github.com${path}`, {
     ...options,
     headers: {
       Accept: 'application/vnd.github+json',
-      Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+      Authorization: `Bearer ${token}`,
       'User-Agent': 'enzoroom-linchris-worker',
       'X-GitHub-Api-Version': '2022-11-28',
       ...(options.headers || {})
@@ -110,6 +117,9 @@ async function ghFetch(env, path, options = {}) {
       const body = await res.json();
       if (body && body.message) msg = body.message;
     } catch (e) {}
+    if (res.status === 401) {
+      msg = `${msg}（Cloudflare Workers 的 GITHUB_TOKEN 無效或已過期，請重新產生並更新後再試）`;
+    }
     throw new Error(msg);
   }
   return res.json();
