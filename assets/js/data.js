@@ -576,6 +576,18 @@ window.CHRIS_DATA = {
   ],
   "videos": [
     {
+      "id": "vid-eu-hallstatt-christmas",
+      "title": "Snowy Hallstatt｜哈爾施塔特・聖誕雪夜慵懶爵士",
+      "category": "2026 歐洲蜜月之旅",
+      "duration": "03:36",
+      "date": "2026.12.23",
+      "location": "奧地利 · 哈爾施塔特 Hallstatt",
+      "thumbnail": "assets/images/2026-europe-honeymoon/hallstatt-christmas-video-cover.jpg",
+      "description": "將 2026 歐洲蜜月之旅在奧地利哈爾施塔特留下的珍貴合影，化作飄雪與暖黃聖誕樹燈火交織的冬夜雪景，搭配三首原創聖誕慵懶爵士樂，收藏專屬彼此的浪漫冬日回憶。",
+      "youtubeId": "oUB3_GuF_Fo",
+      "videoUrl": ""
+    },
+    {
       "id": "vid-bobo-medicine",
       "title": "世界最難的事 = 餵波波吃藥",
       "category": "親子日常",
