@@ -576,6 +576,18 @@ window.CHRIS_DATA = {
   ],
   "videos": [
     {
+      "id": "vid-eu-hallstatt-classical-christmas",
+      "title": "Winter in Hallstatt｜哈爾施塔特・歐洲古典聖誕飄雪樂章",
+      "category": "2026 歐洲蜜月之旅",
+      "duration": "03:45",
+      "date": "2026.12.24",
+      "location": "奧地利 · 哈爾施塔特 Hallstatt",
+      "thumbnail": "assets/images/2026-europe-honeymoon/hallstatt-classical-christmas-cover.jpg",
+      "description": "保留哈爾施塔特原照真實人像，讓細雪真實飄落停留在髮梢與肩頭，搭配維也納初雪圓舞曲、巴洛克聖誕牧歌與薩爾茨堡聖夜金鐘三首歐陸古典聖誕室內樂。",
+      "youtubeId": "",
+      "videoUrl": "assets/videos/hallstatt-classical-christmas-snow.mp4"
+    },
+    {
       "id": "vid-eu-hallstatt-christmas",
       "title": "Snowy Hallstatt｜哈爾施塔特・聖誕雪夜慵懶爵士",
       "category": "2026 歐洲蜜月之旅",
