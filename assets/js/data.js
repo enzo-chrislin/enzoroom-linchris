@@ -611,6 +611,18 @@ window.CHRIS_DATA = {
       "videoUrl": ""
     },
     {
+      "id": "vid-enyou-dad-teasing",
+      "title": "林恩右小時候被爸爸捉弄｜超淡定萌表情日常",
+      "category": "親子日常",
+      "duration": "00:11",
+      "date": "2026.12.26",
+      "location": "微風中的麵波豆",
+      "thumbnail": "assets/images/mian-bo-dou/video-enyou-dad-teasing.jpg",
+      "description": "記錄林恩右小時候坐在爸爸腿上被輕輕拉眼角捉弄的超可愛瞬間——任憑爸爸怎麼逗弄，始終一臉淡定又呆萌，讓人忍不住重播好幾遍的療癒親子片段。",
+      "youtubeId": "",
+      "videoUrl": "assets/videos/enyou-dad-teasing.mp4"
+    },
+    {
       "id": "vid-brothers-comforting",
       "title": "哥哥溫柔哄弟弟｜餐搖椅旁的超萌兄弟互動日常",
       "category": "親子日常",
