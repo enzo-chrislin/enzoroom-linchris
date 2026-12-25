@@ -600,6 +600,18 @@ window.CHRIS_DATA = {
       "videoUrl": ""
     },
     {
+      "id": "vid-brothers-comforting",
+      "title": "哥哥溫柔哄弟弟｜餐搖椅旁的超萌兄弟互動日常",
+      "category": "親子日常",
+      "duration": "01:55",
+      "date": "2026.12.22",
+      "location": "微風中的麵波豆",
+      "thumbnail": "assets/images/mian-bo-dou/video-brothers-comforting.jpg",
+      "description": "記錄哥哥在紫色餐搖椅旁輕輕摸著弟弟臉頰、拿著小玩具努力哄弟弟開心的超可愛親子片段，滿滿都是兄弟間最真實溫暖的成長回憶。",
+      "youtubeId": "",
+      "videoUrl": "assets/videos/brothers-comforting-baby.mp4"
+    },
+    {
       "id": "vid-bobo-medicine",
       "title": "世界最難的事 = 餵波波吃藥",
       "category": "親子日常",
