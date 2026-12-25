@@ -202,6 +202,17 @@ window.CHRIS_DATA = {
       "featured": true
     },
     {
+      "id": "ph-fam-02",
+      "title": "林恩上小時候與阿祖的溫暖時光",
+      "category": "我們與孩子",
+      "albumId": "album-us-and-kids",
+      "src": "assets/images/us-and-kids/family-02.jpg",
+      "location": "冬日團聚 · 親子時光",
+      "date": "Family",
+      "camera": "Family Portrait",
+      "caption": "微涼的日子裡開著暖爐，小時候的林恩上在懷裡拿著小點心笑得超開心，身旁有阿祖滿臉慈愛地陪伴著，是最珍貴溫暖的跨世代家人合照。"
+    },
+    {
       "id": "ph-gp-01",
       "title": "與最愛奶奶的溫暖合照",
       "category": "我的摯愛(爺爺奶奶)",
