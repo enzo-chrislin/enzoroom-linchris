@@ -281,6 +281,28 @@ window.CHRIS_DATA = {
       "caption": "在客廳裡開心地對著鏡頭展示心愛的瑪利歐角色小公仔——汪汪與金色砲彈、紅龜殼，臉上滿滿都是孩子專屬的純真喜悅。"
     },
     {
+      "id": "ph-mbd-xmas-01",
+      "title": "聖誕夜的床上三兄弟排排躺",
+      "category": "麵波豆三兄弟",
+      "albumId": "album-mian-bo-dou",
+      "src": "assets/images/mian-bo-dou/christmas-2021-01.jpg",
+      "location": "家中臥室 · 聖誕親子日常",
+      "date": "2021.12.27",
+      "camera": "Indoor · Family Portrait",
+      "caption": "麵麵、波波左右依偎在條紋床單上開心比 YA，中間睡得香甜的小豆豆穿著整套聖誕老人裝吸著奶嘴，三兄弟同框的畫面超級療癒。"
+    },
+    {
+      "id": "ph-mbd-xmas-02",
+      "title": "迷你聖誕小豆豆的可愛萌照",
+      "category": "麵波豆三兄弟",
+      "albumId": "album-mian-bo-dou",
+      "src": "assets/images/mian-bo-dou/christmas-2021-02.jpg",
+      "location": "聖誕紀念 · 寶寶寫真",
+      "date": "2021.12.27",
+      "camera": "Festive Collage · Baby Portrait",
+      "caption": "戴著大大的聖誕帽、穿上紅白條紋聖誕裝與可愛奶嘴鏈的小豆豆，配上復古像素風聖誕樹背景，留住人生第一個聖誕節最呆萌的模樣。"
+    },
+    {
       "id": "ph-eu-01",
       "title": "哈爾施塔特的盛夏湖光與笑容",
       "category": "2026 歐洲蜜月之旅",
