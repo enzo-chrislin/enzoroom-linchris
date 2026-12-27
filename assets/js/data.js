@@ -213,6 +213,17 @@ window.CHRIS_DATA = {
       "caption": "微涼的日子裡開著暖爐，小時候的林恩上在懷裡拿著小點心笑得超開心，身旁有阿祖滿臉慈愛地陪伴著，是最珍貴溫暖的跨世代家人合照。"
     },
     {
+      "id": "ph-fam-03",
+      "title": "紅沙發上的父子四人聖誕合照",
+      "category": "我們與孩子",
+      "albumId": "album-us-and-kids",
+      "src": "assets/images/us-and-kids/family-03.jpg",
+      "location": "家中客廳 · 聖誕親子時光",
+      "date": "2021.12.27",
+      "camera": "Family Portrait",
+      "caption": "2021 年聖誕節最可愛的父子四人同框——紅沙發上左右坐著兩個哥哥，爸爸懷裡抱著穿上聖誕老人裝甜睡的小寶貝，滿滿都是溫馨幸福的節日回憶。"
+    },
+    {
       "id": "ph-gp-01",
       "title": "與最愛奶奶的溫暖合照",
       "category": "我的摯愛(爺爺奶奶)",
