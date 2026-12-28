@@ -235,6 +235,17 @@ window.CHRIS_DATA = {
       "caption": "在阿祖家的磨石子客廳裡，小寶貝雙手舉著心愛的小被被委屈大哭，一旁的阿祖靜靜坐著溫柔看著他，充滿生活感又讓人會心一笑的跨世代珍貴回憶。"
     },
     {
+      "id": "ph-fam-05",
+      "title": "阿祖懷裡甜睡的小恩佐",
+      "category": "我們與孩子",
+      "albumId": "album-us-and-kids",
+      "src": "assets/images/us-and-kids/family-05.jpg",
+      "location": "老家紅磚灶咖 · 跨代溫馨時光",
+      "date": "Family",
+      "camera": "Family Portrait",
+      "caption": "在老家熟悉的紅磚大灶旁，阿祖坐在藤椅上溫柔抱著圓滾滾的小林恩佐，吹著小電扇一起安穩熟睡，是歲月裡最溫柔動人的畫面。"
+    },
+    {
       "id": "ph-gp-01",
       "title": "與最愛奶奶的溫暖合照",
       "category": "我的摯愛(爺爺奶奶)",
@@ -245,6 +256,17 @@ window.CHRIS_DATA = {
       "camera": "Family Portrait",
       "caption": "牽著手、搭著肩一起留下燦爛笑容，是心底最珍貴、最溫暖的畫面。",
       "featured": true
+    },
+    {
+      "id": "ph-gp-02",
+      "title": "阿祖與小林恩佐的溫柔午睡時光",
+      "category": "我的摯愛(爺爺奶奶)",
+      "albumId": "album-beloved-grandparents",
+      "src": "assets/images/us-and-kids/family-05.jpg",
+      "location": "老家紅磚灶咖 · 珍貴時光",
+      "date": "Cherished",
+      "camera": "Family Portrait",
+      "caption": "在老家熟悉的紅磚大灶旁，阿祖坐在藤椅上溫柔抱著圓滾滾的小林恩佐，吹著小電扇一起安穩熟睡，是心底永遠珍藏的跨世代溫暖畫面。"
     },
     {
       "id": "ph-mbd-01",
