@@ -224,6 +224,17 @@ window.CHRIS_DATA = {
       "caption": "2021 年聖誕節最可愛的父子四人同框——紅沙發上左右坐著兩個哥哥，爸爸懷裡抱著穿上聖誕老人裝甜睡的小寶貝，滿滿都是溫馨幸福的節日回憶。"
     },
     {
+      "id": "ph-fam-04",
+      "title": "舉著小被被大哭的萌娃與溫柔守候的阿祖",
+      "category": "我們與孩子",
+      "albumId": "album-us-and-kids",
+      "src": "assets/images/us-and-kids/family-04.jpg",
+      "location": "阿祖家客廳 · 親子時光",
+      "date": "Family",
+      "camera": "Family Portrait",
+      "caption": "在阿祖家的磨石子客廳裡，小寶貝雙手舉著心愛的小被被委屈大哭，一旁的阿祖靜靜坐著溫柔看著他，充滿生活感又讓人會心一笑的跨世代珍貴回憶。"
+    },
+    {
       "id": "ph-gp-01",
       "title": "與最愛奶奶的溫暖合照",
       "category": "我的摯愛(爺爺奶奶)",
