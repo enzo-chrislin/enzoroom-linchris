@@ -236,14 +236,14 @@ window.CHRIS_DATA = {
     },
     {
       "id": "ph-fam-05",
-      "title": "阿祖懷裡甜睡的小恩佐",
+      "title": "阿祖懷裡甜睡的麵麵",
       "category": "我們與孩子",
       "albumId": "album-us-and-kids",
       "src": "assets/images/us-and-kids/family-05.jpg",
       "location": "老家紅磚灶咖 · 跨代溫馨時光",
       "date": "Family",
       "camera": "Family Portrait",
-      "caption": "在老家熟悉的紅磚大灶旁，阿祖坐在藤椅上溫柔抱著圓滾滾的小林恩佐，吹著小電扇一起安穩熟睡，是歲月裡最溫柔動人的畫面。"
+      "caption": "在老家熟悉的紅磚大灶旁，阿祖坐在藤椅上溫柔抱著圓滾滾的麵麵，吹著小電扇一起安穩熟睡，是歲月裡最溫柔動人的畫面。"
     },
     {
       "id": "ph-gp-01",
