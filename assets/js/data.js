@@ -832,6 +832,41 @@ window.CHRIS_DATA = {
   ],
   "foodSpots": [
     {
+      "id": "spot-zhenpin-xiaochi",
+      "name": "珍品小吃（模範市場米粉芋頭）",
+      "category": "在地小吃",
+      "city": "台中",
+      "area": "西區模範街",
+      "rating": 4.8,
+      "price": "$ · 銅板價（約 NT$40–100）",
+      "hours": "06:00 – 13:00（週日、週一公休・建議以現場公告為準）",
+      "transport": "近勤美草悟道與模範市場・周邊路邊停車或收費停車場",
+      "highlights": [
+        "大塊綿密招牌米粉芋",
+        "古早味肉燥炒麵",
+        "老滷鍋銅板小菜"
+      ],
+      "lat": 24.1483744,
+      "lng": 120.6667894,
+      "address": "台中市西區模範街20-1號",
+      "mustOrder": "米粉芋（芋頭米粉）、古早味炒麵、滷豆腐、滷蛋、粉腸",
+      "note": "隱身在台中西區模範市場內的超人氣古早味老店！招牌米粉芋給料大方，大塊芋頭外Q內鬆綿密不軟爛，搭配油蔥肉燥與韭菜提香的細米粉湯頭超迷人；再配一盤淋滿肉燥的古早味炒麵與入味滷豆腐、粉腸，是讓人一早就會想念的台中道地早午餐。",
+      "tips": "只收現金；大麵羹與熱門小菜常提早售完，建議早一點前往；炒麵加上桌上的辣椒醬或東泉辣椒醬更對味。",
+      "visitedDate": "2026.12",
+      "photo": "assets/images/food-zhenpin-01.jpg",
+      "photos": [
+        {
+          "src": "assets/images/food-zhenpin-01.jpg",
+          "caption": "招牌大塊綿密米粉芋，搭配韭菜油蔥肉燥湯頭與滷豆腐、粉腸小菜"
+        },
+        {
+          "src": "assets/images/food-zhenpin-02.jpg",
+          "caption": "香氣十足的古早味肉燥炒麵，配上入味滷蛋、滷豆腐與芋頭米粉湯"
+        }
+      ],
+      "googleMapsUrl": "https://maps.app.goo.gl/2Dhm5RU7eyrSh4Z96"
+    },
+    {
       "id": "spot-jialao-tofu",
       "name": "茄荖臭豆腐",
       "category": "在地小吃",
