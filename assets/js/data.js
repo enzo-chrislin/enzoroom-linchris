@@ -246,6 +246,17 @@ window.CHRIS_DATA = {
       "caption": "在老家熟悉的紅磚大灶旁，阿祖坐在藤椅上溫柔抱著圓滾滾的麵麵，吹著小電扇一起安穩熟睡，是歲月裡最溫柔動人的畫面。"
     },
     {
+      "id": "ph-fam-06",
+      "title": "急流泛舟與雨衣裡的燦爛笑臉",
+      "category": "我們與孩子",
+      "albumId": "album-us-and-kids",
+      "src": "assets/images/us-and-kids/family-06.jpg",
+      "location": "遊樂園急流泛舟 · 親子出遊",
+      "date": "Family",
+      "camera": "Outdoor · Family Portrait",
+      "caption": "穿上白色與黃色雨衣一起坐上圓形泛舟艇，沿著激流一路歡笑比 YA，把遊樂園裡最暢快又充滿笑聲的親子出遊瞬間定格下來。"
+    },
+    {
       "id": "ph-gp-01",
       "title": "與最愛奶奶的溫暖合照",
       "category": "我的摯愛(爺爺奶奶)",
@@ -267,6 +278,17 @@ window.CHRIS_DATA = {
       "date": "Cherished",
       "camera": "Family Portrait",
       "caption": "在老家熟悉的紅磚大灶旁，阿祖坐在藤椅上溫柔抱著圓滾滾的小林恩左，吹著小電扇一起安穩熟睡，是心底永遠珍藏的跨世代溫暖畫面。"
+    },
+    {
+      "id": "ph-gp-03",
+      "title": "老宅門前階梯上的三代溫暖相伴",
+      "category": "我的摯愛(爺爺奶奶)",
+      "albumId": "album-beloved-grandparents",
+      "src": "assets/images/beloved-grandparents/grandma-02.jpg",
+      "location": "三合院老家門前 · 珍貴時光",
+      "date": "Cherished",
+      "camera": "Family Portrait",
+      "caption": "微涼的日子裡坐在熟悉的老宅門前階梯上，媽媽用背巾溫柔抱著戴小熊毛帽的寶貝，身旁的阿祖穿著碎花棉襖露出慈祥滿足的微笑，是最溫柔難忘的家人日常。"
     },
     {
       "id": "ph-mbd-01",
@@ -334,6 +356,17 @@ window.CHRIS_DATA = {
       "date": "2021.12.27",
       "camera": "Festive Collage · Baby Portrait",
       "caption": "戴著大大的聖誕帽、穿上紅白條紋聖誕裝與可愛奶嘴鏈的小豆豆，配上復古像素風聖誕樹背景，留住人生第一個聖誕節最呆萌的模樣。"
+    },
+    {
+      "id": "ph-mbd-school-01",
+      "title": "二信小學聖誕 Party 滿載而歸的恩左與恩右",
+      "category": "麵波豆三兄弟",
+      "albumId": "album-mian-bo-dou",
+      "src": "assets/images/mian-bo-dou/school-fair-2026-01.jpg",
+      "location": "二信小學 · 聖誕活動 Party",
+      "date": "2026.12.24",
+      "camera": "Indoor · Daily Life",
+      "caption": "12 月 24 日下午，林恩左與林恩右穿著制服在二信小學參加聖誕活動 Party，開心地捧著全家便利商店場景積木、橘色章魚玩具與小點心，臉上滿滿都是過節的燦爛笑容。"
     },
     {
       "id": "ph-eu-01",
