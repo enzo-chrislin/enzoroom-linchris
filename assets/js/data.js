@@ -336,6 +336,17 @@ window.CHRIS_DATA = {
       "caption": "戴著大大的聖誕帽、穿上紅白條紋聖誕裝與可愛奶嘴鏈的小豆豆，配上復古像素風聖誕樹背景，留住人生第一個聖誕節最呆萌的模樣。"
     },
     {
+      "id": "ph-mbd-school-01",
+      "title": "學校市集滿載而歸的兄弟倆",
+      "category": "麵波豆三兄弟",
+      "albumId": "album-mian-bo-dou",
+      "src": "assets/images/mian-bo-dou/school-fair-2026-01.jpg",
+      "location": "校園活動 · 親子日常",
+      "date": "2026.12.30",
+      "camera": "Indoor · Daily Life",
+      "caption": "穿著制服在學校市集走廊開心地展示戰利品——一手捧著全家便利商店場景積木、一手拿著橘色章魚玩具與小點心，臉上滿滿都是收穫的得意笑容。"
+    },
+    {
       "id": "ph-eu-01",
       "title": "哈爾施塔特的盛夏湖光與笑容",
       "category": "2026 歐洲蜜月之旅",
