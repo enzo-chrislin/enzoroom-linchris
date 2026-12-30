@@ -259,14 +259,14 @@ window.CHRIS_DATA = {
     },
     {
       "id": "ph-gp-02",
-      "title": "阿祖與小林恩佐的溫柔午睡時光",
+      "title": "阿祖與小林恩左的溫柔午睡時光",
       "category": "我的摯愛(爺爺奶奶)",
       "albumId": "album-beloved-grandparents",
       "src": "assets/images/us-and-kids/family-05.jpg",
       "location": "老家紅磚灶咖 · 珍貴時光",
       "date": "Cherished",
       "camera": "Family Portrait",
-      "caption": "在老家熟悉的紅磚大灶旁，阿祖坐在藤椅上溫柔抱著圓滾滾的小林恩佐，吹著小電扇一起安穩熟睡，是心底永遠珍藏的跨世代溫暖畫面。"
+      "caption": "在老家熟悉的紅磚大灶旁，阿祖坐在藤椅上溫柔抱著圓滾滾的小林恩左，吹著小電扇一起安穩熟睡，是心底永遠珍藏的跨世代溫暖畫面。"
     },
     {
       "id": "ph-mbd-01",
@@ -334,17 +334,6 @@ window.CHRIS_DATA = {
       "date": "2021.12.27",
       "camera": "Festive Collage · Baby Portrait",
       "caption": "戴著大大的聖誕帽、穿上紅白條紋聖誕裝與可愛奶嘴鏈的小豆豆，配上復古像素風聖誕樹背景，留住人生第一個聖誕節最呆萌的模樣。"
-    },
-    {
-      "id": "ph-mbd-school-01",
-      "title": "學校市集滿載而歸的兄弟倆",
-      "category": "麵波豆三兄弟",
-      "albumId": "album-mian-bo-dou",
-      "src": "assets/images/mian-bo-dou/school-fair-2026-01.jpg",
-      "location": "校園活動 · 親子日常",
-      "date": "2026.12.30",
-      "camera": "Indoor · Daily Life",
-      "caption": "穿著制服在學校市集走廊開心地展示戰利品——一手捧著全家便利商店場景積木、一手拿著橘色章魚玩具與小點心，臉上滿滿都是收穫的得意笑容。"
     },
     {
       "id": "ph-eu-01",
