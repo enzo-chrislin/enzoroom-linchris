@@ -369,6 +369,17 @@ window.CHRIS_DATA = {
       "caption": "12 月 24 日下午，林恩左與林恩右穿著制服在二信小學參加聖誕活動 Party，開心地捧著全家便利商店場景積木、橘色章魚玩具與小點心，臉上滿滿都是過節的燦爛笑容。"
     },
     {
+      "id": "ph-mbd-enshang-01",
+      "title": "套著恐龍衣咬水壺的呆萌林恩上",
+      "category": "麵波豆三兄弟",
+      "albumId": "album-mian-bo-dou",
+      "src": "assets/images/mian-bo-dou/enshang-hoodie-bottle.jpg",
+      "location": "家中日常 · 親子紀錄",
+      "date": "Family",
+      "camera": "Indoor · Daily Life",
+      "caption": "把白色恐龍上衣領口拉到頭上當成小頭套，嘴裡還穩穩咬著吸管水壺一臉淡定發呆，林恩上這個搞怪又呆萌的居家日常實在太可愛了。"
+    },
+    {
       "id": "ph-eu-01",
       "title": "哈爾施塔特的盛夏湖光與笑容",
       "category": "2026 歐洲蜜月之旅",
