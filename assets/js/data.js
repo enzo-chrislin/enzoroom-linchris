@@ -403,14 +403,14 @@ window.CHRIS_DATA = {
     },
     {
       "id": "ph-mbd-car-03",
-      "title": "窗外夜色與抱枕裡熟睡的恩上",
+      "title": "窗外夜色與抱枕裡熟睡的恩右",
       "category": "麵波豆三兄弟",
       "albumId": "album-mian-bo-dou",
       "src": "assets/images/mian-bo-dou/car-trip-03.jpg",
       "location": "回程車上 · 親子日常",
       "date": "2027.01.01",
       "camera": "Car Interior · Night",
-      "caption": "玩累了一整天，恩上穿著黑白條紋上衣緊緊抱著大抱枕沉沉睡去，車窗外掠過點點城市夜燈，是最踏實安靜的返家時刻。"
+      "caption": "玩累了一整天，恩右穿著黑白條紋上衣緊緊抱著大抱枕沉沉睡去，車窗外掠過點點城市夜燈，是最踏實安靜的返家時刻。"
     },
     {
       "id": "ph-eu-01",
