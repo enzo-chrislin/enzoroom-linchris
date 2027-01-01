@@ -381,36 +381,36 @@ window.CHRIS_DATA = {
     },
     {
       "id": "ph-mbd-car-01",
-      "title": "車上大抱枕頭等艙的香甜小睡",
+      "title": "車上大抱枕頭等艙裡熟睡的林恩上",
       "category": "麵波豆三兄弟",
       "albumId": "album-mian-bo-dou",
       "src": "assets/images/mian-bo-dou/car-trip-01.jpg",
       "location": "出遊車上 · 親子日常",
-      "date": "2027.01.02",
+      "date": "2027.01.01",
       "camera": "Car Interior · Night",
-      "caption": "整個人窩進超大米色 U 型抱枕裡、穿著星星小襪子在後座安心入睡，簡直是專屬於孩子的行動頭等艙。"
+      "caption": "林恩上整個人窩進超大米色 U 型抱枕裡、穿著星星小襪子在後座安心入睡，簡直是專屬於孩子的行動頭等艙。"
     },
     {
       "id": "ph-mbd-car-02",
-      "title": "後座專屬沙發區：兄弟倆的平板時光",
+      "title": "後座專屬沙發區：恩左與恩右的平板時光",
       "category": "麵波豆三兄弟",
       "albumId": "album-mian-bo-dou",
       "src": "assets/images/mian-bo-dou/car-trip-02.jpg",
       "location": "出遊車上 · 親子日常",
-      "date": "2027.01.02",
+      "date": "2027.01.01",
       "camera": "Car Interior · Daily Life",
-      "caption": "一人一個超大鬆軟抱枕加上保暖小被子，兄弟倆在後座並肩專心看著平板，旅途中的車內瞬間變成最舒服的移動小客廳。"
+      "caption": "一人一個超大鬆軟抱枕加上保暖小被子，恩左與恩右在後座並肩專心看著平板，旅途中的車內瞬間變成最舒服的移動小客廳。"
     },
     {
       "id": "ph-mbd-car-03",
-      "title": "窗外夜色與抱枕裡熟睡的哥哥",
+      "title": "窗外夜色與抱枕裡熟睡的恩上",
       "category": "麵波豆三兄弟",
       "albumId": "album-mian-bo-dou",
       "src": "assets/images/mian-bo-dou/car-trip-03.jpg",
       "location": "回程車上 · 親子日常",
-      "date": "2027.01.02",
+      "date": "2027.01.01",
       "camera": "Car Interior · Night",
-      "caption": "玩累了一整天，穿著黑白條紋上衣緊緊抱著大抱枕沉沉睡去，車窗外掠過點點城市夜燈，是最踏實安靜的返家時刻。"
+      "caption": "玩累了一整天，恩上穿著黑白條紋上衣緊緊抱著大抱枕沉沉睡去，車窗外掠過點點城市夜燈，是最踏實安靜的返家時刻。"
     },
     {
       "id": "ph-eu-01",
