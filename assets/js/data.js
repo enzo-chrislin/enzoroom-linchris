@@ -876,6 +876,37 @@ window.CHRIS_DATA = {
   ],
   "foodSpots": [
     {
+      "id": "spot-pho-viet-nam",
+      "name": "Phở Việt Nam（胡志明市第一郡）",
+      "category": "在地小吃",
+      "city": "胡志明市",
+      "area": "第一郡・濱城市場旁",
+      "rating": 4.8,
+      "price": "$ · ₫70,000–160,000（約 NT$90–210）",
+      "hours": "06:00 – 03:00（每日營業・早午餐到深夜宵夜皆可）",
+      "transport": "胡志明市第一郡・濱城市場（Bến Thành Market）步行約 3 分鐘",
+      "highlights": [
+        "米其林必比登推薦名店",
+        "滾燙現涮招牌石鍋河粉",
+        "每日新鮮手做自製河粉"
+      ],
+      "lat": 10.771386,
+      "lng": 106.6961339,
+      "address": "14 Phạm Hồng Thái, Phường Bến Thành, Quận 1, Hồ Chí Minh City, Vietnam",
+      "mustOrder": "石鍋牛肉河粉（Phở Thố Đá）、和牛綜合石鍋河粉、傳統手做河粉",
+      "note": "胡志明市第一郡濱城市場旁、連續獲得米其林必比登（Bib Gourmand）推薦的超人氣河粉名店！招牌「石鍋河粉」端上桌時牛骨香料高湯還在滾燙冒泡，自己把現切生牛肉、每日手做新鮮河粉與滿滿九層塔、豆芽菜放進鍋裡現涮，從頭到尾都保持熱騰騰的絕佳鮮甜口感。",
+      "tips": "店內乾淨明亮且冷氣涼爽、備有圖文英文菜單對旅客很友善；營業至凌晨 3 點，不論當早餐還是第一郡宵夜都非常適合。",
+      "visitedDate": "2027.01",
+      "photo": "assets/images/food-phovietnam-01.jpg",
+      "photos": [
+        {
+          "src": "assets/images/food-phovietnam-01.jpg",
+          "caption": "米其林必比登推薦招牌石鍋牛肉河粉（Phở Thố Đá），滾燙牛骨高湯配新鮮手做河粉、生牛肉片與香草拼盤"
+        }
+      ],
+      "googleMapsUrl": "https://maps.app.goo.gl/PGhPSdFd4UCKtwPQ8"
+    },
+    {
       "id": "spot-qingquan-maokong",
       "name": "貓空清泉山莊",
       "category": "聚餐正餐",
