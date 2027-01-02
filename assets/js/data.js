@@ -170,6 +170,15 @@ window.CHRIS_DATA = {
       "description": "記錄麵麵、波波、豆豆三兄弟一起長大的熱鬧日常——草地騎車、笑聲與每一個值得收藏的童年瞬間。"
     },
     {
+      "id": "album-2026-okinawa-family",
+      "title": "2026-6月-家庭旅遊-沖繩之旅",
+      "category": "2026-6月-家庭旅遊-沖繩之旅",
+      "date": "2026.06",
+      "location": "Okinawa · Japan",
+      "cover": "assets/images/2026-okinawa-family/okinawa-01.jpg",
+      "description": "2026 年 6 月一家人的沖繩家庭旅遊紀錄——夏日海岸線、暮色星空煙火與一家人出遊的每個珍貴片刻。"
+    },
+    {
       "id": "album-2026-europe-honeymoon",
       "title": "2026 歐洲蜜月之旅",
       "category": "2026 歐洲蜜月之旅",
@@ -411,6 +420,18 @@ window.CHRIS_DATA = {
       "date": "2027.01.01",
       "camera": "Car Interior · Night",
       "caption": "玩累了一整天，恩右穿著黑白條紋上衣緊緊抱著大抱枕沉沉睡去，車窗外掠過點點城市夜燈，是最踏實安靜的返家時刻。"
+    },
+    {
+      "id": "ph-oki-01",
+      "title": "沖繩暮色海灘與綻放的夜空煙火",
+      "category": "2026-6月-家庭旅遊-沖繩之旅",
+      "albumId": "album-2026-okinawa-family",
+      "src": "assets/images/2026-okinawa-family/okinawa-01.jpg",
+      "location": "日本 · 沖繩海岸",
+      "date": "2026.06",
+      "camera": "Okinawa · Blue Hour Silhouette",
+      "caption": "藍調時刻的沖繩海邊，孩子安靜坐在岸邊望著波光粼粼的大海與遠方燈火，頭頂深藍夜空正綻放著燦爛煙火，是沖繩家庭旅行裡最夢幻的一幕。",
+      "featured": true
     },
     {
       "id": "ph-eu-01",
