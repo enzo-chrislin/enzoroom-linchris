@@ -876,6 +876,37 @@ window.CHRIS_DATA = {
   ],
   "foodSpots": [
     {
+      "id": "spot-qingquan-maokong",
+      "name": "貓空清泉山莊",
+      "category": "聚餐正餐",
+      "city": "台北",
+      "area": "文山區・貓空",
+      "rating": 4.7,
+      "price": "$$ · 約 NT$300–500／人",
+      "hours": "週三至五、日 10:00 – 20:00 / 週六 10:00 – 21:00（週一、二公休）",
+      "transport": "近貓空纜車站步行約 10 分鐘・或開車上山沿指南路三段 38 巷前往",
+      "highlights": [
+        "不限時無低消景觀茶坊",
+        "鐵觀音蛤仔雞湯與茶料理",
+        "眺望台北山景與夜景"
+      ],
+      "lat": 24.9666953,
+      "lng": 121.5915313,
+      "address": "台北市文山區指南路三段38巷33-3號",
+      "mustOrder": "養生鐵觀音蛤仔雞湯、烏龍茶香炒飯、酥炸茶葉、烏龍茶蝦、自家栽種野菜",
+      "note": "位於貓空相對制高點的親切老字號景觀餐廳！主打不限時、無強制低消，戶外座位能遠眺台北山景與浪漫夜景；結合文山包種茶與鐵觀音的茶香料理鍋氣十足，尤其是甘醇暖胃的鐵觀音蛤仔雞湯、粒粒分明的烏龍茶炒飯與自家種植的清脆山菜，非常適合一家人上山吹風聚餐。",
+      "tips": "入口需步行一段階梯，帶長輩或推車可多留意；傍晚前抵達可一次欣賞山景、夕陽與台北夜景，建議出發前先確認營業公告。",
+      "visitedDate": "2027.01",
+      "photo": "assets/images/food-qingquan-01.jpg",
+      "photos": [
+        {
+          "src": "assets/images/food-qingquan-01.jpg",
+          "caption": "貓空山景露台上的茶香料理：鐵觀音蛤仔雞湯、烏龍茶香炒飯、酥炸茶葉與清炒野菜"
+        }
+      ],
+      "googleMapsUrl": "https://maps.app.goo.gl/SiRjtHaZboZyCNAa9"
+    },
+    {
       "id": "spot-zhenpin-xiaochi",
       "name": "珍品小吃（模範市場米粉芋頭）",
       "category": "在地小吃",
