@@ -901,7 +901,15 @@ window.CHRIS_DATA = {
       "photos": [
         {
           "src": "assets/images/food-phovietnam-01.jpg",
-          "caption": "米其林必比登推薦招牌石鍋牛肉河粉（Phở Thố Đá），滾燙牛骨高湯配新鮮手做河粉、生牛肉片與香草拼盤"
+          "caption": "印有 PHỞ VIỆT NAM 字樣的招牌牛肉河粉，搭配粉嫩現燙牛肉、滿滿九層塔、豆芽菜與檸檬辣椒"
+        },
+        {
+          "src": "assets/images/food-phovietnam-02.jpg",
+          "caption": "胡志明市夜晚坐在街邊鐵桌大啖滾燙石鍋河粉（Phở Thố Đá），滿滿在地宵夜氛圍"
+        },
+        {
+          "src": "assets/images/food-phovietnam-03.jpg",
+          "caption": "第一郡 Phạm Hồng Thái 街夜晚點燈的 PHỞ VIỆT NAM 醒目黃底招牌與熱鬧街頭座位區"
         }
       ],
       "googleMapsUrl": "https://maps.app.goo.gl/PGhPSdFd4UCKtwPQ8"
