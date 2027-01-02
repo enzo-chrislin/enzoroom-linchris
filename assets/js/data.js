@@ -423,14 +423,14 @@ window.CHRIS_DATA = {
     },
     {
       "id": "ph-oki-01",
-      "title": "沖繩暮色海灘與綻放的夜空煙火",
+      "title": "沖繩暮色海灘看煙火的恩右",
       "category": "2026-6月-家庭旅遊-沖繩之旅",
       "albumId": "album-2026-okinawa-family",
       "src": "assets/images/2026-okinawa-family/okinawa-01.jpg",
       "location": "日本 · 沖繩海岸",
-      "date": "2026.06",
-      "camera": "Okinawa · Blue Hour Silhouette",
-      "caption": "藍調時刻的沖繩海邊，孩子安靜坐在岸邊望著波光粼粼的大海與遠方燈火，頭頂深藍夜空正綻放著燦爛煙火，是沖繩家庭旅行裡最夢幻的一幕。",
+      "date": "2026.06.20",
+      "camera": "SONY ILCE-6500 · 18mm · f/6.3 · ISO 12800 · 1/30s",
+      "caption": "2026 年 6 月 20 日週六傍晚，在沖繩藍調時刻的海邊，恩右安靜坐在岸邊望著波光粼粼的大海與遠方燈火，頭頂深藍夜空正綻放著燦爛煙火，是沖繩家庭旅行裡最夢幻的一幕。",
       "featured": true
     },
     {
